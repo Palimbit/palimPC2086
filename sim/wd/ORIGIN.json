@@ -1,0 +1,17 @@
+{
+  "schema": "pc2086-wd-laboratory-origin-v1",
+  "date": "2026-11-16",
+  "license": "MIT",
+  "inputs": {
+    "D:/pc2086-fpga/sim/wd/wd_e4_test.cpp": "c9b37623c240a5ca5ac369262185cfac5ee2820075550e0a783bfdbcd79cf1d8",
+    "D:/pc2086-fpga/sim/wd/wd_native_cpu_test.cpp": "e20a133b67ab3c9416adbe65df5b5718c71e5d25cc61bf70cb87b057940c3c63",
+    "D:/pc2086-fpga/sim/wd/pc2086_wd_cpu_tb.sv": "40b988a330731e9e0a53085e25cdd6554213239c1d619762905cbe34c31ea010"
+  },
+  "adaptations": [
+    "Use prepared production RTL; no RTL is copied from historical D: tree.",
+    "Native fixture connects current adlib/cache invalidate ports to inactive; no VGA/AdLib instantiated.",
+    "External backing oracle supports packed 16-bit data/parity symbols and 128-bit cache fill response.",
+    "Unused optional MCS48 reference and keyboard-MCU hook removed; keyboard pins remain inactive in this WD-only fixture."
+  ],
+  "scope": "Authored cold-reset fixture calls unmodified original WD option ROM; native8086/8237/8259/parity and sector handshake. Not original ROS POST, ARM/SD transport, SDRAM pin timing or HD boot."
+}

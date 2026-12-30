@@ -1,0 +1,489 @@
+{
+  "schema": "pc2086-mister-validation-v1",
+  "date": "2026-11-16",
+  "global_status": "PASS_SIMULATION_AND_ROUTED_TIMING",
+  "timing_closure_complete": true,
+  "publication_authorized": false,
+  "physical_tested": false,
+  "functional_regressions": [
+    {
+      "case": "storage",
+      "status": "PASS",
+      "receipt": {
+        "path": "builds\\palimPC2086-dev\\build\\mister-storage-20261116-r1\\test-result.json",
+        "sha256": "8af6ef50829c16f5a71c17fc745d1b2ef5c50b7367000e7487984658b5fb8d73"
+      },
+      "prepared_sha256": "bd70ebb88a80f0aa1ebe514e7fb4be765016e00353263049241a2daa9ba18e41",
+      "profile": {
+        "CPU_MHz": 8,
+        "RAM_KiB": 640,
+        "parity": true,
+        "RAM_cache_KiB": 8,
+        "VRAM_cache_KiB": 16,
+        "HD": "WD1004A",
+        "AdLib": "JTOPL2",
+        "source_baseline": "builds\\pc2086-mister-port-20261109-r1\\build\\full-r13-pc2086-id"
+      },
+      "observations": {
+        "checks": 42152,
+        "scope": "native WIDE loader and A/B/WD sector transport"
+      },
+      "scope": "native WIDE loader and A/B/WD sector transport",
+      "limits": [],
+      "physical_tested": false,
+      "ARM_firmware_executed": false
+    },
+    {
+      "case": "pins",
+      "status": "PASS",
+      "receipt": {
+        "path": "builds\\palimPC2086-dev\\build\\mister-pins-20261116-r1\\test-result.json",
+        "sha256": "9448ee490e752d552746f4859ca1255e72990f25be6f892f05946be5bdb326fa"
+      },
+      "prepared_sha256": "bd70ebb88a80f0aa1ebe514e7fb4be765016e00353263049241a2daa9ba18e41",
+      "profile": {
+        "CPU_MHz": 8,
+        "RAM_KiB": 640,
+        "parity": true,
+        "RAM_cache_KiB": 8,
+        "VRAM_cache_KiB": 16,
+        "HD": "WD1004A",
+        "AdLib": "JTOPL2",
+        "source_baseline": "builds\\pc2086-mister-port-20261109-r1\\build\\full-r13-pc2086-id"
+      },
+      "observations": {
+        "positive_models": [
+          {
+            "passed": true,
+            "module_MiB": 32,
+            "forward_insertion_ns": 0.0,
+            "input_pad_ns": 2.6,
+            "readbacks": 272,
+            "quad_reads": 11,
+            "refreshes": 28,
+            "max_refresh_gap": 350,
+            "four_state": true,
+            "real_hardware": false
+          },
+          {
+            "passed": true,
+            "module_MiB": 32,
+            "forward_insertion_ns": 5.369,
+            "input_pad_ns": 2.6,
+            "readbacks": 272,
+            "quad_reads": 11,
+            "refreshes": 28,
+            "max_refresh_gap": 350,
+            "four_state": true,
+            "real_hardware": false
+          },
+          {
+            "passed": true,
+            "module_MiB": 64,
+            "forward_insertion_ns": 0.0,
+            "input_pad_ns": 2.6,
+            "readbacks": 272,
+            "quad_reads": 11,
+            "refreshes": 28,
+            "max_refresh_gap": 350,
+            "four_state": true,
+            "real_hardware": false
+          },
+          {
+            "passed": true,
+            "module_MiB": 64,
+            "forward_insertion_ns": 5.369,
+            "input_pad_ns": 2.6,
+            "readbacks": 272,
+            "quad_reads": 11,
+            "refreshes": 28,
+            "max_refresh_gap": 350,
+            "four_state": true,
+            "real_hardware": false
+          },
+          {
+            "passed": true,
+            "module_MiB": 128,
+            "forward_insertion_ns": 0.0,
+            "input_pad_ns": 2.6,
+            "readbacks": 272,
+            "quad_reads": 11,
+            "refreshes": 28,
+            "max_refresh_gap": 350,
+            "four_state": true,
+            "real_hardware": false
+          },
+          {
+            "passed": true,
+            "module_MiB": 128,
+            "forward_insertion_ns": 5.369,
+            "input_pad_ns": 2.6,
+            "readbacks": 272,
+            "quad_reads": 11,
+            "refreshes": 28,
+            "max_refresh_gap": 350,
+            "four_state": true,
+            "real_hardware": false
+          }
+        ],
+        "negative_controls": [
+          "phase",
+          "mask"
+        ]
+      },
+      "scope": "See preserved receipt and tool",
+      "limits": [],
+      "physical_tested": false,
+      "ARM_firmware_executed": false
+    },
+    {
+      "case": "video-switch",
+      "status": "PASS",
+      "receipt": {
+        "path": "builds\\palimPC2086-dev\\build\\mister-video-switch-20261116-r1\\test-result.json",
+        "sha256": "6e5ad2bdb9fbaef570cdd5f1f42873f40060b018b6b6abe2fcca2759e019c9ac"
+      },
+      "prepared_sha256": "bd70ebb88a80f0aa1ebe514e7fb4be765016e00353263049241a2daa9ba18e41",
+      "profile": {
+        "CPU_MHz": 8,
+        "RAM_KiB": 640,
+        "parity": true,
+        "RAM_cache_KiB": 8,
+        "VRAM_cache_KiB": 16,
+        "HD": "WD1004A",
+        "AdLib": "JTOPL2",
+        "source_baseline": "builds\\pc2086-mister-port-20261109-r1\\build\\full-r13-pc2086-id"
+      },
+      "observations": {
+        "cases": 18,
+        "counter": 5,
+        "scope": "DPRIO handshake model, no physical PLL"
+      },
+      "scope": "DPRIO handshake model, no physical PLL",
+      "limits": [],
+      "physical_tested": false,
+      "ARM_firmware_executed": false
+    },
+    {
+      "case": "adlib",
+      "status": "PASS",
+      "receipt": {
+        "path": "builds\\palimPC2086-dev\\build\\mister-adlib-20261116-r1\\test-result.json",
+        "sha256": "01ac798f26ab500bcfec059975023b1981be8896fa6dfbd2189a7b48811568c3"
+      },
+      "prepared_sha256": "bd70ebb88a80f0aa1ebe514e7fb4be765016e00353263049241a2daa9ba18e41",
+      "profile": {
+        "CPU_MHz": 8,
+        "RAM_KiB": 640,
+        "parity": true,
+        "RAM_cache_KiB": 8,
+        "VRAM_cache_KiB": 16,
+        "HD": "WD1004A",
+        "AdLib": "JTOPL2",
+        "source_baseline": "builds\\pc2086-mister-port-20261109-r1\\build\\full-r13-pc2086-id"
+      },
+      "observations": {
+        "checks": 58675,
+        "levels": 170,
+        "samples": 13355
+      },
+      "scope": "See preserved receipt and tool",
+      "limits": [],
+      "physical_tested": false,
+      "ARM_firmware_executed": false
+    },
+    {
+      "case": "cold",
+      "status": "PASS",
+      "receipt": {
+        "path": "builds\\palimPC2086-dev\\build\\mister-cold-20261116-r1\\test-result.json",
+        "sha256": "2ecfe1e90fe1261e46e060e7bf2f63461608604ab40511a1485d85bf7180469e"
+      },
+      "prepared_sha256": "bd70ebb88a80f0aa1ebe514e7fb4be765016e00353263049241a2daa9ba18e41",
+      "profile": {
+        "CPU_MHz": 8,
+        "RAM_KiB": 640,
+        "parity": true,
+        "RAM_cache_KiB": 8,
+        "VRAM_cache_KiB": 16,
+        "HD": "WD1004A",
+        "AdLib": "JTOPL2",
+        "source_baseline": "builds\\pc2086-mister-port-20261109-r1\\build\\full-r13-pc2086-id"
+      },
+      "observations": {
+        "events": {
+          "POST_HANDOFF": 1309431605,
+          "BOOTSECTOR_ENTRY": 1344469151,
+          "DOS_COLD_PASS": 1594041760
+        },
+        "RAM_KiB": 640,
+        "sector_reads": 159,
+        "sector_writes": 0,
+        "marker": "PC2086 TV DOS READY",
+        "prompt": "A>"
+      },
+      "scope": "cold original BIOS/DOS through native WIDE HPS service and SDRAM command model",
+      "limits": [
+        "HPS_BUS and ARM execution, physical PLL/HDMI/PHY are outside this test",
+        "Drive A read-only, HD off, AdLib enabled without a separate PCM oracle",
+        "Pixel clock selection uses the qualified behavioral model"
+      ],
+      "physical_tested": false,
+      "ARM_firmware_executed": false
+    }
+  ],
+  "cold_baseline_comparison": {
+    "status": "PASS",
+    "receipt": {
+      "path": "builds\\palimPC2086-dev\\build\\mister-cold-20261116-r1\\baseline-comparison.json",
+      "sha256": "978d0b03995bcb492684061aaf970b19c2088d900312e8add56431a377047bc6"
+    },
+    "artifacts_byte_identical": [
+      "post-vga.ppm",
+      "dos-vga.ppm",
+      "post-screen.txt",
+      "dos-screen.txt",
+      "sector-reads.tsv"
+    ],
+    "sector_reads": 159,
+    "chronological": true,
+    "all_before_DOS": true,
+    "captures": [
+      "builds\\palimPC2086-dev\\build\\mister-cold-20261116-r1\\post-vga.png",
+      "builds\\palimPC2086-dev\\build\\mister-cold-20261116-r1\\dos-vga.png"
+    ],
+    "visual_review": "POST Please wait and final DOS marker/A> rendered legibly in native VGA capture"
+  },
+  "fits": [
+    {
+      "seed": 1,
+      "status": "FAIL",
+      "reason": "sta exited 3",
+      "receipt": {
+        "path": "builds\\palimPC2086-dev\\build\\mister-fit-20261116-r1\\build-result.json",
+        "sha256": "e5965bf61a94315846d57d0684140931b519756edf319a152e8d7cc05299fa6c"
+      },
+      "timing_summary": {
+        "path": "builds\\palimPC2086-dev\\build\\mister-fit-20261116-r1\\timing-summary.txt",
+        "sha256": "e3d59ca3f93becbda2f25383939123bb181e7674fd5011c03916fe5b05e47a28"
+      },
+      "timing_gate": "TIMING_PASSED 0",
+      "C5_verified": true,
+      "resources": {
+        "ALM": 19431,
+        "registers": 24475,
+        "M10K": 109,
+        "memory_bits": 751325,
+        "DSP": 59,
+        "PLL": 4
+      },
+      "setup_ns": [
+        0.078,
+        -0.053,
+        3.2,
+        3.757
+      ],
+      "minimum_hold_ns": 0.021,
+      "CDC_net_groups_per_corner": 30,
+      "constraints_relaxed": false,
+      "assembled": false
+    },
+    {
+      "seed": 2,
+      "status": "FAIL",
+      "reason": "sta exited 3",
+      "receipt": {
+        "path": "builds\\palimPC2086\\build\\mister-fit-20261116-seed2-r1\\build-result.json",
+        "sha256": "eb2cc746517dbb236962ba680f635ee5274362908640c03df5b3d9937115ffc1"
+      },
+      "timing_summary": {
+        "path": "builds\\palimPC2086\\build\\mister-fit-20261116-seed2-r1\\timing-summary.txt",
+        "sha256": "f44ed34437d606b9675e9b3950017688d825b898b9f9915e9a4698bba66a91dd"
+      },
+      "timing_gate": "TIMING_PASSED 0",
+      "C5_verified": true,
+      "resources": {
+        "ALM": 19332,
+        "registers": 24635,
+        "M10K": 109,
+        "memory_bits": 751325,
+        "DSP": 59,
+        "PLL": 4
+      },
+      "setup_ns": [
+        -0.408,
+        -0.254,
+        3.026,
+        3.682
+      ],
+      "minimum_hold_ns": 0.016,
+      "CDC_net_groups_per_corner": 30,
+      "constraints_relaxed": false,
+      "assembled": false
+    },
+    {
+      "seed": 3,
+      "status": "FAIL",
+      "output": "builds/pc2086-mister-seed3-20261116/build/mister-fit-seed3-r1",
+      "state_at_checkpoint": "Final strict STA rejected this completed placement",
+      "constraints_relaxed": false,
+      "assembled": false,
+      "reason": "sta exited 3",
+      "receipt": {
+        "path": "builds\\pc2086-mister-seed3-20261116\\build\\mister-fit-seed3-r1\\build-result.json",
+        "sha256": "3462cad2bdb9b97813672e641edd3f4d45bbeafd8ba38dfdf06a73d258788370"
+      },
+      "timing_summary": {
+        "path": "builds\\pc2086-mister-seed3-20261116\\build\\mister-fit-seed3-r1\\timing-summary.txt",
+        "sha256": "03337a8241cfcb23b311f3d5794340c626a28cc563fab17241673bcd1049342d"
+      },
+      "timing_gate": "TIMING_PASSED 0",
+      "C5_verified": true,
+      "setup_ns": [
+        -0.411,
+        -0.258,
+        3.105,
+        3.617
+      ],
+      "minimum_hold_ns": 0.018,
+      "CDC_net_groups_per_corner": 30,
+      "resources": {
+        "ALM": 19394,
+        "registers": 24570,
+        "M10K": 109,
+        "memory_bits": 751325,
+        "DSP": 59,
+        "PLL": 4
+      }
+    },
+    {
+      "seed": 4,
+      "status": "FAIL",
+      "output": "builds/pc2086-mister-seed4-20261116/build/mister-fit-seed4-r1",
+      "state_at_checkpoint": "Full fit and STA completed before owner stop request",
+      "constraints_relaxed": false,
+      "assembled": false,
+      "reason": "sta exited 3",
+      "receipt": {
+        "path": "builds\\pc2086-mister-seed4-20261116\\build\\mister-fit-seed4-r1\\build-result.json",
+        "sha256": "bae2092a7cde380a051d7cc715502f68598ed6b4337ce6ef8eb84f5f51004071"
+      },
+      "timing_summary": {
+        "path": "builds\\pc2086-mister-seed4-20261116\\build\\mister-fit-seed4-r1\\timing-summary.txt",
+        "sha256": "535836582942492a0424e42c9ea8dd3c274a023304153ee4d837b522b9688792"
+      },
+      "timing_gate": "TIMING_PASSED 0",
+      "C5_verified": true,
+      "setup_ns": [
+        -0.348,
+        -0.197,
+        2.958,
+        3.567
+      ],
+      "minimum_hold_ns": 0.02,
+      "CDC_net_groups_per_corner": 30,
+      "resources": {
+        "ALM": 19353,
+        "registers": 24626,
+        "memory_bits": 751325,
+        "M10K": 109,
+        "DSP": 59,
+        "PLL": 4
+      }
+    },
+    {
+      "id": "standard-fit-seed1-20261116",
+      "status": "PASS",
+      "selected": true,
+      "receipt": {
+        "path": "builds\\pc2086-mister-standard-20261116-r1\\build\\mister-standard-seed1-r1\\build-result.json",
+        "sha256": "b84a3853d9024e9590639fbcb647cc72aee76d55b8be00d17e811478d58dc48d"
+      },
+      "physical_controls": {
+        "effort": "STANDARD FIT",
+        "seed": 1
+      },
+      "scope": "Complete map/postmapCDC/fit/C5EDA/four-cornerSTA; no assembly"
+    }
+  ],
+  "limits": [
+    "Native WIDE HPS service and SDRAM command-model cold test does not execute HPS_BUS/ARM firmware or physical SDRAM PHY/PLL/HDMI.",
+    "Cold original BIOS/DOS uses 640 KiB, 8 MHz and parity; A is read-only, HD off, AdLib enabled without a PCM oracle in that run.",
+    "Storage transport regression covers A/B/WD independently; it is not an original WD ROM cold boot.",
+    "Pin-level SDRAM tests use four-state behavioral timing models for 32/64/128 MiB, not physical hardware.",
+    "AdLib adapter/JTOPL2 test observes timers and waveform variation; it is not a bit-exact YM3812 silicon comparison.",
+    "Historical AUTO fits seeds1-4 failed before the owner checkpoint and remain retained; the selected STANDARD fit passes all current gates.",
+    "ROM and DOS inputs stay external/local-only; no proprietary bytes are included in this file.",
+    "Selected MiSTer setup/hold minima are positive but narrow: +0.025/+0.019 ns. Physical-board qualification remains pending."
+  ],
+  "current_state": "Private qualified source; physical hardware and source-license clearance pending",
+  "source_changes_at_earlier_checkpoint": "metadata only; no HDL, constraints or compiler-input changes",
+  "source_changes_in_this_session": "Only SEED2->1 and AUTO FIT->STANDARD FIT in the physical QSF; other205 compiler inputs byte-identical",
+  "historical_owner_shutdown_checkpoint": {
+    "state": "safe-to-stop",
+    "owned_compilation_processes_running": false,
+    "cold_process_running": false,
+    "new_compiles_authorized": false,
+    "receipt": {
+      "path": "builds\\pc2086-mister-seed4-20261116\\build\\mister-fit-seed4-r1\\owner-stop.json",
+      "sha256": "743e61f3d5cc45c48602bb7e1c3ca5c26951008c115b548f95fa17565283eb72"
+    }
+  },
+  "owner_resume": {
+    "date": "2026-11-16",
+    "host_visible_RAM_KiB": 50240556,
+    "owner_authorized_continuation": true
+  },
+  "selected_fit": {
+    "status": "PASS",
+    "qualification": "qualification.json",
+    "receipt": {
+      "path": "builds\\pc2086-mister-standard-20261116-r1\\build\\mister-standard-seed1-r1\\build-result.json",
+      "sha256": "b84a3853d9024e9590639fbcb647cc72aee76d55b8be00d17e811478d58dc48d"
+    },
+    "physical_controls": {
+      "effort": "STANDARD FIT",
+      "seed": 1
+    },
+    "video_clock": {
+      "node": "emu:emu|pc2086_mister_video_pll:video_pll|pc2086_mister_raster_pll:pll_inst|altera_pll:altera_pll_i|altera_cyclonev_pll:cyclonev_pll|divclk[0]",
+      "location": "PLLOUTPUTCOUNTER_X89_Y5_N1",
+      "type": "Regional Clock",
+      "network": "RCLK37"
+    },
+    "resources": {
+      "ALM": 19408,
+      "registers": 24542,
+      "M10K": 109,
+      "DSP": 59
+    },
+    "corners": [
+      {
+        "id": 0,
+        "condition": "7_slow_1100mv_100c",
+        "setup_ns": 0.025,
+        "hold_ns": 0.177
+      },
+      {
+        "id": 1,
+        "condition": "7_slow_1100mv_-40c",
+        "setup_ns": 0.223,
+        "hold_ns": 0.131
+      },
+      {
+        "id": 2,
+        "condition": "MIN_fast_1100mv_100c",
+        "setup_ns": 2.729,
+        "hold_ns": 0.037
+      },
+      {
+        "id": 3,
+        "condition": "MIN_fast_1100mv_-40c",
+        "setup_ns": 3.463,
+        "hold_ns": 0.019
+      }
+    ],
+    "HDL_changed": false,
+    "constraints_changed": false
+  }
+}

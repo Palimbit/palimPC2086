@@ -1,0 +1,264 @@
+{
+ "schema": "palimbit-core-release-v1",
+ "core": "palimPC2086",
+ "version": "0.1.0",
+ "status": "experimental",
+ "repositories": {
+  "development": "palimPC2086-dev",
+  "release": "https://github.com/Palimbit/palimPC2086"
+ },
+ "boards": [
+  "sidi",
+  "mister"
+ ],
+ "components": [
+  {
+   "name": "palim8086",
+   "version": "0.1.0",
+   "provides": "The 8086 CPU",
+   "license": "GPL-3.0-or-later",
+   "path": "vendor/palim8086",
+   "development": {
+    "repository": "palim8086-dev",
+    "branch": "main",
+    "commit": "6a8d76258df7b818965ad37f21816fb5d6606f58"
+   },
+   "release": {
+    "repository": "https://github.com/Palimbit/palim8086",
+    "commit": "afc9178a5bd7d0e6b453bccfd64c6071e28b2ca4"
+   }
+  },
+  {
+   "name": "palim8087",
+   "version": "0.1.0",
+   "provides": "The 8087 numeric coprocessor in the optional socket",
+   "license": "GPL-3.0-or-later",
+   "path": "vendor/palim8087",
+   "development": {
+    "repository": "palim8087-dev",
+    "branch": "main",
+    "commit": "09ee935e7938caa045119a585fdba5cc2334397f"
+   },
+   "release": {
+    "repository": "https://github.com/Palimbit/palim8087",
+    "commit": "77f7bfb6dd7917fd8ece4e2d34d33ac4489cb193"
+   }
+  },
+  {
+   "name": "palimPCPeripherals",
+   "version": "0.1.0",
+   "provides": "Interrupt, DMA, timer and floppy controller chips; clock divider; Amstrad keyboard receiver and mouse; the MPU-401 in UART mode (MiSTer only)",
+   "license": "GPL-3.0-or-later",
+   "path": "vendor/palimPCPeripherals",
+   "development": {
+    "repository": "palimPCPeripherals-dev",
+    "branch": "feature/board-clock",
+    "commit": "396f21c0d9a42c9268ca968fd41fbd1a50390884"
+   },
+   "release": {
+    "repository": "https://github.com/Palimbit/palimPCPeripherals",
+    "commit": "6cfdd3c5e23a7458c8e527e6a772bb90eeedb6b1"
+   }
+  },
+  {
+   "name": "palimPVGA1A",
+   "version": "0.1.0",
+   "provides": "The graphics chip",
+   "license": "GPL-3.0-or-later",
+   "path": "vendor/palimPVGA1A",
+   "development": {
+    "repository": "palimPVGA1A-dev",
+    "branch": "main",
+    "commit": "2bcfbeacae0a26a7115d699d96236d549c075475"
+   },
+   "release": {
+    "repository": "https://github.com/Palimbit/palimPVGA1A",
+    "commit": "8f95497fb125aaa74dee7224a3f079d6825b56c6"
+   }
+  },
+  {
+   "name": "palimEMS",
+   "version": "0.1.0",
+   "provides": "The EMS memory board",
+   "license": "GPL-3.0-or-later",
+   "path": "vendor/palimEMS",
+   "development": {
+    "repository": "palimEMS-dev",
+    "branch": "main",
+    "commit": "2084427b4b35339eb4f99642c6c0ce55ee4d1f53"
+   },
+   "release": {
+    "repository": "https://github.com/Palimbit/palimEMS",
+    "commit": "4c299a706e89db40f6e3a275a9992d652771229a"
+   }
+  },
+  {
+   "name": "palim8049",
+   "version": "0.1.0",
+   "provides": "The 8049 microcontroller of the keyboard",
+   "license": "GPL-3.0-or-later",
+   "path": "vendor/palim8049",
+   "development": {
+    "repository": "palim8049-dev",
+    "branch": "initial/core",
+    "commit": "35fe8c54cec731c6bdb1c3e506336b2d1e8ea3ac"
+   },
+   "release": {
+    "repository": "https://github.com/Palimbit/palim8049",
+    "commit": "64e825c0fc1c56d54610f5a04d548cd4ccbca7f2"
+   }
+  },
+  {
+   "name": "palimDriveSound",
+   "version": "0.1.0",
+   "provides": "The drive sounds",
+   "license": "GPL-3.0-or-later",
+   "path": "vendor/palimDriveSound",
+   "development": {
+    "repository": "palimDriveSound-dev",
+    "branch": "main",
+    "commit": "332ffef7b57107efa6502970f75a4bf5f7dac115"
+   },
+   "release": {
+    "repository": "https://github.com/Palimbit/palimDriveSound",
+    "commit": "aec9dc4f02ed7804a20afb3c1e27d2898df11af4"
+   }
+  },
+  {
+   "name": "palimSoundBlaster",
+   "version": "0.1.0",
+   "provides": "The Sound Blaster DSP microcontroller wiring and its image store",
+   "license": "GPL-3.0-or-later",
+   "path": "vendor/palimSoundBlaster",
+   "development": {
+    "repository": "palimSoundBlaster-dev",
+    "branch": "main",
+    "commit": "5675731f65401e26180eb7cdd917aad0727e3321"
+   },
+   "release": {
+    "repository": "https://github.com/Palimbit/palimSoundBlaster",
+    "commit": "af4c8fecbf0b654da15167659b2f675abcc5afd9"
+   }
+  }
+ ],
+ "third_party": [
+  {
+   "name": "JTOPL2",
+   "author": "Jose Tejada Gomez",
+   "repository": "https://github.com/jotego/jtopl",
+   "revision": "7ac0c819ad274e208206f2acccbbde80aa06ed1a",
+   "path": "rtl/jtopl*.v",
+   "license": "GPL-3.0-or-later",
+   "compiled": true,
+   "modified": false,
+   "boards": [
+    "sidi",
+    "mister"
+   ],
+   "license_short": "GPL-3.0-or-later"
+  },
+  {
+   "name": "JT8051",
+   "author": "Jose Tejada Gomez",
+   "repository": "https://github.com/jotego/jtcores",
+   "revision": "f64dbe2fd4a93df954d74248bf65b4abe8d97a57",
+   "path": "rtl/jt8051",
+   "license": "GPL-3.0-or-later",
+   "compiled": true,
+   "modified": false,
+   "note": "MiSTer build only; microcode tables generated by the jtframe generator of the same revision",
+   "boards": [
+    "mister"
+   ],
+   "license_short": "GPL-3.0-or-later"
+  },
+  {
+   "name": "RetroDriveSounds, the floppy drive sounds",
+   "author": "Andres del Campo",
+   "repository": "https://github.com/andresdelcampo/RetroDriveSounds",
+   "revision": "88a3fd41050bc7c0f8f9c3240f3a97146d786e4a",
+   "path": "vendor/palimDriveSound",
+   "license": "CC-BY-4.0",
+   "compiled": true,
+   "modified": "cropped, filtered, resampled and quantized",
+   "boards": [
+    "sidi",
+    "mister"
+   ],
+   "license_short": "CC-BY-4.0"
+  },
+  {
+   "name": "IBMulator, the hard disk sound",
+   "author": "Marco Bortolin",
+   "repository": "https://github.com/barotto/IBMulator",
+   "revision": "48b5bb7a4733672e6fbc5c8b0e3b945ed5659e27",
+   "path": "vendor/palimDriveSound",
+   "license": "GPL-3.0-or-later",
+   "compiled": true,
+   "modified": "trimmed, filtered, resampled and quantized",
+   "boards": [
+    "sidi",
+    "mister"
+   ],
+   "license_short": "GPL-3.0-or-later"
+  },
+  {
+   "name": "MiSTer framework",
+   "author": "Alexey Melnikov (Sorgelig) and the other authors named in each file",
+   "repository": "https://github.com/MiSTer-devel/Template_MiSTer",
+   "revision": "5dda37366d02b04b8448da7b322235c1831af811",
+   "path": "boards/mister/sys",
+   "license": "GPL, per file; see docs/MISTER-LICENSES.md",
+   "compiled": true,
+   "modified": "six files: ascal.vhd, f2sdram_safe_terminator.sv, hps_io.sv, osd.v, sys_top.v, sys_top.sdc; see docs/MISTER-LICENSES.md",
+   "boards": [
+    "mister"
+   ],
+   "license_short": "GPL, [per file](docs/MISTER-LICENSES.md)"
+  },
+  {
+   "name": "T48 microcontroller core",
+   "author": "Arnim Laeuger",
+   "repository": "https://github.com/devsaurus/t48",
+   "revision": "837bd24f8a93275e0233c679b4f00e344bb4e912",
+   "path": "rtl/t48_core.v",
+   "license": "BSD-style notice; packages treated as GPL-2.0-or-later (see NOTICE.md)",
+   "compiled": false,
+   "modified": "converted from VHDL to Verilog with GHDL 6.0.0"
+  }
+ ],
+ "bitstreams": [
+  {
+   "board": "sidi",
+   "build_date": "2026-12-30",
+   "source_commit": "6b3865c8c86248fa87b7e6e810543b6dab23c9d6",
+   "sha256": "ce13977ec873488a7d5cf5d36c0f4cff5f0906571a0255484f41fdb9be26c7df",
+   "record": "verification/build-20261230.json",
+   "seed": 3
+  },
+  {
+   "board": "mister",
+   "build_date": "2026-12-30",
+   "source_commit": "475e9eb18b6e6f05c611f5389c0daf538e90cca7",
+   "sha256": "e49965cd6587e462ae0a7ba4683598ee1f8ff427be4459a1053641af1f3de435",
+   "record": "verification/build-20261230.json",
+   "seed": 2
+  }
+ ],
+ "known_exceptions": [
+  {
+   "board": "sidi",
+   "path": "SPI_DO, the SPI data output towards the microcontroller of the board",
+   "setup_margin_ns": -1.375,
+   "condition": "slow corner at 85 C, with the worst-case figures of the data sheet of the microcontroller",
+   "status": "accepted; every other path passes",
+   "documentation": "config/boards/sidi/README.md"
+  }
+ ],
+ "notes": [
+  "Each component has its own version number; all start at 0.1.0.",
+  "release.commit is the single commit of the component's release repository built from the same tree as development.commit.",
+  "In the development repository the submodules point to the development commits listed here; in the release repository, to the release commits.",
+  "bitstreams.source_commit is a commit of the development repository."
+ ]
+}

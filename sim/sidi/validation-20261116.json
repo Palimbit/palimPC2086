@@ -1,0 +1,162 @@
+{
+  "schema": "pc2086-sidi-validation-v1",
+  "date": "2026-11-16",
+  "overall_status": "PASS-functional-simulation-and-accepted-timing-gate",
+  "physical_tested": false,
+  "SD_ARM_flash_JTAG_changed": false,
+  "ROMs_in_repository": false,
+  "compiled_profile": {
+    "CPU_MHz": 8,
+    "RAM_KiB": 640,
+    "parity": true,
+    "RAM_cache_KiB": 8,
+    "VRAM_cache_KiB": 16,
+    "HD": "WD1004A",
+    "AdLib": "JTOPL2",
+    "FPGA": "EP4CE22F17C8",
+    "Quartus": "21.1.0 Build842",
+    "seed": 7
+  },
+  "results": {
+    "gate_unit": {
+      "path": "builds/palimPC2086-dev/build/sidi-gate-unit-20261116-r1/result.json",
+      "sha256": "f18c3afd6bf348bdebb42ea981e17fedf99d6b863c3bc5c772d114a4351e721b",
+      "status": "PASS",
+      "tests": 8
+    },
+    "physical_no_IOE_control": {
+      "path": "builds/palimPC2086-dev/build/sidi-no-ioe-20261116-r1/control-result.json",
+      "sha256": "496f27c4842467e34ccbdac7f90ed7a12dc9db576d0cd9364d30d22b5b693435",
+      "status": "PASS",
+      "scope": "Completed strict STA rejects actual IOE loss and MISO-bound violation; map/fit pass, STA deliberately exits3, no RBF; an additional internal setup failure is retained, so attribution is not exclusive.",
+      "seed": 6,
+      "comparison_scope": "IOE ON/OFF pair at seed6; identical HDL/SDC. Adopted strict-gate candidate uses seed7. No claim of a seed7 physical negative run."
+    },
+    "video_AdLib": {
+      "path": "builds/palimPC2086-dev/build/sidi-video-20261116-r1/result.json",
+      "sha256": "068ddc4f511865fa2fe3522d4ce858fa69862c158144f73795e4ac5cb315fa8e",
+      "status": "PASS",
+      "scenarios": 7
+    },
+    "RAM_parity_DMA_refresh": {
+      "path": "builds/palimPC2086-dev/build/sidi-system-memory-20261116-r4/result.json",
+      "sha256": "83f3420f6d6cadf349257e08b047462a995a682a0d7327c18eb49c7d463d9e86",
+      "status": "PASS",
+      "consumed_error_responses": 1
+    },
+    "FDC_read_write_readback": {
+      "path": "builds/palimPC2086-dev/build/sidi-fdc-20261116-r4/result.json",
+      "sha256": "c984de744c025af4bdaf491340801898a50985747e8fe72e1369e9f47acb9a36",
+      "status": "PASS",
+      "refresh_variants": [
+        "off",
+        "PIT1_DMA0_on"
+      ],
+      "sectors": "readLBA0/writeLBA1/readLBA1",
+      "immutable_reference": true
+    },
+    "SiDi_fit_seed7": {
+      "path": "builds/palimPC2086/build/sidi-fit-20261116-seed7-r1/candidate-result.json",
+      "sha256": "1a9453b2c52235fc9783ad0e16c064eca2760af5b232b7a82af43463d9478072",
+      "status": "PASS",
+      "LE": 22207,
+      "M9K": 66,
+      "registers": 8300,
+      "multipliers_9bit": 32,
+      "setup_min_ns": 0.087,
+      "hold_min_ns": 0.147,
+      "RBF_generated": false
+    },
+    "original_cold_POST_DOS": {
+      "path": "builds/palimPC2086-dev/build/sidi-cold-20261116-r2/result.json",
+      "sha256": "7435f349bcd2e46fd82f648fb18742534eb4aa3764ef480893ab07ddb3de6d95",
+      "status": "PASS",
+      "final_cycle": 1601906080,
+      "POST_handoff_cycle": 1315025663,
+      "bootsector_entry_cycle": 1350189257,
+      "read_sectors": 159,
+      "written_sectors": 0,
+      "RAM_KiB": 640,
+      "keyboard_resets": 2,
+      "original_system_video_keyboard_ROMs": true,
+      "firmware_patched": false,
+      "CPU_state_injected": false,
+      "HDL_hashes_equal_seed7_fit": 136
+    }
+  },
+  "timing_evidence": {
+    "gate": {
+      "path": "builds/palimPC2086/build/sidi-fit-20261116-seed7-r1/timing-gate.txt",
+      "sha256": "0db2666beefcd4f19050d2bcc3de69c18d597b18f79fb1efc4f1cc0698181f30"
+    },
+    "MISO_corners": {
+      "path": "builds/palimPC2086/build/sidi-fit-20261116-seed7-r1/spi-miso-corners.csv",
+      "sha256": "7c7b1d07610868f82537e8bcfed95e976c1adac78e0f203c42ffc2d3affbefff"
+    },
+    "summary": {
+      "path": "builds/palimPC2086/build/sidi-fit-20261116-seed7-r1/timing-summary.txt",
+      "sha256": "81a6eef61786db94e717565d368c1f2f8847270f9e562e0e080adb271607724a"
+    },
+    "exception_limit_ns": 6.01,
+    "SAM7S_worst_case_closed": false,
+    "SAM7S_informational_slack_ns": [
+      -1.375,
+      -0.841,
+      0.993
+    ]
+  },
+  "pending": {},
+  "retained_rejections": [
+    {
+      "path": "builds/palimPC2086-dev/build/sidi-fit-20261116-r1/candidate-result.json",
+      "sha256": "8fbab8bd0d400692e80897ca9f53a592f5a3335852b19f16a1f52ba73b61909e",
+      "status": "FAIL",
+      "reason": "Seed6 fits area but strict internal hold rejects -0.709ns RPC-cache-to-M9K; neither constraints nor RTL were relaxed."
+    }
+  ],
+  "limitations": [
+    "External clean original ROM/DOS assets stay outside Git and are hash verified by each input-using runner.",
+    "Authored video and FDC fixtures do not certify original BIOS/DOS/game boot; that requires the separate pending cold run.",
+    "RAM functional BFM and SDRAM command simulation do not certify physical PLL/PHY or real TV/VGA/audio hardware.",
+    "The accepted PC2086-specific MISO regression exception is informational relative to the SAM7S worst-case datasheet budget; worst-case closure remains false.",
+    "No ARM firmware is executed, no SD/flash/JTAG is written, and no candidate is publicly published."
+  ],
+  "fixture_origin": {
+    "path": "tests/sidi/memory/ORIGIN.json",
+    "sha256": "64670b3e4c0a5c2ff554c7fab61103aad50dab7d4f0ee4e152ee428c7354e737"
+  },
+  "qualification_tooling_sha256": {
+    "tools/sidi_memory.py": "b322886eb89aa19298f95a6e5a62d9bd87f533bd9e5aae822e3a07e4034c05e1",
+    "tools/sidi_control.py": "15d710472ee8890365036dc338b3c10755b594050b1159a59812e51cbd2d6e8f",
+    "tools/sidi_spi_gate.py": "4e98fc3affe1917da85336770c4cb55ce23f059e3cb57a660e68b508dc1c94e9",
+    "tests/sidi/test_gate.py": "a02a9391277876f9d1ae3cc6efc07f99fb3f016be714c82917a23f6eea25d175"
+  },
+  "cold_captures_external_to_Git": {
+    "post-tv.ppm": {
+      "path": "builds/palimPC2086-dev/build/sidi-cold-20261116-r2/post-tv.ppm",
+      "sha256": "cb7b76270d53028e98305f97cbbc8292945a45b923bc7e91e09291d3f04b4e38"
+    },
+    "dos-tv.ppm": {
+      "path": "builds/palimPC2086-dev/build/sidi-cold-20261116-r2/dos-tv.ppm",
+      "sha256": "85cb8fea34995387e77a203f161a582a03582cb66a35b27097df32a7c9662877"
+    },
+    "post-screen.txt": {
+      "path": "builds/palimPC2086-dev/build/sidi-cold-20261116-r2/post-screen.txt",
+      "sha256": "c5c3479272e2b136087096720d7a8d1743b1e9b641c28d73be7b28e679536c35"
+    },
+    "dos-screen.txt": {
+      "path": "builds/palimPC2086-dev/build/sidi-cold-20261116-r2/dos-screen.txt",
+      "sha256": "72f44fc58b9e0e4b51bd8b31b40d81761dc0a37f1ba5c6d6f7718844545c20c1"
+    }
+  },
+  "cold_diagnostics": {
+    "run_log": {
+      "path": "builds/palimPC2086-dev/build/sidi-cold-20261116-r2/run.log",
+      "sha256": "33688706b5d746db5e8e75ae2a5f477d1d46a1842d6d3ad73fcc52c5feff029a"
+    },
+    "run_seconds": 5504.3480939,
+    "transient_video_fault_edges": 18,
+    "last_video_fault_active": false,
+    "note": "Transient renderer diagnostic pulses during firmware video programming are retained in the raw log; no claim of zero warnings over the whole boot. Original BIOS reached POST handoff, DOS marker and final captures."
+  }
+}

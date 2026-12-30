@@ -1,0 +1,190 @@
+{
+ "schema": "palimPC2086-build-record-v1",
+ "date": "2026-11-21",
+ "state": "Both boards build with the execution unit of palim8086 (COMPACT_EXECUTION_UNIT=1) and pass their timing checks, the SiDi with its accepted SPI_DO exception. Nothing was tried on a board.",
+ "tool": "Intel Quartus Prime Lite 21.1",
+ "manifest_sha256": "2f9615e4a4375dc5c7fd5634fb258f00712e04982fa9eed2a0d63685178a664e",
+ "components": {
+  "palim8086": "8d198053ffec2323061b680331b33f6a847d113a",
+  "palimPCPeripherals": "8d783d29f3d9e10c5f4d6766efddb1ddb51481df",
+  "palimEMS": "dd698d738c250d0c34bc19b1df06c6d65654c2e4",
+  "palimPVGA1A": "621d945cbb2dcaa539339d6e2492fbb9c0287693"
+ },
+ "component_pin_note": "palim8086 is pinned to the head of its pull request #12 (feature/compact-execution-unit). The builds were made at its first commit, 8908d74; the second commit changes no RTL and the manifest of compiled inputs is the same (manifest_sha256 above). When that pull request is merged, the pin has to move to the merge commit.",
+ "change": {
+  "removed": "rtl/pc2086_8086_eu.sv, the PC2086 copy of the execution unit",
+  "now": "vendor/palim8086/rtl/cpu/palim8086_eu.sv and palim8086_eu_compact.sv are compiled; rtl/pc2086_native.sv sets COMPACT_EXECUTION_UNIT=1 on palim8086_isolated; the SiDi AUTO_RESOURCE_SHARING OFF assignment follows the entity palim8086_eu_compact",
+  "behaviour": "The CPU gains the two corrections the copy lacked: the BRANCH_FILL interrupt boundary (palim8086 9b67684) and the suspension of prefetching after a taken conditional jump (palim8086 35d5071). The bitstreams therefore differ from those of 21 November."
+ },
+ "sidi": {
+  "device": "EP4CE22F17C8",
+  "seed": 2,
+  "logic_elements": 22253,
+  "combinational_functions": 22094,
+  "registers": 8168,
+  "memory_bits": 377260,
+  "multiplier_9bit_elements": 35,
+  "logic_elements_available": 22320,
+  "timing_accepted": true,
+  "every_path_but_SPI_DO_passes": true,
+  "worst_ns_by_corner": {
+   "8_slow_1200mv_85c": {
+    "setup": 0.459,
+    "hold": 0.42,
+    "recovery": 4.133,
+    "removal": 1.197,
+    "SPI_DO_setup_at_microcontroller": -1.386,
+    "SPI_DO_pin_delay": 5.516
+   },
+   "8_slow_1200mv_0c": {
+    "setup": 1.011,
+    "hold": 0.383,
+    "recovery": 4.178,
+    "removal": 1.103,
+    "SPI_DO_setup_at_microcontroller": -0.849,
+    "SPI_DO_pin_delay": 4.979
+   },
+   "MIN_fast_1200mv_0c": {
+    "setup": 1.753,
+    "hold": 0.144,
+    "recovery": 7.183,
+    "removal": 0.506,
+    "SPI_DO_setup_at_microcontroller": 0.987,
+    "SPI_DO_pin_delay": 3.143
+   }
+  },
+  "SPI_DO_note": "The setup slack of SPI_DO towards the board microcontroller is negative: the known, accepted exception of the SiDi builds (config/boards/sidi/spi-miso-exception.json), checked by tools/sidi_spi_exception.py. The setup figures above exclude that path.",
+  "rbf_sha256": "55095cff58c73e7a53aea4c088c209053d1335eecbf467549d43b7f4faaff394",
+  "fit_summary_sha256": "844370e6a998b7e94ab7e7c9323e15bbb014d0151fe8f014597102bd337601c7",
+  "timing_summary_sha256": "cd4f551b7ce8856ea52e5e2d4ae3a719ac4109e2a5c23b68655ccfad794b5ad4",
+  "seed_trials": {
+   "note": "Seed 3, the seed of the reference build, fits (22,272 logic elements) but fails setup by -1.043 ns at 8_slow_1200mv_85c: 273 negative paths, all from reset_out of the 8284 clock generator model to registers of the hard disk controller, the floppy controller and the SiDi manager. Seed 2 passes and is the build recorded here. Seeds 1, 4 and 5 were not built.",
+   "3": {
+    "logic_elements": 22272,
+    "setup_ns": -1.043,
+    "hold_ns": 0.142,
+    "passed": false
+   },
+   "2": {
+    "passed": true
+   }
+  },
+  "seed_note": "The SEED assignment of boards/sidi/pc2086.qsf is 2. The profile in config/build-inputs.json still carries the label seed 3; it is informative and not passed to Quartus."
+ },
+ "mister": {
+  "device": "5CSEBA6U23I7",
+  "seed": 1,
+  "ALMs": 19541,
+  "registers": 24821,
+  "memory_bits": 2008797,
+  "DSP_blocks": 60,
+  "ALMs_available": 41910,
+  "timing_passed": true,
+  "worst_ns_by_corner": {
+   "7_slow_1100mv_100c": {
+    "setup": 0.125,
+    "hold": 0.237,
+    "recovery": 0.799,
+    "removal": 0.693
+   },
+   "7_slow_1100mv_-40c": {
+    "setup": 0.031,
+    "hold": 0.105,
+    "recovery": 1.693,
+    "removal": 0.644
+   },
+   "MIN_fast_1100mv_100c": {
+    "setup": 3.182,
+    "hold": 0.135,
+    "recovery": 3.625,
+    "removal": 0.304
+   },
+   "MIN_fast_1100mv_-40c": {
+    "setup": 3.587,
+    "hold": 0.089,
+    "recovery": 5.137,
+    "removal": 0.259
+   }
+  },
+  "video_pll_placement": {
+   "verified": true,
+   "counter": 5,
+   "location": "PLLOUTPUTCOUNTER_X89_Y5_N1"
+  },
+  "rbf_sha256": "34711b238daa6e06bb47c783bcf35125c86fb06f1d46c8bc16fa140ed7bef3b1",
+  "fit_summary_sha256": "6c284a04da954cfc8e134bb05b8ed35c0bf01c883fcdf99528a0605ef7b926c9",
+  "timing_summary_sha256": "73830277044dd5f09461859824222e9bd4e53fed6844c133ba5d4d8b93346014",
+  "seed_trials": {
+   "note": "Only seed 1 was built."
+  }
+ },
+ "reference": {
+  "note": "verification/build-20261121.json: the former copy of the execution unit, same tool.",
+  "sidi_seed_3": {
+   "logic_elements": 22235,
+   "setup": 0.41,
+   "hold": 0.11
+  },
+  "mister_seed_1": {
+   "ALMs": 19350,
+   "setup": 0.3,
+   "hold": 0.085
+  }
+ },
+ "area": {
+  "core": "PC2086 (palimPC2086-dev, branch feature/component-execution-unit), Quartus Prime Lite 21.1",
+  "sidi_EP4CE22F17C8": {
+   "standard_unit_after_synthesis": {
+    "combinational_cells": 7319,
+    "registers": 782,
+    "design": "does not fit: 23,716 combinational nodes for 22,320 (palimPC2086 draft PR #2)"
+   },
+   "compact_unit_after_synthesis": {
+    "combinational_cells": 5728,
+    "registers": 875
+   },
+   "compact_unit_after_fit": {
+    "logic_cells": 5766,
+    "registers": 875
+   },
+   "former_PC2086_copy_after_synthesis": {
+    "combinational_cells": 5735,
+    "registers": 875
+   },
+   "former_PC2086_copy_after_fit": {
+    "logic_cells": 5788,
+    "registers": 875
+   },
+   "design_logic_elements": {
+    "compact": 22253,
+    "former_copy": 22235,
+    "available": 22320
+   },
+   "seed": 2
+  },
+  "mister_5CSEBA6U23I7": {
+   "compact_unit_after_fit_ALMs": 3255.9,
+   "former_PC2086_copy_after_fit_ALMs": 3128.5,
+   "design_ALMs": {
+    "compact": 19541,
+    "standard_unit": 19331,
+    "former_copy": 19350,
+    "available": 41910
+   },
+   "note": "On the Cyclone V the compact unit saves nothing: with the standard unit the design took 19,331 ALMs (palimPC2086 draft PR #2).",
+   "seed": 1
+  }
+ },
+ "checks_run": {
+  "prepare_verify_only": "both boards pass",
+  "lint": "tools/check_lint.py with Verilator 5.050: 0 messages and 0 open inputs on both boards",
+  "sim/sidi/test_gate.py": "8 tests pass",
+  "sim/wd/run_e4.py": "passes: E4 diagnostic and ECC fault control (the hard disk controller on its own; it does not use the CPU)",
+  "CPU": "The two execution units were compared in palim8086 itself: verification/compact-execution-unit-20261121.json of that repository"
+ },
+ "not_done": [
+  "No simulation of the whole machine: the benches under sim/ other than the two listed have no runner in this layout",
+  "Not loaded on a SiDi or a MiSTer board",
+  "The bitstreams are local files and are not part of the repository"
+ ]
+}

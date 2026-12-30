@@ -1,0 +1,57 @@
+{
+ "schema": "palimPC2086-build-record-v1",
+ "date": "2026-12-15",
+ "tool": "Intel Quartus Prime Lite 21.1",
+ "change": "MiSTer: the hard disk controller is fitted by default (Hard disk controller,On,Off, status bit 13, 0 = on; bit 12 no longer read) and its ROM loads at core start from games/PC2086/boot1.rom (HPS index 40h); file entry 3 still overrides it. File routing and machine start move to pc2086_mister_files: the machine starts once the system ROM is ready and the controller is off, its ROM is ready, or 2^25 clocks (about 0.7 s at 48 MHz) pass with no file arriving; then the BIOS finds no hard disk. Before, with bit 12 set in a saved configuration and nothing loading file entry 3 at start, the machine waited forever.",
+ "commit": "2a4fcd1",
+ "physical_tested": false,
+ "hps_boot_files": "Main_MiSTer user_io_init sends boot0.rom-boot3.rom with index N<<6 (00h, 40h, 80h, C0h) in that order, then boot.rom (index 0) unless boot0.rom was loaded from a remembered F0 entry.",
+ "builds": {
+  "mister": {
+   "seed": 1,
+   "area": "22,331 ALM",
+   "registers": 27300,
+   "memory": "268 / 553 RAM blocks",
+   "dsp_blocks": "62 / 112",
+   "worst_ns_by_corner": {
+    "7_slow_1100mv_100c": {
+     "setup": 0.334,
+     "hold": 0.173
+    },
+    "7_slow_1100mv_-40c": {
+     "setup": 0.363,
+     "hold": 0.163
+    },
+    "MIN_fast_1100mv_100c": {
+     "setup": 3.324,
+     "hold": 0.035
+    },
+    "MIN_fast_1100mv_-40c": {
+     "setup": 3.789,
+     "hold": 0.016
+    }
+   },
+   "timing_summary_min": {
+    "setup": 0.334,
+    "hold": 0.016
+   },
+   "rbf": "PC2086_sound_20261215d.rbf",
+   "rbf_sha256": "2955b104e182558a6f30647e1d91881fca6852b01067780bea28034567ec7aa7",
+   "readme_sha256": "27479e4cdb9452ef5fa0ac6c9f2f74b3885f02452cdf201abe433edd02787b20",
+   "notes": [
+    "First seed tried.",
+    "43 ALM more than build-20261215-sb-component.json (22,288).",
+    "Video PLL counter placement verified (counter 5)."
+   ]
+  }
+ },
+ "sidi": "not rebuilt: its compiled inputs and their hashes are unchanged; menu and sources untouched",
+ "simulations": {
+  "test_mister_sound": "passed: sound bench 52 checks; files bench 23 checks (HPS order 40h, 80h, 0; order 0, 40h, 80h; no boot1.rom with the controller on starts after the wait; controller off; a download restarts the wait; DSP routing of 80h, 5, 45h). A mutant without the wait fails it.",
+  "sim/sidi/test_gate.py": "passed, 8 tests",
+  "sim/wd/run_e4.py": "passed",
+  "sim/video/run.py": "passed, 32 checks",
+  "prepare_verify_only": "sidi (154 files) and mister (236 files) passed"
+ },
+ "lint": "both boards passed, Verilator 5.050"
+}

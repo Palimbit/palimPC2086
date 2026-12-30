@@ -1,0 +1,67 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Waivers for tools/check_lint.py. Everything else in the project's own RTL
+// has to be clean under Verilator -Wall.
+`verilator_config
+// Code by other authors is compiled as it is: jtopl, jt8051, the MiSTer
+// framework and, linted in their own repositories, the Palimbit components. A lint_off
+// without a rule does not cover the style rules, so they are listed, and
+// UNUSEDSIGNAL needs an explicit match to apply to a whole file.
+lint_off -file "*jtopl*"
+lint_off -rule UNUSEDSIGNAL -file "*jtopl*" -match "*"
+lint_off -rule UNUSEDPARAM -file "*jtopl*"
+lint_off -rule UNDRIVEN -file "*jtopl*"
+lint_off -rule DECLFILENAME -file "*jtopl*"
+lint_off -rule GENUNNAMED -file "*jtopl*"
+lint_off -rule EOFNEWLINE -file "*jtopl*"
+lint_off -rule PROCASSINIT -file "*jtopl*"
+lint_off -rule VARHIDDEN -file "*jtopl*"
+lint_off -rule IMPLICITSTATIC -file "*jtopl*"
+lint_off -file "*jt8051*"
+lint_off -rule UNUSEDSIGNAL -file "*jt8051*" -match "*"
+lint_off -rule UNUSEDPARAM -file "*jt8051*"
+lint_off -rule UNDRIVEN -file "*jt8051*"
+lint_off -rule DECLFILENAME -file "*jt8051*"
+lint_off -rule GENUNNAMED -file "*jt8051*"
+lint_off -rule EOFNEWLINE -file "*jt8051*"
+lint_off -rule PROCASSINIT -file "*jt8051*"
+lint_off -rule VARHIDDEN -file "*jt8051*"
+lint_off -rule IMPLICITSTATIC -file "*jt8051*"
+lint_off -file "*sys*emu_ports.vh"
+lint_off -rule UNUSEDSIGNAL -file "*sys*emu_ports.vh" -match "*"
+lint_off -rule UNUSEDPARAM -file "*sys*emu_ports.vh"
+lint_off -rule UNDRIVEN -file "*sys*emu_ports.vh"
+lint_off -rule DECLFILENAME -file "*sys*emu_ports.vh"
+lint_off -rule GENUNNAMED -file "*sys*emu_ports.vh"
+lint_off -rule EOFNEWLINE -file "*sys*emu_ports.vh"
+lint_off -rule PROCASSINIT -file "*sys*emu_ports.vh"
+lint_off -rule VARHIDDEN -file "*sys*emu_ports.vh"
+lint_off -rule IMPLICITSTATIC -file "*sys*emu_ports.vh"
+lint_off -file "*vendor*"
+lint_off -rule UNUSEDSIGNAL -file "*vendor*" -match "*"
+lint_off -rule UNUSEDPARAM -file "*vendor*"
+lint_off -rule UNDRIVEN -file "*vendor*"
+lint_off -rule DECLFILENAME -file "*vendor*"
+lint_off -rule GENUNNAMED -file "*vendor*"
+lint_off -rule EOFNEWLINE -file "*vendor*"
+lint_off -rule PROCASSINIT -file "*vendor*"
+lint_off -rule VARHIDDEN -file "*vendor*"
+lint_off -rule IMPLICITSTATIC -file "*vendor*"
+// jtopl sets a timescale and the rest of the design does not.
+lint_off -rule TIMESCALEMOD
+// Outputs that a board does not use (debug probes, spare ports) are left
+// unconnected on purpose. check_lint.py verifies separately that no instance
+// leaves an input unconnected, which is the case these rules would also hide.
+lint_off -rule PINMISSING
+lint_off -rule PINCONNECTEMPTY
+// Registers that have a power-up value and are also assigned in a process:
+// both are intended, the FPGA starts from the declared value.
+lint_off -rule PROCASSINIT
+// The MiSTer framework fixes the module names "emu" and "pll".
+lint_off -rule DECLFILENAME -file "*pc2086_mister.sv"
+lint_off -rule DECLFILENAME -file "*pc2086_mister_pll.sv"
+// A helper used by one module only is kept in the file of that module.
+lint_off -rule DECLFILENAME -file "*pc2086_cached_memory.sv" -match "*'pc2086_cache_ram'*"
+lint_off -rule DECLFILENAME -file "*pc2086_sidi_pll.sv" -match "*'pc2086_sidi_video_switch'*"
+// The cache RAM module names its array like the instance that holds it; the
+// name is part of the netlist the SiDi fit was closed with.
+lint_off -rule VARHIDDEN -file "*pc2086_cached_memory.sv"

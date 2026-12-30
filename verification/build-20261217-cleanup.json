@@ -1,0 +1,88 @@
+{
+ "schema": "palimPC2086-build-record-v1",
+ "date": "2026-12-17",
+ "tool": "Intel Quartus Prime Lite 21.1",
+ "change": "Release cleanup. The components are bumped to their cleaned-up revisions (palim8086 1347849, palimPCPeripherals 40063c3, palimEMS 2084427, palimPVGA1A e656290, palim8049 910c919, palimDriveSound ec2399a, palimSoundBlaster b5aeba2). Comments describe the circuits only. Unused code is removed: rtl/pc2086_memory.sv and three palimPVGA1A files that no board instantiated (palim_pvga1a_retrace_delay.v, palim_pvga1a_video.v, palim_pvga1a_vram_bram.v) leave the file lists; the audio mixer loses its tied-off Covox input; the SiDi manager, the RTC and the two caches lose outputs nothing read, activity counters and fault-injection parameters that were always 0. No behaviour change is intended.",
+ "base_commit": "6abc0ff",
+ "physical_tested": false,
+ "builds": {
+  "sidi": {
+   "seed": 1,
+   "area": "22,025 / 22,320 LE (99 %)",
+   "registers": 8295,
+   "memory": "389,789 bits",
+   "multiplier_9bit_elements": 38,
+   "worst_ns_by_corner": {
+    "8_slow_1200mv_85c": {
+     "setup": 0.479,
+     "hold": 0.408
+    },
+    "8_slow_1200mv_0c": {
+     "setup": 1.015,
+     "hold": 0.384
+    },
+    "MIN_fast_1200mv_0c": {
+     "setup": 1.753,
+     "hold": 0.144
+    }
+   },
+   "timing_summary_min": {
+    "setup": 0.479,
+    "hold": 0.144
+   },
+   "SPI_DO_pin_delay_slow_85c_ns": 5.511,
+   "SPI_exception_gate_passed": true,
+   "rbf_sha256": "d56636882825cdfa94de0fb57be18c2a97229ef197d9809645c0c7721317421f",
+   "readme_sha256": "6bc37c3b44c8154f122d5dae2e2125b8dbfaf06da43b04f4c34f9f8910aeaac0",
+   "notes": [
+    "First seed tried; all steps passed.",
+    "Against build-20261217-analog-auto (seed 1, 22,055 LE, 8,295 registers, worst setup 0.484 ns, hold 0.108 ns): -30 LE."
+   ]
+  },
+  "mister": {
+   "seed": 2,
+   "area": "22,165 ALM",
+   "registers": 27338,
+   "memory": "268 / 553 RAM blocks",
+   "dsp_blocks": "62 / 112",
+   "worst_ns_by_corner": {
+    "7_slow_1100mv_100c": {
+     "setup": 0.035,
+     "hold": 0.18
+    },
+    "7_slow_1100mv_-40c": {
+     "setup": 0.129,
+     "hold": 0.133
+    },
+    "MIN_fast_1100mv_100c": {
+     "setup": 2.878,
+     "hold": 0.039
+    },
+    "MIN_fast_1100mv_-40c": {
+     "setup": 3.642,
+     "hold": 0.019
+    }
+   },
+   "timing_summary_min": {
+    "setup": 0.035,
+    "hold": 0.019
+   },
+   "rbf_sha256": "b11f406e3c560ae26412c31fe50236b1c4db727793932e74dd9a46fd082cbbab",
+   "readme_sha256": "d3d8a6c8bf868a2bfe6a49de90fe076c7c41f4fc54e84f1c15a68372eedde1bf",
+   "notes": [
+    "Seed 1 (the seed in boards/mister/PC2086.qsf): synthesis, the post-map crossing check and the fit passed (22,196 ALM, 27,363 registers); the timing gate stopped on one setup path of the MiSTer framework scaler, ascal o_vacpt[10] to o_vpixq_pre[2].r[7] on the HDMI clock, -0.022 ns at 7_slow_1100mv_-40c (other corners: setup 0.041, 3.201, 3.637 ns; hold 0.250, 0.123, 0.101, 0.082 ns). No bitstream.",
+    "Seed 2 (these figures): the same sources, with SEED 2 written into the staged project file only; all steps passed. Video PLL counter placement verified (counter 5).",
+    "Against build-20261217-analog-auto (seed 1, 22,164 ALM, 27,275 registers, worst setup 0.073 ns, hold 0.021 ns): +1 ALM."
+   ]
+  }
+ },
+ "simulations": {
+  "run": "before the bump, after the bump and after the cleanup; all passed each time, with the same results",
+  "test_mister_sound": "passed: sound bench 52 checks; files bench 28 checks",
+  "sim/sidi/test_gate.py": "passed: 8 tests",
+  "sim/video/run.py": "passed: 32 checks",
+  "sim/wd/run_e4.py": "passed: the controller and its three negative controls",
+  "prepare_verify_only": "sidi (150 files) and mister (232 files) passed; 154 and 236 before the four unused files left the lists"
+ },
+ "lint": "both boards passed, Verilator 5.050: no messages, no unconnected input (MiSTer 154 files, 2,166 inputs; SiDi 138 files, 1,875 inputs)"
+}

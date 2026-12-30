@@ -1,0 +1,87 @@
+{
+  "schema": "pc2086-authored-memory-fixture-origin-v1",
+  "license": "GPL-3.0-or-later, per the SPDX headers of the four files (earlier private working files carried a placeholder MIT header; see NOTICE.md)",
+  "source_role": "Authored host/RTL test infrastructure only; production sources are selected through the current qualified build manifest, never the old pc2086-fpga project",
+  "sources": [
+    {
+      "file": "system_memory_test.cpp",
+      "original": {
+        "path": "pc2086-fpga/sim/system_test.cpp",
+        "sha256": "5210ea914a15099223f15b336efb211cb86cb3c0c209954faf5808a8bd23eda9"
+      },
+      "curated_sha256": "16ba5f9bae9be1d6e482bd39116acd5a15cec4e2d20e32be97f72700606e7d5d"
+    },
+    {
+      "file": "pc2086_fdc_video_tb.sv",
+      "original": {
+        "path": "pc2086-fpga/sim/pc2086_fdc_video_tb.sv",
+        "sha256": "78b292275299a902ca74da92fb38de8f2d776aee61462053def1e8019926f214"
+      },
+      "curated_sha256": "27d759dba8daa796b9b7d729f559e04d8f0576c288fca93eb68ce23509254c61"
+    },
+    {
+      "file": "pc2086_fdc_video_host.cpp",
+      "original": {
+        "path": "pc2086-fpga/sim/pc2086_fdc_video_host.cpp",
+        "sha256": "4d451714e592dfe9145a14d7742636abf8ed75e8ca1347fb9e046a20fcf9942b"
+      },
+      "curated_sha256": "696f2377a646b84fb1513d98eb397e8e8957bf7c5999926c1d1076e5374b0188"
+    },
+    {
+      "file": "mist_host.hpp",
+      "original": {
+        "path": "pc2086-fpga/sim/mist_host.hpp",
+        "sha256": "f7f139bfbd74d3a7a7cd0ac2f4eef7b2c7c8e051c1cf56d04e1a916e14a4ed0f"
+      },
+      "curated_sha256": "f7f139bfbd74d3a7a7cd0ac2f4eef7b2c7c8e051c1cf56d04e1a916e14a4ed0f"
+    }
+  ],
+  "adaptations": [
+    "Select only RAM/unaligned access/ROM protection, parity-to-NMI, floppy DMA, PIT1/DMA0 refresh and backing-error functions; no original system BIOS observation functions or internal video tracing.",
+    "Use DUMMY_PORTS=1, SCAN_QUADS=1 and compile HD/AdLib inactive; no CPU register/state injection.",
+    "Replace old flat RAM/parity planes with native packed two 9-bit data/parity symbols in 16-bit slots: DWORD address 0x180000+guest/2, SDRAM halfword address 0x300000+guest. Model aligned 16-byte quad responses.",
+    "FDC fixture keeps authored MDA setup, validates three DMA operations/read-write-readback/final status, requires SDRAM refresh and PIT1/DMA0 traffic in the enabled variant, and uses a private in-memory disk overlay.",
+    "Remove obsolete requirement for external SDRAM scan traffic: 16 KiB VRAM cache hits need not access SDRAM. Keep active connector period checks; video rendering has separate qualification.",
+    "Increase FDC loop allowance from 10M to 30M to allow all three transfers; halt/marker/data/status criteria remain required."
+  ],
+  "MCU_reference_not_imported": {
+    "name": "mcs48_lab.hpp, an earlier MAME-derived keyboard laboratory",
+    "reason": "Only the omitted original-BIOS/keyboard observer functions of the original test used it. It is not in this tree, none of these files includes it, and the functions that used it were left out.",
+    "custody": "Not imported or distributed; this record only notes that the original test referred to it."
+  },
+  "retained_failed_attempts": [
+    {
+      "path": "builds\\palimPC2086-dev\\build\\sidi-system-memory-20261116-r1",
+      "reason": "Obsolete internal VGA-ready tracing no longer exists after current elaboration."
+    },
+    {
+      "path": "builds\\palimPC2086-dev\\build\\sidi-system-memory-20261116-r2",
+      "reason": "Old SCAN_QUADS=0 parameter rejected by the current cache assertion; retained as FAIL."
+    },
+    {
+      "path": "builds\\palimPC2086-dev\\build\\sidi-fdc-20261116-r1",
+      "reason": "Old external-SDRAM scanout traffic oracle does not apply to the current cached VRAM."
+    },
+    {
+      "path": "builds\\palimPC2086-dev\\build\\sidi-fdc-20261116-r2",
+      "reason": "DMA1536 and overlay transactions completed, but old flat-memory host address view read the guest completion marker incorrectly."
+    }
+  ],
+  "independent_review": {
+    "result": "Packed RAM and quad mapping confirmed coherent; two oracle sensitivities tightened and rerun as r4.",
+    "controls": [
+      "Backing-error negative requires exactly one consumed erroneous response handshake as well as guest fault and no completion marker.",
+      "FDC requires read LBA0, write LBA1, readback LBA1, exactly two reads and one write, preserving sector0 and comparing both buffers and written sector1 against an immutable copy of original sector0."
+    ]
+  },
+  "prior_passes_preserved": [
+    {
+      "path": "builds/palimPC2086-dev/build/sidi-system-memory-20261116-r3/result.json",
+      "sha256": "43fd726666f47dfc316528e2e41a07ecf79b8fbc14a76c54e63b10b02a481945"
+    },
+    {
+      "path": "builds/palimPC2086-dev/build/sidi-fdc-20261116-r3/result.json",
+      "sha256": "68a1e2807417f9aa2bb57eb35ecdff8b8173b30205314ec1115b19664f2a4ccf"
+    }
+  ]
+}

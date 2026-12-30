@@ -1,0 +1,157 @@
+{
+ "schema": "palimPC2086-build-record-v1",
+ "date": "2026-11-21",
+ "state": "Both boards build from this repository and pass their timing checks, the SiDi with its accepted SPI_DO exception.",
+ "tool": "Intel Quartus Prime Lite 21.1",
+ "manifest_sha256": "e3a154f8df51715f6c90707c63f941d1982249753f3aa16733ca8b85a3d49c40",
+ "components": {
+  "palim8086": "18b09227be3a554de836d61b6a48623d28aade1e",
+  "palimEMS": "dd698d738c250d0c34bc19b1df06c6d65654c2e4",
+  "palimPCPeripherals": "8d783d29f3d9e10c5f4d6766efddb1ddb51481df",
+  "palimPVGA1A": "621d945cbb2dcaa539339d6e2492fbb9c0287693"
+ },
+ "sidi": {
+  "device": "EP4CE22F17C8",
+  "seed": 3,
+  "logic_elements": 22235,
+  "logic_elements_available": 22320,
+  "registers": 8217,
+  "memory_bits": 377260,
+  "M9K_blocks": 64,
+  "multiplier_9bit_elements": 35,
+  "timing_accepted": true,
+  "every_path_but_SPI_DO_passes": true,
+  "worst_ns_by_corner": {
+   "8_slow_1200mv_85c": {
+    "setup": 0.41,
+    "hold": 0.343,
+    "recovery": 3.851,
+    "removal": 1.194,
+    "SPI_DO_setup_at_microcontroller": -1.381,
+    "SPI_DO_pin_delay": 5.511
+   },
+   "8_slow_1200mv_0c": {
+    "setup": 1.015,
+    "hold": 0.329,
+    "recovery": 4.185,
+    "removal": 1.096,
+    "SPI_DO_setup_at_microcontroller": -0.845,
+    "SPI_DO_pin_delay": 4.975
+   },
+   "MIN_fast_1200mv_0c": {
+    "setup": 1.753,
+    "hold": 0.11,
+    "recovery": 6.893,
+    "removal": 0.504,
+    "SPI_DO_setup_at_microcontroller": 0.99,
+    "SPI_DO_pin_delay": 3.14
+   }
+  },
+  "SPI_DO_note": "The setup slack of SPI_DO towards the board microcontroller is negative. It is the known, accepted exception of the SiDi builds: the pin delay has to stay within 6.010 ns (config/boards/sidi/spi-miso-exception.json) and every other path has to pass. The setup figures above exclude that path.",
+  "rbf_sha256": "9bb7ebe4bd6ad76553d11511be13b944357a7ff286bb105b50e19a9eb4cca20d",
+  "fit_summary_sha256": "3fbb9e87e7c4f97e737171866f1f164304d2939e741fa34fa6d0a59ba75bc77f",
+  "timing_summary_sha256": "f11310d9c80fc4b238b062917802a06167ddc5c9b31a9f2645b4fd91dabf63c2",
+  "note": "The bitstream is byte for byte the one of 20 November: the changes ported since then do not alter the SiDi design (its cache keeps the default size and has no write allocation).",
+  "seed_trials": {
+   "note": "Only seed 3 was built."
+  }
+ },
+ "mister": {
+  "device": "5CSEBA6U23I7",
+  "seed": 1,
+  "ALMs": 19350,
+  "ALMs_available": 41910,
+  "registers": 24803,
+  "RAM_blocks": 262,
+  "memory_bits": 2008797,
+  "DSP_blocks": 60,
+  "timing_passed": true,
+  "worst_ns_by_corner": {
+   "7_slow_1100mv_100c": {
+    "setup": 0.3,
+    "hold": 0.25,
+    "recovery": 1.594,
+    "removal": 0.705
+   },
+   "7_slow_1100mv_-40c": {
+    "setup": 0.304,
+    "hold": 0.136,
+    "recovery": 2.497,
+    "removal": 0.654
+   },
+   "MIN_fast_1100mv_100c": {
+    "setup": 3.272,
+    "hold": 0.105,
+    "recovery": 4.349,
+    "removal": 0.312
+   },
+   "MIN_fast_1100mv_-40c": {
+    "setup": 3.571,
+    "hold": 0.085,
+    "recovery": 4.941,
+    "removal": 0.267
+   }
+  },
+  "video_pll_placement": {
+   "verified": true,
+   "counter": 5,
+   "location": "PLLOUTPUTCOUNTER_X89_Y5_N1"
+  },
+  "rbf_sha256": "1addeef4fa6188a36e6ff2aba275178045678dc705127939a8a6654c3c297cf1",
+  "fit_summary_sha256": "4477e0741c7fab32ec17397d4f7453bd7c7de4190c5e8d1fb240208c5a09facf",
+  "timing_summary_sha256": "fadbd3c7b673bde25fd2acefec0cb713319bc6d46fdd098c7377bc15f28a2884",
+  "seed_trials": {
+   "note": "Only seed 1 was built with these sources. The failures of seeds 1 to 5 in the record of 20 November were of the sources before the video telemetry crossing was changed (08f0adf)."
+  }
+ },
+ "previous_record": {
+  "note": "Figures of the earlier layout. SiDi: commit 782dd8f rebuilt here with the same tool and seed. MiSTer: as stated in the message of commit 6630ba5 for its build of 19 November 2026; that build was not repeated here.",
+  "sidi_782dd8f": {
+   "seed": 3,
+   "logic_elements": 22257,
+   "registers": 8211,
+   "memory_bits": 377260,
+   "M9K_blocks": 64,
+   "multiplier_9bit_elements": 33,
+   "setup": 0.217,
+   "hold": 0.095,
+   "SPI_DO_pin_delay": 5.494
+  },
+  "mister_6630ba5_as_recorded": {
+   "seed": 1,
+   "ALMs": 19421,
+   "RAM_blocks": 262,
+   "setup_by_corner": [
+    0.328,
+    0.26,
+    3.189,
+    3.729
+   ],
+   "hold_by_corner": [
+    0.181,
+    0.101,
+    0.04,
+    0.021
+   ]
+  }
+ },
+ "checks_run": {
+  "prepare_verify_only": "both boards pass: 146 SiDi and 210 MiSTer inputs match their hashes",
+  "lint": "tools/check_lint.py with Verilator 5.050 passes on both boards, but only with the interim waivers of tools/lint.vlt (width, unused signal and parameter, mixed reset use, blocking assignment, file name, and one hidden name in the cache module). What it checks is elaboration, the rules left on, and that no instance leaves an input unconnected: 1,937 inputs on the SiDi, 2,002 on the MiSTer.",
+  "sim/sidi/test_gate.py": "8 tests pass",
+  "sim/wd/run_e4.py": "passes: E4 diagnostic and ECC fault control",
+  "sim/floppy/pc2086_floppy_change_tb.sv": "passed on 20 November, 113 checks; the module has not changed since"
+ },
+ "changes_since_20_november": [
+  "the four commits of experiment/mister-cache-20261118 (7b9e5bc, 08f0adf, e154df1, 6630ba5) ported to this layout",
+  "MiSTer: 128 KiB line cache that keeps written bytes; output stage on the video telemetry crossing in sys/hps_io.sv; first-pair answer and seven wait T as on the SiDi; floppy change on remount; hard disk images with HDF and HD2 extensions",
+  "cache size and write allocation are parameters set by the MiSTer board"
+ ],
+ "not_done": [
+  "No simulation of the machine was run for this revision: the benches under sim/ other than the three listed have no runner in this layout. The MiSTer storage, pins, video switch, AdLib and cold boot benches that 6630ba5 reports as passing were run on the earlier layout, not on this one",
+  "The sources are not clean under Verilator -Wall: lint passes only with the interim waivers of tools/lint.vlt",
+  "The MiSTer board of the earlier layout was not rebuilt here; its figures are taken from the commit message",
+  "Not loaded on a SiDi or a MiSTer board",
+  "The bitstreams are local files and are not part of the repository"
+ ]
+}

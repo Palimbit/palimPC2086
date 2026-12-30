@@ -1,0 +1,112 @@
+{
+  "schema": "pc2086-verified-MiSTer-fit-adoption-v1",
+  "verified": true,
+  "fit": "builds\\pc2086-mister-standard-20261116-r1\\build\\mister-standard-seed1-r1",
+  "build_result_sha256": "b84a3853d9024e9590639fbcb647cc72aee76d55b8be00d17e811478d58dc48d",
+  "prepared_sha256": "753da936e5e59bfb9d648b180e159048292230e9ffd4d59d4f716b64597c0466",
+  "compiler_inputs": 206,
+  "unchanged_non_QSF_inputs": 205,
+  "changed_compiler_inputs": [
+    "PC2086.qsf"
+  ],
+  "selected_QSF_sha256": "5daab89193fa753c89186b83c88109d0a91f9e17835eaef20d1786227c7cadb4",
+  "physical_controls": {
+    "effort": "STANDARD FIT",
+    "seed": 1
+  },
+  "physical_regional_network": null,
+  "regional_assignment_logs_verified": [],
+  "profile": {
+    "CPU_MHz": 8,
+    "RAM_KiB": 640,
+    "parity": true,
+    "RAM_cache_KiB": 8,
+    "VRAM_cache_KiB": 16,
+    "HD": "WD1004A",
+    "AdLib": "JTOPL2",
+    "source_baseline": "builds\\pc2086-mister-port-20261109-r1\\build\\full-r13-pc2086-id"
+  },
+  "corners": [
+    {
+      "corner": 0,
+      "condition": "7_slow_1100mv_100c",
+      "setup_ns": 0.025,
+      "hold_ns": 0.177,
+      "recovery_ns": 1.156,
+      "removal_ns": 0.718,
+      "pulse_ns": 1.041,
+      "CDC_groups": 30,
+      "CDC_net_delay_slack_ns": 4.566
+    },
+    {
+      "corner": 1,
+      "condition": "7_slow_1100mv_-40c",
+      "setup_ns": 0.223,
+      "hold_ns": 0.131,
+      "recovery_ns": 1.947,
+      "removal_ns": 0.665,
+      "pulse_ns": 1.041,
+      "CDC_groups": 30,
+      "CDC_net_delay_slack_ns": 4.843
+    },
+    {
+      "corner": 2,
+      "condition": "MIN_fast_1100mv_100c",
+      "setup_ns": 2.729,
+      "hold_ns": 0.037,
+      "recovery_ns": 4.148,
+      "removal_ns": 0.311,
+      "pulse_ns": 1.041,
+      "CDC_groups": 30,
+      "CDC_net_delay_slack_ns": 6.321
+    },
+    {
+      "corner": 3,
+      "condition": "MIN_fast_1100mv_-40c",
+      "setup_ns": 3.463,
+      "hold_ns": 0.019,
+      "recovery_ns": 4.993,
+      "removal_ns": 0.264,
+      "pulse_ns": 1.041,
+      "CDC_groups": 30,
+      "CDC_net_delay_slack_ns": 6.877
+    }
+  ],
+  "video_PLL": {
+    "schema": "pc2086-mister-video-pll-placement-v1",
+    "verified": true,
+    "physical_counter": 5,
+    "programmed_counter": 5,
+    "power_on_divider": [
+      8,
+      8
+    ],
+    "atom": "emu|video_pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter",
+    "physical_location": "PLLOUTPUTCOUNTER_X89_Y5_N1",
+    "fit_report_sha256": "5e6cd24620377a6a11ea70d29e87d03932392c433939a021c072cf2373469fcc",
+    "eda_netlist_sha256": "4a9cbea243ba0ca41108f6ff5259b4a77f446e23884e4c0fc82c78cf2b7dcc25",
+    "pll_rtl_sha256": "80b9ae07a1fcb6fa0846ce137c069b08f1f6b23813564864d40f1123245dbfcd"
+  },
+  "resources": {
+    "ALM": 19408,
+    "registers": 24542,
+    "memory_bits": 751325,
+    "M10K": 109,
+    "DSP": 59
+  },
+  "HDL_changed": false,
+  "constraints_changed": false,
+  "component_pins_changed": false,
+  "publication_authorized": false,
+  "applied": true,
+  "target_sha256": {
+    "palim-repositories\\publication\\palimPC2086\\boards\\mister\\PC2086.qsf": "5daab89193fa753c89186b83c88109d0a91f9e17835eaef20d1786227c7cadb4",
+    "palim-repositories\\publication\\palimPC2086\\config\\build-inputs.json": "d047c10bbe73001edff8f344b0ac68693b080b7c458f6187ca49a8f9d5a85d5b",
+    "palim-repositories\\development\\palimPC2086-dev\\boards\\mister\\PC2086.qsf": "5daab89193fa753c89186b83c88109d0a91f9e17835eaef20d1786227c7cadb4",
+    "palim-repositories\\development\\palimPC2086-dev\\config\\build-inputs.json": "e4566977f8e99da1ae93b921df262c02c5dafea303632af46b2df29797e1e058"
+  },
+  "administrative_follow_up": [
+    "Refresh LICENSE-REVIEW.json and PUBLICATION.json",
+    "Keep development/candidate histories and visibility unchanged"
+  ]
+}

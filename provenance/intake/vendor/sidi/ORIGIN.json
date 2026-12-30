@@ -1,0 +1,98 @@
+{
+  "purpose": "Platform transport/PHY only, no PC1640 machine integration",
+  "license": "MIT; original source notices retained",
+  "files": [
+    {
+      "source": "rtl/system/pc1640_mist_spi.sv",
+      "source_sha256": "7510ea271e41926051abe4490ae56ea23abbf4a465515c33ecec3da6d427bb53",
+      "upstream_copy": "vendor/sidi/upstream/pc1640_mist_spi.sv.txt",
+      "source_commit": "ab8e4efc5c10ebeb8876718d3b124768d76dc1d4",
+      "path": "platform/sidi/pc2086_mist_spi.sv",
+      "sha256": "87b74c0802c5b92a1cd16245c7d57c3e198a653e1d3d3baa6b33e3e775142065",
+      "modified": true,
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "previous_derivative_sha256": "50448dcc371db4dcbf85af3b82fc64c7de70f093f4b03dca6dfc021c5e6dd9fc",
+          "note": "Optional WD slot2, 8KiB loader/C8000 window and separate HD/FDC cache banks; upstream transport source/license retained."
+        }
+      ]
+    },
+    {
+      "source": "rtl/system/pc1640_spi_rx_clock.sv",
+      "source_sha256": "430d0cad515f4383de0e964638819dc2fbb534fe6f61b8614e750246f4817d52",
+      "upstream_copy": "vendor/sidi/upstream/pc1640_spi_rx_clock.sv.txt",
+      "source_commit": "ab8e4efc5c10ebeb8876718d3b124768d76dc1d4",
+      "path": "platform/sidi/pc2086_spi_rx_clock.sv",
+      "sha256": "bfbbeca0c16afd36e2295a5aa4f1dc56891a6e23bbb58b1e42fa47ef443a2207",
+      "modified": true
+    },
+    {
+      "source": "rtl/system/pc1640_sidi_manager.sv",
+      "source_sha256": "e4f8ea8fd6ca37f256410aca87fcf10e6c128859a1c4869d9ddcdaa584a41f77",
+      "upstream_copy": "vendor/sidi/upstream/pc1640_sidi_manager.sv.txt",
+      "source_commit": "ab8e4efc5c10ebeb8876718d3b124768d76dc1d4",
+      "path": "platform/sidi/pc2086_sidi_manager.sv",
+      "sha256": "9793041f19592d1b1683f32882293006df43c3e69fb13d9ee2051a6bfbf08488",
+      "modified": true,
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "previous_derivative_sha256": "f040a19a6b7fef8b46c08fb812367bcb30226dae993ddc6ef428cb750013d971",
+          "note": "Optional WD slot2, 8KiB loader/C8000 window and separate HD/FDC cache banks; upstream transport source/license retained."
+        }
+      ]
+    },
+    {
+      "source": "vendor/pc1512-board/pc1512_sdram_phy.sv",
+      "source_sha256": "a1f3505176a3269be98efad2148a2eaaafd5c27359031769ca356af0f118c7f3",
+      "upstream_copy": "vendor/sidi/upstream/pc1512_sdram_phy.sv.txt",
+      "source_commit": "ab8e4efc5c10ebeb8876718d3b124768d76dc1d4",
+      "path": "platform/sidi/pc1512_sdram_phy.sv",
+      "sha256": "82790b9216aa39cfb96b463922a24075760985d43c2df0b9829fe74a803600b0",
+      "modified": false
+    },
+    {
+      "source": "vendor/pc1512-board/LICENSE",
+      "source_sha256": "927ff83da6b35e6bc15d1e5eb4d1a76c5707d90b6fe1d631a90414424828e8a3",
+      "upstream_copy": "vendor/sidi/upstream/LICENSE.txt",
+      "source_commit": "ab8e4efc5c10ebeb8876718d3b124768d76dc1d4"
+    },
+    {
+      "source": "boards/sidi/pc1640-pins.qsf",
+      "source_sha256": "21821d9bdc887dd2b83f919b156dc7ca33204a60105b2c4d26e784d3c2dd30ec",
+      "upstream_copy": "vendor/sidi/upstream/pc1640-pins.qsf.txt",
+      "source_commit": "ab8e4efc5c10ebeb8876718d3b124768d76dc1d4",
+      "path": "boards/sidi/pins.qsf",
+      "sha256": "21821d9bdc887dd2b83f919b156dc7ca33204a60105b2c4d26e784d3c2dd30ec"
+    },
+    {
+      "source": "rtl/system/pc1640_mist_inputs.sv",
+      "source_commit": "ab8e4efc5c10ebeb8876718d3b124768d76dc1d4",
+      "source_sha256": "8d5dcce95ada8a37dc9795248cc808930bc25541221f22e2ef54266a5cf72313",
+      "upstream_copy": "vendor/sidi/upstream/pc1640_mist_inputs.sv.txt",
+      "path": "platform/sidi/pc2086_matrix_input.sv",
+      "sha256": "b461741032bb56e11074aae1e9457c72c37edc4b4c4eddf11a2e651a74c8441a",
+      "modified": true,
+      "scope": "set2 mapping only;102-key PC2086 matrix remains distinct"
+    },
+    {
+      "source": "sim/mist_host.hpp",
+      "source_commit": "ab8e4efc5c10ebeb8876718d3b124768d76dc1d4",
+      "source_sha256": "f7f139bfbd74d3a7a7cd0ac2f4eef7b2c7c8e051c1cf56d04e1a916e14a4ed0f",
+      "upstream_copy": "vendor/sidi/upstream/mist_host.hpp.txt",
+      "path": "sim/mist_host.hpp",
+      "sha256": "f7f139bfbd74d3a7a7cd0ac2f4eef7b2c7c8e051c1cf56d04e1a916e14a4ed0f",
+      "modified": false,
+      "scope": "authored test host only"
+    }
+  ],
+  "physical_qualification": false,
+  "adaptations": [
+    "Only transport/PHY reused; no PC1640 motherboard or keyboard state machine.",
+    "51200bytes: system16K/video32K/real keyboard2K; readbackCRC gates CPU release.",
+    "A/B720K, no inherited PC1640 NVR seed or HD/AdLib/Covox configuration.",
+    "Raw set2 mapped to GPIO, original40178/T48 creates all guest bytes.",
+    "SPI/PS2 mouse packets to original counters and keyboard T0/T1 buttons."
+  ]
+}

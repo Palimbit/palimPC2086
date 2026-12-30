@@ -1,0 +1,388 @@
+{
+  "release_note": "0.1.0: links to private development repositories removed, names and commits kept. SHA-256 of the original record: b2511c53888bbfcb8deba59e32a6ebcbe622969e97f72fde3200e996408edbf8",
+  "schema": "pc2086-component-reconciliation-v1",
+  "date": "2026-11-16",
+  "components": {
+    "palim8086": {
+      "repository": "Palimbit/palim8086-dev",
+      "revision": "af263cf33c786947e12cd35f7352020ef90a1a53",
+      "publication_repository": "https://github.com/Palimbit/palim8086.git",
+      "publication_revision": "88aa25f434f55f763b0aa63d8717f5c198a566c8",
+      "verification_marker": "NOTICE.md",
+      "profile": "PC2086 retained preimage-bound consumer derivatives"
+    },
+    "palimPCPeripherals": {
+      "repository": "Palimbit/palimPCPeripherals-dev",
+      "revision": "2affe4b31438c786ee5326d23a1c02e32ba51819",
+      "publication_repository": "https://github.com/Palimbit/palimPCPeripherals.git",
+      "publication_revision": "304a9158529006bfa1d0e61d955da25740f19e3d",
+      "verification_marker": "NOTICE.md",
+      "profile": "PC2086 retained preimage-bound consumer derivatives"
+    }
+  },
+  "providers": [
+    {
+      "board": "sidi",
+      "destination": "source/vendor/palim8086/rtl/cpu/pc1512_8086_biu.sv",
+      "provider": "vendor/palim8086/rtl/cpu/pc1512_8086_biu.sv",
+      "shared_sha256": "3aa5a4550137bfdfcb9789749c4ccfa555d7b2f3c2728014a57b9bcfc6f3cf3f",
+      "PC2086_sha256": "3aa5a4550137bfdfcb9789749c4ccfa555d7b2f3c2728014a57b9bcfc6f3cf3f",
+      "retained_source": "src/vendor/palim8086/rtl/cpu/pc1512_8086_biu.sv",
+      "derived": false
+    },
+    {
+      "board": "sidi",
+      "destination": "source/vendor/palim8086/rtl/cpu/pc1512_8086_eu.sv",
+      "provider": "vendor/palim8086/rtl/cpu/pc1512_8086_eu.sv",
+      "shared_sha256": "e88ecbd21be00e41c5df8530797c8867da55ed37b4f3b2f12c5ff753a0c7b347",
+      "PC2086_sha256": "d73d34b227c603cf9d5ba483ce8cd51ebaa071dc50964c8850f60d12557c1692",
+      "retained_source": "src/vendor/palim8086/rtl/cpu/pc1512_8086_eu.sv",
+      "derived": true
+    },
+    {
+      "board": "sidi",
+      "destination": "source/vendor/palim8086/rtl/cpu/pc1512_8086_frontend.sv",
+      "provider": "vendor/palim8086/rtl/cpu/pc1512_8086_frontend.sv",
+      "shared_sha256": "050a5a60286c0a4cf4b3d44c853e7ea4727873647ad9014970199a002b483a9d",
+      "PC2086_sha256": "050a5a60286c0a4cf4b3d44c853e7ea4727873647ad9014970199a002b483a9d",
+      "retained_source": "src/vendor/palim8086/rtl/cpu/pc1512_8086_frontend.sv",
+      "derived": false
+    },
+    {
+      "board": "sidi",
+      "destination": "source/vendor/palim8086/rtl/cpu/pc1512_8086_inputs.sv",
+      "provider": "vendor/palim8086/rtl/cpu/pc1512_8086_inputs.sv",
+      "shared_sha256": "bd7d3c9f69c67eea820d6c588556758941f6f279a0cb4aafc06fe8a8e35b0b97",
+      "PC2086_sha256": "b2e69d12df6c366fa9f4702b1261e5a959177f0c1aed36935bdd6e8e785b20a6",
+      "retained_source": "src/vendor/palim8086/rtl/cpu/pc1512_8086_inputs.sv",
+      "derived": true
+    },
+    {
+      "board": "sidi",
+      "destination": "source/vendor/palim8086/rtl/cpu/pc1512_8086_isolated.sv",
+      "provider": "vendor/palim8086/rtl/cpu/pc1512_8086_isolated.sv",
+      "shared_sha256": "a788046220427caa7dd309cdc5a8ea5e909a0ebff85fd9170b9c0a7a3b2fd7b3",
+      "PC2086_sha256": "acef2e781638c23daa71b8ae6784a1b8610eab2f9a2237427799b9d8668126e0",
+      "retained_source": "src/vendor/palim8086/rtl/cpu/pc1512_8086_isolated.sv",
+      "derived": true
+    },
+    {
+      "board": "sidi",
+      "destination": "source/vendor/palim8086/rtl/cpu/pc1512_8086_maximum.sv",
+      "provider": "vendor/palim8086/rtl/cpu/pc1512_8086_maximum.sv",
+      "shared_sha256": "f8d19fbe5e6498e35fb19b0230d3e027ee8cf707925dd53c52be5eadaaaab40f",
+      "PC2086_sha256": "e8ba8672756850e4a61d87bb3ea8f09529827189fd167ce36311315d6ddd0c31",
+      "retained_source": "src/vendor/palim8086/rtl/cpu/pc1512_8086_maximum.sv",
+      "derived": true
+    },
+    {
+      "board": "sidi",
+      "destination": "source/vendor/palim8086/rtl/cpu/pc1512_8086_minimal.sv",
+      "provider": "vendor/palim8086/rtl/cpu/pc1512_8086_minimal.sv",
+      "shared_sha256": "ba5785eac3b2227468bd055cc2fda3f338b0c3e427d749835fd1ebf541dfc278",
+      "PC2086_sha256": "ba5785eac3b2227468bd055cc2fda3f338b0c3e427d749835fd1ebf541dfc278",
+      "retained_source": "src/vendor/palim8086/rtl/cpu/pc1512_8086_minimal.sv",
+      "derived": false
+    },
+    {
+      "board": "sidi",
+      "destination": "source/vendor/palim8086/rtl/cpu/pc1512_8086_queue.sv",
+      "provider": "vendor/palim8086/rtl/cpu/pc1512_8086_queue.sv",
+      "shared_sha256": "ae35ba3fd5d5d12a887de2536cdb0f461c6afa945e392ebab0ba2b0c44522c12",
+      "PC2086_sha256": "ae35ba3fd5d5d12a887de2536cdb0f461c6afa945e392ebab0ba2b0c44522c12",
+      "retained_source": "src/vendor/palim8086/rtl/cpu/pc1512_8086_queue.sv",
+      "derived": false
+    },
+    {
+      "board": "sidi",
+      "destination": "source/vendor/palim8086/rtl/cpu/pc1512_8284.sv",
+      "provider": "vendor/palim8086/rtl/cpu/pc1512_8284.sv",
+      "shared_sha256": "351164eee992aedc8225f2ca2ce7df2007505eee0d2ad1efbf3c6b0e61b0e3cb",
+      "PC2086_sha256": "351164eee992aedc8225f2ca2ce7df2007505eee0d2ad1efbf3c6b0e61b0e3cb",
+      "retained_source": "src/vendor/palim8086/rtl/cpu/pc1512_8284.sv",
+      "derived": false
+    },
+    {
+      "board": "sidi",
+      "destination": "source/vendor/palim8086/rtl/cpu/pc1512_8288.sv",
+      "provider": "vendor/palim8086/rtl/cpu/pc1512_8288.sv",
+      "shared_sha256": "10183350e08e7933e89244bf1c6396dad931055a3815b5094e2f0bc3dca76f03",
+      "PC2086_sha256": "10183350e08e7933e89244bf1c6396dad931055a3815b5094e2f0bc3dca76f03",
+      "retained_source": "src/vendor/palim8086/rtl/cpu/pc1512_8288.sv",
+      "derived": false
+    },
+    {
+      "board": "sidi",
+      "destination": "source/vendor/peripherals/pc1512_dma8237.sv",
+      "provider": "vendor/palimPCPeripherals/rtl/chips/palim_dma8237.sv",
+      "shared_sha256": "7b7aeb502ed128007c81af64a3dd24316d4cb550226cb56a3777f53febb18dd7",
+      "PC2086_sha256": "b981cc4564da93f5ebd53857c8975bcab97dc127db168052dfe3b36c68322341",
+      "retained_source": "src/vendor/peripherals/pc1512_dma8237.sv",
+      "derived": true
+    },
+    {
+      "board": "sidi",
+      "destination": "source/vendor/peripherals/pc1512_keyboard_rx.sv",
+      "provider": "vendor/palimPCPeripherals/rtl/amstrad/amstrad_xt_keyboard_rx.sv",
+      "shared_sha256": "0a8b10767f03f96c3c17bd38a997acf0318443b43ae60ccf81af6c3112d3c7f8",
+      "PC2086_sha256": "2235efafc367c51a55b1e82ad70a59bafa8306171938a54ed9306c2d3dedbd0f",
+      "retained_source": "src/vendor/peripherals/pc1512_keyboard_rx.sv",
+      "derived": true
+    },
+    {
+      "board": "sidi",
+      "destination": "source/vendor/peripherals/pc1512_mouse.sv",
+      "provider": "vendor/palimPCPeripherals/rtl/amstrad/amstrad_xt_mouse.sv",
+      "shared_sha256": "7c473bbb5cbb474222ab461cf108f49bb69e999925266005d162132dbf973d00",
+      "PC2086_sha256": "b5a0b5935902b6040ddbbfdd7fe3fa987c048c1da45ce5fd79e5e3c73d50aa6d",
+      "retained_source": "src/vendor/peripherals/pc1512_mouse.sv",
+      "derived": true
+    },
+    {
+      "board": "sidi",
+      "destination": "source/vendor/peripherals/pc1512_pic8259.sv",
+      "provider": "vendor/palimPCPeripherals/rtl/chips/palim_pic8259.sv",
+      "shared_sha256": "7fbc66ce3907c917a1c65b184c596a6393bb9c733298b20e88ed92db19bf9b9a",
+      "PC2086_sha256": "ba6164d53fd9c25d96921781d07b96ffc4062521655aa1b2bf87a5d37a3911c3",
+      "retained_source": "src/vendor/peripherals/pc1512_pic8259.sv",
+      "derived": true
+    },
+    {
+      "board": "sidi",
+      "destination": "source/vendor/peripherals/pc1512_pit8253.sv",
+      "provider": "vendor/palimPCPeripherals/rtl/chips/palim_pit8253.sv",
+      "shared_sha256": "4210957446728c206515ff81b8cd1d497c698ec5363175976818ddc6ef20bd98",
+      "PC2086_sha256": "2da6678e0b88e8d9fd2215d4acf5689d7ca4db58aad9d762c9979528840e1e96",
+      "retained_source": "src/vendor/peripherals/pc1512_pit8253.sv",
+      "derived": true
+    },
+    {
+      "board": "sidi",
+      "destination": "source/vendor/peripherals/pc1512_pit_channel.sv",
+      "provider": "vendor/palimPCPeripherals/rtl/chips/palim_pit_channel.sv",
+      "shared_sha256": "5bfbbd94aed0c08e1e0d181c966f65d5d7168eeba1d18b8e993f26f106129e6f",
+      "PC2086_sha256": "27606a5f16039e1fa0d271c2dccf2039f12aebade82550e5ea8aefbc5415e49b",
+      "retained_source": "src/vendor/peripherals/pc1512_pit_channel.sv",
+      "derived": true
+    },
+    {
+      "board": "sidi",
+      "destination": "source/vendor/peripherals/pc1512_rtc146818.sv",
+      "provider": "vendor/palimPCPeripherals/rtl/chips/palim_rtc146818.sv",
+      "shared_sha256": "c18ebcc5492b9daccc953249d6084d240db51170f259c7ef095b3d8759eea23b",
+      "PC2086_sha256": "bfa2563be4163be807114d1f9e4d9dfee4e636ec416c91eee18a386268662d90",
+      "retained_source": "src/vendor/peripherals/pc1512_rtc146818.sv",
+      "derived": true
+    },
+    {
+      "board": "sidi",
+      "destination": "source/vendor/peripherals/pc1512_rtc_clock.sv",
+      "provider": "vendor/palimPCPeripherals/rtl/chips/palim_rtc_clock48.sv",
+      "shared_sha256": "3eec6e26dfc51e4af4e0736498c6931762aec9bc03fc50ab2ffb5331ff76fc04",
+      "PC2086_sha256": "c8f5d35ca89694bfc7963ecfc9b30ec621cf3ecede4a3382a011b2e39d7015be",
+      "retained_source": "src/vendor/peripherals/pc1512_rtc_clock.sv",
+      "derived": true
+    },
+    {
+      "board": "sidi",
+      "destination": "source/vendor/peripherals/pc1512_uart8250.sv",
+      "provider": "vendor/palimPCPeripherals/rtl/chips/palim_uart8250.sv",
+      "shared_sha256": "406b165dcb22ad327b7782a3d961395523c59e695c07bd959287a9b842be2a4c",
+      "PC2086_sha256": "5de8d1f771aa868e5058897a180f094f80dca3ba2ef95004df02dedcbaa41cab",
+      "retained_source": "src/vendor/peripherals/pc1512_uart8250.sv",
+      "derived": true
+    },
+    {
+      "board": "sidi",
+      "destination": "source/vendor/peripherals/pc1512_uart_clock.sv",
+      "provider": "vendor/palimPCPeripherals/rtl/chips/palim_uart_clock48.sv",
+      "shared_sha256": "fd94f63e21a09d508614d4abb1975011aa67ad315665942c7cc8a4fab8b660bf",
+      "PC2086_sha256": "d3cd7fb3d8dfd41daeebdb5e1cd4477883b14be594d93412b3a8c8e9e032f7bd",
+      "retained_source": "src/vendor/peripherals/pc1512_uart_clock.sv",
+      "derived": true
+    },
+    {
+      "board": "mister",
+      "destination": "source/vendor/palim8086/rtl/cpu/pc1512_8086_biu.sv",
+      "provider": "vendor/palim8086/rtl/cpu/pc1512_8086_biu.sv",
+      "shared_sha256": "3aa5a4550137bfdfcb9789749c4ccfa555d7b2f3c2728014a57b9bcfc6f3cf3f",
+      "PC2086_sha256": "3aa5a4550137bfdfcb9789749c4ccfa555d7b2f3c2728014a57b9bcfc6f3cf3f",
+      "retained_source": "src/vendor/palim8086/rtl/cpu/pc1512_8086_biu.sv",
+      "derived": false
+    },
+    {
+      "board": "mister",
+      "destination": "source/vendor/palim8086/rtl/cpu/pc1512_8086_eu.sv",
+      "provider": "vendor/palim8086/rtl/cpu/pc1512_8086_eu.sv",
+      "shared_sha256": "e88ecbd21be00e41c5df8530797c8867da55ed37b4f3b2f12c5ff753a0c7b347",
+      "PC2086_sha256": "d73d34b227c603cf9d5ba483ce8cd51ebaa071dc50964c8850f60d12557c1692",
+      "retained_source": "src/vendor/palim8086/rtl/cpu/pc1512_8086_eu.sv",
+      "derived": true
+    },
+    {
+      "board": "mister",
+      "destination": "source/vendor/palim8086/rtl/cpu/pc1512_8086_frontend.sv",
+      "provider": "vendor/palim8086/rtl/cpu/pc1512_8086_frontend.sv",
+      "shared_sha256": "050a5a60286c0a4cf4b3d44c853e7ea4727873647ad9014970199a002b483a9d",
+      "PC2086_sha256": "050a5a60286c0a4cf4b3d44c853e7ea4727873647ad9014970199a002b483a9d",
+      "retained_source": "src/vendor/palim8086/rtl/cpu/pc1512_8086_frontend.sv",
+      "derived": false
+    },
+    {
+      "board": "mister",
+      "destination": "source/vendor/palim8086/rtl/cpu/pc1512_8086_inputs.sv",
+      "provider": "vendor/palim8086/rtl/cpu/pc1512_8086_inputs.sv",
+      "shared_sha256": "bd7d3c9f69c67eea820d6c588556758941f6f279a0cb4aafc06fe8a8e35b0b97",
+      "PC2086_sha256": "b2e69d12df6c366fa9f4702b1261e5a959177f0c1aed36935bdd6e8e785b20a6",
+      "retained_source": "src/vendor/palim8086/rtl/cpu/pc1512_8086_inputs.sv",
+      "derived": true
+    },
+    {
+      "board": "mister",
+      "destination": "source/vendor/palim8086/rtl/cpu/pc1512_8086_isolated.sv",
+      "provider": "vendor/palim8086/rtl/cpu/pc1512_8086_isolated.sv",
+      "shared_sha256": "a788046220427caa7dd309cdc5a8ea5e909a0ebff85fd9170b9c0a7a3b2fd7b3",
+      "PC2086_sha256": "acef2e781638c23daa71b8ae6784a1b8610eab2f9a2237427799b9d8668126e0",
+      "retained_source": "src/vendor/palim8086/rtl/cpu/pc1512_8086_isolated.sv",
+      "derived": true
+    },
+    {
+      "board": "mister",
+      "destination": "source/vendor/palim8086/rtl/cpu/pc1512_8086_maximum.sv",
+      "provider": "vendor/palim8086/rtl/cpu/pc1512_8086_maximum.sv",
+      "shared_sha256": "f8d19fbe5e6498e35fb19b0230d3e027ee8cf707925dd53c52be5eadaaaab40f",
+      "PC2086_sha256": "e8ba8672756850e4a61d87bb3ea8f09529827189fd167ce36311315d6ddd0c31",
+      "retained_source": "src/vendor/palim8086/rtl/cpu/pc1512_8086_maximum.sv",
+      "derived": true
+    },
+    {
+      "board": "mister",
+      "destination": "source/vendor/palim8086/rtl/cpu/pc1512_8086_minimal.sv",
+      "provider": "vendor/palim8086/rtl/cpu/pc1512_8086_minimal.sv",
+      "shared_sha256": "ba5785eac3b2227468bd055cc2fda3f338b0c3e427d749835fd1ebf541dfc278",
+      "PC2086_sha256": "ba5785eac3b2227468bd055cc2fda3f338b0c3e427d749835fd1ebf541dfc278",
+      "retained_source": "src/vendor/palim8086/rtl/cpu/pc1512_8086_minimal.sv",
+      "derived": false
+    },
+    {
+      "board": "mister",
+      "destination": "source/vendor/palim8086/rtl/cpu/pc1512_8086_queue.sv",
+      "provider": "vendor/palim8086/rtl/cpu/pc1512_8086_queue.sv",
+      "shared_sha256": "ae35ba3fd5d5d12a887de2536cdb0f461c6afa945e392ebab0ba2b0c44522c12",
+      "PC2086_sha256": "ae35ba3fd5d5d12a887de2536cdb0f461c6afa945e392ebab0ba2b0c44522c12",
+      "retained_source": "src/vendor/palim8086/rtl/cpu/pc1512_8086_queue.sv",
+      "derived": false
+    },
+    {
+      "board": "mister",
+      "destination": "source/vendor/palim8086/rtl/cpu/pc1512_8284.sv",
+      "provider": "vendor/palim8086/rtl/cpu/pc1512_8284.sv",
+      "shared_sha256": "351164eee992aedc8225f2ca2ce7df2007505eee0d2ad1efbf3c6b0e61b0e3cb",
+      "PC2086_sha256": "351164eee992aedc8225f2ca2ce7df2007505eee0d2ad1efbf3c6b0e61b0e3cb",
+      "retained_source": "src/vendor/palim8086/rtl/cpu/pc1512_8284.sv",
+      "derived": false
+    },
+    {
+      "board": "mister",
+      "destination": "source/vendor/palim8086/rtl/cpu/pc1512_8288.sv",
+      "provider": "vendor/palim8086/rtl/cpu/pc1512_8288.sv",
+      "shared_sha256": "10183350e08e7933e89244bf1c6396dad931055a3815b5094e2f0bc3dca76f03",
+      "PC2086_sha256": "10183350e08e7933e89244bf1c6396dad931055a3815b5094e2f0bc3dca76f03",
+      "retained_source": "src/vendor/palim8086/rtl/cpu/pc1512_8288.sv",
+      "derived": false
+    },
+    {
+      "board": "mister",
+      "destination": "source/vendor/peripherals/pc1512_dma8237.sv",
+      "provider": "vendor/palimPCPeripherals/rtl/chips/palim_dma8237.sv",
+      "shared_sha256": "7b7aeb502ed128007c81af64a3dd24316d4cb550226cb56a3777f53febb18dd7",
+      "PC2086_sha256": "b981cc4564da93f5ebd53857c8975bcab97dc127db168052dfe3b36c68322341",
+      "retained_source": "src/vendor/peripherals/pc1512_dma8237.sv",
+      "derived": true
+    },
+    {
+      "board": "mister",
+      "destination": "source/vendor/peripherals/pc1512_keyboard_rx.sv",
+      "provider": "vendor/palimPCPeripherals/rtl/amstrad/amstrad_xt_keyboard_rx.sv",
+      "shared_sha256": "0a8b10767f03f96c3c17bd38a997acf0318443b43ae60ccf81af6c3112d3c7f8",
+      "PC2086_sha256": "2235efafc367c51a55b1e82ad70a59bafa8306171938a54ed9306c2d3dedbd0f",
+      "retained_source": "src/vendor/peripherals/pc1512_keyboard_rx.sv",
+      "derived": true
+    },
+    {
+      "board": "mister",
+      "destination": "source/vendor/peripherals/pc1512_mouse.sv",
+      "provider": "vendor/palimPCPeripherals/rtl/amstrad/amstrad_xt_mouse.sv",
+      "shared_sha256": "7c473bbb5cbb474222ab461cf108f49bb69e999925266005d162132dbf973d00",
+      "PC2086_sha256": "b5a0b5935902b6040ddbbfdd7fe3fa987c048c1da45ce5fd79e5e3c73d50aa6d",
+      "retained_source": "src/vendor/peripherals/pc1512_mouse.sv",
+      "derived": true
+    },
+    {
+      "board": "mister",
+      "destination": "source/vendor/peripherals/pc1512_pic8259.sv",
+      "provider": "vendor/palimPCPeripherals/rtl/chips/palim_pic8259.sv",
+      "shared_sha256": "7fbc66ce3907c917a1c65b184c596a6393bb9c733298b20e88ed92db19bf9b9a",
+      "PC2086_sha256": "ba6164d53fd9c25d96921781d07b96ffc4062521655aa1b2bf87a5d37a3911c3",
+      "retained_source": "src/vendor/peripherals/pc1512_pic8259.sv",
+      "derived": true
+    },
+    {
+      "board": "mister",
+      "destination": "source/vendor/peripherals/pc1512_pit8253.sv",
+      "provider": "vendor/palimPCPeripherals/rtl/chips/palim_pit8253.sv",
+      "shared_sha256": "4210957446728c206515ff81b8cd1d497c698ec5363175976818ddc6ef20bd98",
+      "PC2086_sha256": "2da6678e0b88e8d9fd2215d4acf5689d7ca4db58aad9d762c9979528840e1e96",
+      "retained_source": "src/vendor/peripherals/pc1512_pit8253.sv",
+      "derived": true
+    },
+    {
+      "board": "mister",
+      "destination": "source/vendor/peripherals/pc1512_pit_channel.sv",
+      "provider": "vendor/palimPCPeripherals/rtl/chips/palim_pit_channel.sv",
+      "shared_sha256": "5bfbbd94aed0c08e1e0d181c966f65d5d7168eeba1d18b8e993f26f106129e6f",
+      "PC2086_sha256": "27606a5f16039e1fa0d271c2dccf2039f12aebade82550e5ea8aefbc5415e49b",
+      "retained_source": "src/vendor/peripherals/pc1512_pit_channel.sv",
+      "derived": true
+    },
+    {
+      "board": "mister",
+      "destination": "source/vendor/peripherals/pc1512_rtc146818.sv",
+      "provider": "vendor/palimPCPeripherals/rtl/chips/palim_rtc146818.sv",
+      "shared_sha256": "c18ebcc5492b9daccc953249d6084d240db51170f259c7ef095b3d8759eea23b",
+      "PC2086_sha256": "4ab0b51ba14e9ee69edb7b264bb753997b8eb7e3ba0df679f9eec62c121963d8",
+      "retained_source": "views/mister/source/vendor/peripherals/pc1512_rtc146818.sv",
+      "derived": true
+    },
+    {
+      "board": "mister",
+      "destination": "source/vendor/peripherals/pc1512_rtc_clock.sv",
+      "provider": "vendor/palimPCPeripherals/rtl/chips/palim_rtc_clock48.sv",
+      "shared_sha256": "3eec6e26dfc51e4af4e0736498c6931762aec9bc03fc50ab2ffb5331ff76fc04",
+      "PC2086_sha256": "c8f5d35ca89694bfc7963ecfc9b30ec621cf3ecede4a3382a011b2e39d7015be",
+      "retained_source": "src/vendor/peripherals/pc1512_rtc_clock.sv",
+      "derived": true
+    },
+    {
+      "board": "mister",
+      "destination": "source/vendor/peripherals/pc1512_uart8250.sv",
+      "provider": "vendor/palimPCPeripherals/rtl/chips/palim_uart8250.sv",
+      "shared_sha256": "406b165dcb22ad327b7782a3d961395523c59e695c07bd959287a9b842be2a4c",
+      "PC2086_sha256": "5de8d1f771aa868e5058897a180f094f80dca3ba2ef95004df02dedcbaa41cab",
+      "retained_source": "src/vendor/peripherals/pc1512_uart8250.sv",
+      "derived": true
+    },
+    {
+      "board": "mister",
+      "destination": "source/vendor/peripherals/pc1512_uart_clock.sv",
+      "provider": "vendor/palimPCPeripherals/rtl/chips/palim_uart_clock48.sv",
+      "shared_sha256": "fd94f63e21a09d508614d4abb1975011aa67ad315665942c7cc8a4fab8b660bf",
+      "PC2086_sha256": "d3cd7fb3d8dfd41daeebdb5e1cd4477883b14be594d93412b3a8c8e9e032f7bd",
+      "retained_source": "src/vendor/peripherals/pc1512_uart_clock.sv",
+      "derived": true
+    }
+  ],
+  "runtime_source_bytes_preserved_except_reviewed_CPU_ModRM_update": true,
+  "no_other_machine_or_shared_repository_modified": true,
+  "note": "PC2086 local CPU/RTC/board profiles remain explicit. Runtime overlays retain earlier grants and origins; shared repositories and peer pins are untouched."
+}

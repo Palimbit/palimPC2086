@@ -1,0 +1,36 @@
+{
+  "asset_id": "pc2086-jt8051-f64dbe2f-20261215",
+  "machine_id": "pc2086",
+  "classification": "third-party-rtl",
+  "source_url": "https://github.com/jotego/jtcores",
+  "source_revision": "f64dbe2fd4a93df954d74248bf65b4abe8d97a57",
+  "acquired": "2026-12-15",
+  "distribution": "permitted",
+  "license": "GPL-3.0-or-later",
+  "author": "Jose Tejada Gomez; original per-file notices retained",
+  "license_file": {
+    "LICENSES/jt8051-LICENSE": "53927bd0b739d38c87a0a82236fd9b070c2dfff11c0c119be50372005d5047ad"
+  },
+  "files_sha256": {
+    "modules/jt8051/hdl/jt8051.v": "9df4fc226a51d356f1319de24b0eda6c5cde99fce7a7ca96169a08db1e80f429",
+    "modules/jt8051/hdl/jt8051_alu.v": "05902227f8a70957272872e8fc1ebea94abdb5fbd3f523bcb9d75279f290f24e",
+    "modules/jt8051/hdl/jt8051_ctrl.v": "2f79a61355728072e670140a59d28e619276e45a0f4648eb843b8b0e6b52a3af",
+    "modules/jt8051/hdl/jt8051_periph.v": "e11b5b5591a43bd0ddeb1000614300c337a2250731df86bed620b5556d6850cf",
+    "modules/jt8051/hdl/jt8051_regs.v": "6197e2defe920db1104ca653b10c2bae1610ff853050f8154ac4ba7f13e23d21",
+    "modules/jt8051/hdl/jt8051_serial.v": "e15b523910eea759cc15d271989e9af6cfdb2842c6b2110902255309119d1869"
+  },
+  "generated": {
+    "files_sha256": {
+      "jt8051.vh": "cd4d7bc8b5024eec1fb121168143ea1e93aad72bc41d25215e1da8d997d30e08",
+      "jt8051_param.vh": "61cc3d99d56ffd7f59bd9b8646864f6994ee97b34d24976a16fc311d9dcf65a9",
+      "jt8051.uc": "0dfcd34958469026ea0ab7bf19cb96000be32605b0cdaa187a93dd57422ea4df"
+    },
+    "from": "modules/jt8051/ucode/8051.yaml (sha256 965e44b71771ecfa938169436bde80ef7a20329b4ec1562af37282d2807a79e5) by the jtframe ucode generator of the same revision",
+    "note": "jt8051.vh and jt8051.uc have the sha256 recorded by palimSoundBlaster config/jt8051-dependency.json; jt8051_param.vh differs from that record only in its generation date line (Date: 18-11-2026 here, 17-10-2026 in the recorded file; with that line changed the sha256 matches)"
+  },
+  "pinned_by": "palimSoundBlaster config/jt8051-dependency.json at 0aafc484ce31f608f6e47d49c6978fd72703e785: same revision and same sha256 for the six HDL files and for jt8051.vh and jt8051.uc",
+  "copied_from": "the copy of palimPC1512-dev feature/mister-sound-cards (f244782), itself checked file by file against the hashes above; the hashes were checked again here",
+  "modified": false,
+  "scope": "DSP microcontroller of the MiSTer Sound Blaster 2.0 (sb_card_mcu). jt8051.uc is read by $readmemb from the Quartus project folder.",
+  "integrated_into_production": false
+}

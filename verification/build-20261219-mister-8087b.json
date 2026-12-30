@@ -1,0 +1,74 @@
+{
+ "schema": "palimPC2086-build-record-v1",
+ "date": "2026-12-19",
+ "tool": "Intel Quartus Prime Lite 21.1",
+ "follows": "build-20261219-mister-8087.json",
+ "change": "MiSTer only: a change of Machine > 8087 (status bit 7) restarts the PC at once. pc2086_mister_option_restart takes the new value and pulses the warm reset for one clock, so the machine latches the socket setting during that reset; at the board reset the bit is taken without a restart. EMS 2 MB and the other machine options still wait for a reset. The project seed is now 9.",
+ "commit": "578ffd8 on feature/mister-8087 (the seed change and this record are in the following commit)",
+ "physical_tested": false,
+ "status_bit": 7,
+ "builds": {
+  "mister": {
+   "seed": 9,
+   "area": "30,663 / 41,910 ALM (73 %)",
+   "registers": 33108,
+   "memory": "270 / 553 RAM blocks, 2,051,677 bits",
+   "dsp_blocks": "62 / 112",
+   "worst_ns_by_corner": {
+    "7_slow_1100mv_100c": {
+     "setup": 0.507,
+     "hold": 0.219
+    },
+    "7_slow_1100mv_-40c": {
+     "setup": 0.469,
+     "hold": 0.1
+    },
+    "MIN_fast_1100mv_100c": {
+     "setup": 3.222,
+     "hold": 0.131
+    },
+    "MIN_fast_1100mv_-40c": {
+     "setup": 3.587,
+     "hold": 0.1
+    }
+   },
+   "timing_summary_min": {
+    "setup": 0.469,
+    "hold": 0.1
+   },
+   "video_pll_placement": "verified, counter 5",
+   "rbf_sha256": "d87342a8954b608406b052c6c3f9b39f6d10a60ebf69a6c0efbddfa4b564d789",
+   "readme_sha256": "3f51f3b005e69b4a77b7341992d9599645976611a6f0a3e852df9c8acdc24f87",
+   "seed_sweep": {
+    "1": "timing failed: slow 100c setup -0.145 ns, slow -40c setup -0.277 ns, both in ascal (HDMI scaler, accepted by seed pick)",
+    "2": "timing failed: slow 100c setup -0.047 ns, pc2086_mister_video_switch applied_low to selected_sync[0] (service clock to video clock synchronizer)",
+    "3": "timing failed: slow 100c setup -0.056 ns, video_switch ready_service to ready_sync[0]",
+    "4": "timing failed: slow 100c setup -0.318 ns, video_switch applied_low to selected_sync[0]",
+    "5": "timing met (worst setup 0.116 ns) but the routed video PLL counter did not match the counter the core reprograms",
+    "6": "timing failed: slow 100c setup -0.014 ns, video_switch applied_low to selected_sync[0]",
+    "7": "timing met (worst setup 0.206 ns) but the routed video PLL counter did not match the counter the core reprograms",
+    "8": "passed, worst setup 0.090 ns, hold 0.076 ns",
+    "9": "passed, worst setup 0.469 ns, hold 0.100 ns; chosen"
+   },
+   "notes": [
+    "Seeds 2, 3, 4 and 6 fail on a bounded synchronizer of pc2086_mister_video_switch between the service clock and the video clock, seed 1 in ascal; no failing path is in the 8087 or the new option logic.",
+    "Against build-20261219-mister-8087 (seed 2): +26 ALM, -669 registers (placement-dependent duplication)."
+   ]
+  },
+  "sidi": {
+   "rebuilt": false,
+   "notes": [
+    "No SiDi input changed (prepare --verify-only sidi: 150 files); the SiDi bitstream of build-20261219-mister-8087 stands."
+   ]
+  }
+ },
+ "simulations": {
+  "test_ndp_socket": "passed, eight cases: the seven of build-20261219-mister-8087 with the same results, and option-restart (sim/mister/pc2086_mister_option_restart_tb.sv, 6 checks, 4 restarts): no restart at the board reset or while the bit holds; one restart per change, Yes to No and No to Yes; two changes on consecutive clocks give two restarts; the value is already taken when the restart is raised; a board reset with a new value gives none.",
+  "prepare_verify_only": "sidi (150 files) and mister (289 files) passed"
+ },
+ "lint": "both boards passed, Verilator 5.050, no open inputs",
+ "open": [
+  "Not run on a board.",
+  "If the HPS delivers status bit 7 = 1 only after the board reset ends, the PC restarts once at start-up with the 8087 fitted."
+ ]
+}

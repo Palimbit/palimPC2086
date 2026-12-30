@@ -1,0 +1,194 @@
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name DEVICE EP4CE22F17C8
+set_global_assignment -name TOP_LEVEL_ENTITY pc2086_sidi_top
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY reports
+set_global_assignment -name NUM_PARALLEL_PROCESSORS 2
+set_global_assignment -name SEED 3
+set_global_assignment -name CYCLONEII_OPTIMIZATION_TECHNIQUE AREA
+# The JTOPL operator delay line stays in logic: as shift-register RAM it
+# takes three M9K blocks for 264 bits.
+set_instance_assignment -name AUTO_SHIFT_REGISTER_RECOGNITION OFF -to "*|jtopl:u_base|jtopl_op:u_op|jtopl_sh:u_delay"
+set_global_assignment -name FITTER_EFFORT "STANDARD FIT"
+set_global_assignment -name SDC_FILE pc2086.sdc
+set_global_assignment -name VERILOG_MACRO "SYNTHESIS=1"
+set_global_assignment -name VERILOG_MACRO "PC2086_ALTERA_SPI_CLOCK=1"
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS "AS INPUT TRI-STATED"
+set_global_assignment -name CYCLONEII_RESERVE_NCEO_AFTER_CONFIGURATION "USE AS REGULAR IO"
+set_global_assignment -name RESERVE_DATA0_AFTER_CONFIGURATION "USE AS REGULAR IO"
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to *
+set_instance_assignment -name FAST_OUTPUT_REGISTER ON -to SPI_DO
+set_instance_assignment -name CURRENT_STRENGTH_NEW "8MA" -to SPI_DO
+source pc2086-pins.qsf
+set_global_assignment -name VERILOG_MACRO "PC2086_HD=1"
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to SPI_DO
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to SPI_SS2
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to SPI_SS3
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to CONF_DATA0
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to UART_RXD
+
+set_global_assignment -name LAST_QUARTUS_VERSION "21.1.0 Lite Edition"
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_NO_OUTPUT_GND "AS INPUT TRI-STATED"
+# FM test interface is virtual; all71 original SiDi pins remain physical.
+
+set_global_assignment -name VERILOG_MACRO "PC2086_ADLIB=1"
+set_global_assignment -name VERILOG_MACRO "PALIM_PVGA1A_DSP_MULTIPLIERS=1"
+set_global_assignment -name GENERATE_RBF_FILE ON
+
+set_instance_assignment -name FAST_OUTPUT_ENABLE_REGISTER ON -to "SDRAM_DQ[*]"
+set_instance_assignment -name SYNCHRONIZER_IDENTIFICATION FORCED -entity pc2086_cdc_rpc -to "request_sync[0]"
+set_instance_assignment -name SYNCHRONIZER_IDENTIFICATION FORCED -entity pc2086_cdc_rpc -to "response_sync[0]"
+set_instance_assignment -name SYNCHRONIZER_IDENTIFICATION FORCED -entity pc2086_sidi_osd -to enable_meta
+set_instance_assignment -name SYNCHRONIZER_IDENTIFICATION FORCED -entity pc2086_sidi_osd -to reset_meta
+set_instance_assignment -name SYNCHRONIZER_IDENTIFICATION FORCED -to "fault_sync[0]"
+
+
+
+# CPU compiler sharing restored to the original OFF setting.
+set_global_assignment -name AUTO_RESOURCE_SHARING OFF -entity palim8086_eu_compact
+
+# Same write beats;pack registered DQ data into output I/O cells.
+set_instance_assignment -name FAST_OUTPUT_REGISTER ON -to "SDRAM_DQ[*]"
+
+set_location_assignment PLL_1 -to "pll|service_pll|auto_generated|pll1"
+set_global_assignment -name ROUTER_TIMING_OPTIMIZATION_LEVEL MAXIMUM
+set_global_assignment -name SYSTEMVERILOG_FILE source/jtopl.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/jtopl2.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/jtopl_acc.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/jtopl_csr.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/jtopl_div.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/jtopl_eg.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/jtopl_eg_cnt.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/jtopl_eg_comb.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/jtopl_eg_ctrl.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/jtopl_eg_final.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/jtopl_eg_pure.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/jtopl_eg_step.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/jtopl_exprom.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/jtopl_lfo.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/jtopl_logsin.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/jtopl_mmr.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/jtopl_noise.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/jtopl_op.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/jtopl_pg.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/jtopl_pg_comb.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/jtopl_pg_inc.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/jtopl_pg_rhy.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/jtopl_pg_sum.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/jtopl_pm.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/jtopl_reg.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/jtopl_reg_ch.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/jtopl_sh.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/jtopl_sh_rst.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/jtopl_single_acc.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/jtopl_slot_cnt.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/jtopl_timers.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/pc2086_adlib.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/pc2086_audio_mix.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/pc2086_cached_memory.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/pc2086_cdc_rpc.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/pc2086_cpu_bus.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/pc2086_dma_rqgt.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/pc2086_dma_transfer.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/pc2086_floppy_change.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/pc2086_io.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/pc2086_keyboard_8049.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/pc2086_matrix_input.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/pc2086_memory_arbiter.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/pc2086_mist_spi.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/pc2086_mouse_input.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/pc2086_native.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/pc2086_parallel.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/pc2086_pvga_core.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/pc2086_rtc146818.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/pc2086_sdram_engine.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/pc2086_sdram_phy.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/pc2086_sdram_system.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/pc2086_sidi_manager.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/pc2086_sidi_osd.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/pc2086_sidi_platform.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/pc2086_sidi_pll.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/pc2086_sidi_top.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/pc2086_spi_rx_clock.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/pc2086_system.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/pc2086_system_control.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/pc2086_uart_dummy.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/pc2086_video_endpoint.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/pc2086_video_wait.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/pc2086_vram_cache_study.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/pc2086_video_sdram.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/pc2086_wd1004a.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim8049.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim8086_biu.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim8086_eu.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim8086_eu_compact.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim8086_frontend.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim8086_inputs.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim8086_isolated.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim8086_maximum.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim8086_minimal.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim8086_queue.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim8284.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim8288.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_dma8237.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_fdc765.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_fdc765_seek_delay.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_fdc765_step_events.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_drive_sound_pcm.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_drive_sound_floppy.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pic8259.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pit8253.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pit_channel.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_rtc_clock48.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_battery_rtc.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_battery_media.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_uart8250.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_uart_clock48.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_amstrad_xt_keyboard_rx.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_amstrad_xt_mouse.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_ems.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_cpu_window_decode.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_cpu_memory.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_ce_delay_bram.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_fifo_head_bram.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_attribute_regs.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_blanking.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_color_host.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_crtc_counter.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_display_address.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_display_skew.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_extension_host.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_graphics_engine.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_graphics_scanout.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_graphics_scanout_ram.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_scaler_window.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_text_engine.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_text_plan.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_text_rows.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_timing.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_video_transport.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_video_tick.sv
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_pan_load_serializer.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_streams_256.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_decoded_cpu_memory.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_display_skew_single.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_pixels_256.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_text_controls.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_text_pixel.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_interleave_streams.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_graphics_regs.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_pr0_address.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_cpu_decode.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_crtc_regs.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_extension_regs.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_memory_address.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_memory_address_vce.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_misc_output.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_scan_values.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_planar_datapath.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_retrace_delay_single.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_sequencer_regs.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_text_panning.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_text_phase.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_palette_ram.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_ramdac.v
+set_global_assignment -name SYSTEMVERILOG_FILE source/palim_pvga1a_raster.v

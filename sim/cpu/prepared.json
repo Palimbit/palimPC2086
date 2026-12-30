@@ -1,0 +1,41 @@
+{
+  "schema": "pc2086-cpu-source-preparation-v1",
+  "shared_pin": "88aa25f434f55f763b0aa63d8717f5c198a566c8",
+  "frozen_source": "builds\\pc2086-sidi-about-20261110-r1\\build\\fit-fixed-length\\source\\vendor\\palim8086",
+  "candidate_changes": [
+    "ModR/M word/byte read selector sharing only"
+  ],
+  "unchanged_consumer_features": [
+    "81-bit onehot EU state and binary debug",
+    "two GPR write ports",
+    "six-bit timing counters",
+    "BCD add/sub sharing",
+    "division borrow sharing",
+    "READY_PRE_SYNCHRONIZED parameter",
+    "input recovery_active register"
+  ],
+  "qualified_sha256": {
+    "rtl/cpu/pc1512_8086_queue.sv": "ae35ba3fd5d5d12a887de2536cdb0f461c6afa945e392ebab0ba2b0c44522c12",
+    "rtl/cpu/pc1512_8086_biu.sv": "3aa5a4550137bfdfcb9789749c4ccfa555d7b2f3c2728014a57b9bcfc6f3cf3f",
+    "rtl/cpu/pc1512_8086_eu.sv": "113d995610c5f1db1a991e536717b7c023a1ebb91d4cace76bda3b4be696aa79",
+    "rtl/cpu/pc1512_8086_minimal.sv": "ba5785eac3b2227468bd055cc2fda3f338b0c3e427d749835fd1ebf541dfc278",
+    "rtl/cpu/pc1512_8288.sv": "10183350e08e7933e89244bf1c6396dad931055a3815b5094e2f0bc3dca76f03",
+    "rtl/cpu/pc1512_8086_maximum.sv": "e8ba8672756850e4a61d87bb3ea8f09529827189fd167ce36311315d6ddd0c31",
+    "rtl/cpu/pc1512_8284.sv": "351164eee992aedc8225f2ca2ce7df2007505eee0d2ad1efbf3c6b0e61b0e3cb",
+    "rtl/cpu/pc1512_8086_inputs.sv": "b2e69d12df6c366fa9f4702b1261e5a959177f0c1aed36935bdd6e8e785b20a6",
+    "rtl/cpu/pc1512_8086_frontend.sv": "050a5a60286c0a4cf4b3d44c853e7ea4727873647ad9014970199a002b483a9d",
+    "rtl/cpu/pc1512_8086_isolated.sv": "acef2e781638c23daa71b8ae6784a1b8610eab2f9a2237427799b9d8668126e0"
+  },
+  "updated_sha256": {
+    "rtl/cpu/pc1512_8086_queue.sv": "ae35ba3fd5d5d12a887de2536cdb0f461c6afa945e392ebab0ba2b0c44522c12",
+    "rtl/cpu/pc1512_8086_biu.sv": "3aa5a4550137bfdfcb9789749c4ccfa555d7b2f3c2728014a57b9bcfc6f3cf3f",
+    "rtl/cpu/pc1512_8086_eu.sv": "d73d34b227c603cf9d5ba483ce8cd51ebaa071dc50964c8850f60d12557c1692",
+    "rtl/cpu/pc1512_8086_minimal.sv": "ba5785eac3b2227468bd055cc2fda3f338b0c3e427d749835fd1ebf541dfc278",
+    "rtl/cpu/pc1512_8288.sv": "10183350e08e7933e89244bf1c6396dad931055a3815b5094e2f0bc3dca76f03",
+    "rtl/cpu/pc1512_8086_maximum.sv": "e8ba8672756850e4a61d87bb3ea8f09529827189fd167ce36311315d6ddd0c31",
+    "rtl/cpu/pc1512_8284.sv": "351164eee992aedc8225f2ca2ce7df2007505eee0d2ad1efbf3c6b0e61b0e3cb",
+    "rtl/cpu/pc1512_8086_inputs.sv": "b2e69d12df6c366fa9f4702b1261e5a959177f0c1aed36935bdd6e8e785b20a6",
+    "rtl/cpu/pc1512_8086_frontend.sv": "050a5a60286c0a4cf4b3d44c853e7ea4727873647ad9014970199a002b483a9d",
+    "rtl/cpu/pc1512_8086_isolated.sv": "acef2e781638c23daa71b8ae6784a1b8610eab2f9a2237427799b9d8668126e0"
+  }
+}

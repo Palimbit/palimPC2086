@@ -1,0 +1,131 @@
+{
+ "schema": "palimPC2086-build-record-v1",
+ "date": "2026-11-21",
+ "state": "With palimPVGA1A 9aa6fa8 both boards build and pass their timing checks: the MiSTer at seed 1 after the change of its clock-crossing constraints recorded here, the SiDi at seed 2 with its accepted SPI_DO exception.",
+ "tool": "Intel Quartus Prime Lite 21.1",
+ "manifest_sha256": "32b221fb2fdc3e71d354a385e74e4ba04002bfbea8a4d028f4f9802d981280b9",
+ "components": {
+  "palim8086": "18adb04d9c921be0e4f87f1adaee0a7e9204d39d",
+  "palimEMS": "dd698d738c250d0c34bc19b1df06c6d65654c2e4",
+  "palimPCPeripherals": "8d783d29f3d9e10c5f4d6766efddb1ddb51481df",
+  "palimPVGA1A": "9aa6fa8f4d13733d3fed3972ea9792d3af1c59dc"
+ },
+ "mister": {
+  "device": "5CSEBA6U23I7",
+  "seed": 1,
+  "ALMs": 19420,
+  "ALMs_available": 41910,
+  "registers": 24871,
+  "RAM_blocks": 262,
+  "memory_bits": 2008797,
+  "DSP_blocks": 60,
+  "timing_passed": true,
+  "worst_ns_by_corner": {
+   "7_slow_1100mv_100c": {"setup": 0.133, "hold": 0.172, "recovery": 1.754, "removal": 0.697, "cdc_net_delay": 3.049},
+   "7_slow_1100mv_-40c": {"setup": 0.332, "hold": 0.102, "recovery": 2.51, "removal": 0.651, "cdc_net_delay": 3.274},
+   "MIN_fast_1100mv_100c": {"setup": 3.177, "hold": 0.034, "recovery": 4.55, "removal": 0.307, "cdc_net_delay": 4.761},
+   "MIN_fast_1100mv_-40c": {"setup": 3.562, "hold": 0.017, "recovery": 5.156, "removal": 0.267, "cdc_net_delay": 5.418}
+  },
+  "worst_setup_paths": {
+   "7_slow_1100mv_100c": "pixel_switch|ready_service~DUPLICATE -> pixel_switch|ready_sync[0], service to video, 10 ns max delay: clock skew 2.348, data delay 11.955 (one routed wire of 11.356 ns)",
+   "7_slow_1100mv_-40c": "ascal|o_dir[2][6] -> ascal|o_hfrac[1][4] on pll_hdmi"
+  },
+  "cdc_postmap": "0 unexpected setup, hold, recovery or removal paths between service and video; 14 reviewed service-to-video hold paths left to routing; 30 net delay groups, worst 7.478 ns of budget left before routing",
+  "video_pll_placement": {"verified": true, "counter": 5, "location": "PLLOUTPUTCOUNTER_X89_Y5_N1"},
+  "rbf_sha256": "cb326d08f8ad1418e8c8e7d24890b9bf30ace378770dbe285c05204444ba43ec",
+  "fit_summary_sha256": "bf57ecbdcd2696a53cf30bce3a217ff34a030fba7c57f0c084a882675280b10f",
+  "timing_summary_sha256": "181fd0e50ad90578ec69e4fb871726ad48ffb38fe5e69dd92beb939e92737ccb",
+  "seed_trials": {
+   "note": "Seeds 2 to 4 were built from a staged copy whose PC2086.qsf differed from the checkout only in its SEED line (marked seed_override in its prepared.json). Each failed run's db and incremental_db were deleted after its timing summary was recorded. The every-path counts are of the 20 paths each report lists, so 20 means at least 20.",
+   "previous_constraints": [
+    {
+     "seed": 1, "build": "pvga-mister-s1", "passed": false,
+     "setup_by_corner": [-0.195, -0.279, 3.089, 3.558], "hold_by_corner": [0.184, 0.153, 0.041, 0.023],
+     "failing_setup_paths": [3, 6, 0, 0],
+     "worst": "framework scaler on pll_hdmi (6.732 ns): ascal|o_vpix_inner[1].g[0], .r[3], .g[2], .g[3] -> ascal|o_poly_lum[7]_OTERM21_OTERM564",
+     "timing_summary_sha256": "334340fee2223d3e78600a7bd80199e16b9317e40d6c0a0f845fcfb6c0745142"
+    },
+    {
+     "seed": 2, "build": "pvga-mister-s2", "passed": false,
+     "setup_by_corner": [-0.277, -0.212, 2.774, 3.494], "hold_by_corner": [0.176, 0.113, 0.036, 0.017],
+     "failing_setup_paths": [20, 20, 0, 0],
+     "worst": "hps_io video_calc telemetry_video|payload[29] -> dst_data_capture[29], video to service, 8 ns max delay: clock skew -6.896, data delay 1.121",
+     "timing_summary_sha256": "e101f312d528bcbfae701cd124de497326b2dc9725be82386ef5372be155ee09"
+    },
+    {
+     "seed": 3, "build": "pvga-mister-s3", "passed": false,
+     "setup_by_corner": [-0.405, -0.241, 2.784, 3.565], "hold_by_corner": [0.221, 0.104, 0.104, 0.083],
+     "failing_setup_paths": [20, 20, 0, 0],
+     "worst": "telemetry_video|payload[47] -> dst_data_capture[47], then payload[5]: clock skew -6.877, data delay 1.268",
+     "timing_summary_sha256": "8e56050695486ce6fcba618c9839f818763746872e501934325ad4b334fc0501"
+    },
+    {
+     "seed": 4, "build": "pvga-mister-s4", "passed": false,
+     "setup_by_corner": [-0.407, -0.207, 2.888, 3.658], "hold_by_corner": [0.177, -0.378, 0.038, -0.24],
+     "failing_setup_paths": [20, 20, 0, 0], "failing_hold_paths": [0, 20, 0, 16],
+     "worst": "setup: analog_cfg_cdc|acknowledge~DUPLICATE -> ack_sync[0] (skew -6.905, data 1.242), then telemetry_video payload[159] and [49]; hold: graphics|cache_memory|response_payload[73] and [110] -> VRAM cache altsyncram data-in, service to video, 0 ns minimum: clock skew 6.845",
+     "timing_summary_sha256": "13467906fd8c5b3c4bcd18d0e80bb472ca5c2a88c5f188cc0146d761992fbd75"
+    }
+   ],
+   "these_constraints": [
+    {
+     "seed": 1, "build": "cdc-mister-s1", "passed": true, "selected": true,
+     "setup_by_corner": [0.133, 0.332, 3.177, 3.562], "hold_by_corner": [0.172, 0.102, 0.034, 0.017],
+     "rbf_sha256": "cb326d08f8ad1418e8c8e7d24890b9bf30ace378770dbe285c05204444ba43ec"
+    },
+    {
+     "seed": 2, "build": "cdc-mister-s2", "passed": true, "selected": false,
+     "note": "Built at the same time as seed 1, for the case that seed 1 failed only in the framework scaler.",
+     "setup_by_corner": [0.085, 0.281, 2.829, 3.579], "hold_by_corner": [0.177, 0.057, 0.037, 0.019],
+     "worst": "pixel_switch|applied_low -> pixel_switch|selected_sync[0] (100C); ascal|o_hcpt[2] -> ascal|o_sync (-40C)",
+     "rbf_sha256": "099443132719dff873d62d7bf1fce044bee59d2cc0b07d4c211b32ad777f6e31",
+     "timing_summary_sha256": "6c0a2402878d190f465d291a56882f0546a3bb290bb849c24648a1e76fcf8bab"
+    }
+   ]
+  }
+ },
+ "sidi": {
+  "device": "EP4CE22F17C8",
+  "seed": 2,
+  "build": "pvga-sidi-s2",
+  "logic_elements": 22226,
+  "logic_elements_available": 22320,
+  "registers": 8217,
+  "memory_bits": 377260,
+  "multiplier_9bit_elements": 35,
+  "timing_accepted": true,
+  "every_path_but_SPI_DO_passes": true,
+  "worst_ns_by_corner": {
+   "8_slow_1200mv_85c": {"setup": 0.153, "hold": 0.406, "recovery": 5.008, "removal": 1.193, "SPI_DO_setup_at_microcontroller": -1.386, "SPI_DO_pin_delay": 5.516},
+   "8_slow_1200mv_0c": {"setup": 0.892, "hold": 0.382, "recovery": 5.039, "removal": 1.096, "SPI_DO_setup_at_microcontroller": -0.849, "SPI_DO_pin_delay": 4.979},
+   "MIN_fast_1200mv_0c": {"setup": 1.753, "hold": 0.14, "recovery": 7.395, "removal": 0.503, "SPI_DO_setup_at_microcontroller": 0.987, "SPI_DO_pin_delay": 3.143}
+  },
+  "SPI_DO_note": "The known, accepted exception of the SiDi builds (pc2086-sam7s-miso-20261116): the pin delay stays within 6.010 ns and every other path passes.",
+  "rbf_sha256": "3265d42c14b6cfe8fa944defd0959f0399ba4d3641bb6b9221d3a20691fc1008",
+  "note": "Built from manifest bccfb6bd, before the MiSTer constraint change. That change touches only two MiSTer inputs; every SiDi input and its hash is the same in this manifest, so the SiDi was not rebuilt."
+ },
+ "constraint_change": {
+  "files": ["boards/mister/pc2086-framework-cdc.sdc", "boards/mister/pc2086-mister.sdc"],
+  "finding": "No constraint stopped matching with palimPVGA1A 9aa6fa8. The passing build e1-mister-s1 (palimPVGA1A 621d945) and pvga-mister-s1 have the same clocks (clocks.rpt), the same resolved SDC (resolved-sdc.rpt) and the same exception status counts (64 complete false paths, 30 complete and 12 fully and 3 partially overridden max delays, 15 min delays, 10 unanalyzed false paths, 1 invalid false path), and the only ignored filter in both is the framework's *_osd|rot*. What the new sources changed is placement only.",
+  "cause": "Between two unrelated clocks the set_max_delay and set_min_delay of this Quartus edition are not data path bounds: the analyzer adds the difference of the two clock insertion delays. Both PLLs take FPGA_CLK2_50; the service PLL (emu|pll) compensates its network (-5.672 ns in the seed 3 report), the native video PLL does not, so the video-to-service skew is about -6.9 ns and the service-to-video skew about +6.8 ns. An 8 ns budget then leaves about 1.1 ns to a direct wire, and a 0 ns minimum asks for about 6.8 ns of hold. Earlier builds passed by up to 0.3 ns on the same paths (a-mister and d1-mister: analog_cfg_cdc acknowledge -> ack_sync[0] at 0.300, skew -5.987), and the framework file already asked the fitter for 1.2 ns more on telemetry_video for this reason.",
+  "why_relaxing_is_correct": [
+   "pc2086_mister_cdc_snapshot (boards/mister/source/pc2086_mister_cdc_snapshot.sv): payload is written only on the source edge that flips request, and only once ack_sync[1] equals request, so it holds until the destination has acknowledged and the acknowledgement has crossed two source flops. The destination captures on the third edge after request_sync[0] takes the request. A payload wire therefore has two destination periods more than its request wire; the fastest destination of these crossings is 148.5 MHz (13.464 ns). request and acknowledge feed only the first flop of a two-flop synchronizer.",
+   "pc2086_cdc_rpc (rtl/pc2086_cdc_rpc.sv): request_payload and response_payload change only on the edge that flips their toggle and hold until the other side has seen the toggle through two flops and answered. The toggles feed only request_sync[0] and response_sync[0]."
+  ],
+  "what_changed": [
+   "pc2086-framework-cdc.sdc: the 30 snapshot and single-bit synchronizer pairs (request/acknowledge of the eight snapshots, seven payloads, two OSD payloads, five single bits) lose the clock-relational max delay and keep set_net_delay -max with the same budgets (8 or 10 ns). Each pair is one wire between two registers with no logic; set_net_delay is still analyzed under a false path or clock group, and the timing gate already requires all 30 groups with no negative slack. So a payload settles within the net budget plus well under 1.5 ns of cell delay, inside the 13.464 ns. The fit-only 1.2 ns tightening of telemetry_video is removed.",
+   "pc2086-mister.sdc: the four RPC payload bounds and the four toggle-to-first-flop bounds of cpu_link and cache_memory keep their setup max delay (25, 15 and 10 ns; they pass with the skew included) and replace the zero minimum by a hold false path."
+  ],
+  "alternatives_checked": "Measured on a two-flop test design with the same Quartus: set_data_delay is refused ('not supported in the Legacy Timing Analyzer'); set_max_skew -exclude {from_clock to_clock clock_uncertainty} is reported without exceptions but drops out under a set_false_path or set_clock_groups; set_net_delay is still reported under a set_false_path.",
+  "unchanged_and_still_timed": "Every second synchronizer stage; all paths inside one clock; the pixel_switch, tv_sync, reset and core_fault bounds of pc2086-mister.sdc, still with their skew-inclusive max delay and zero minimum. The worst MiSTer setup path at 100C is now one of those (pixel_switch|ready_service -> ready_sync[0], 0.133 ns): unlike the paths changed here, its data delay of 11.955 ns is a real routed wire, so the bound has to stay."
+ },
+ "checks_run": {
+  "prepare_verify_only": "both boards pass: 147 SiDi and 211 MiSTer inputs match their hashes",
+  "cdc_postmap": "passes on cdc-mister-s1 and cdc-mister-s2"
+ },
+ "not_done": [
+  "The pixel_switch, tv_sync and reset synchronizer bounds were not converted; they have the same skew in their relational check but did not fail on these seeds",
+  "Not loaded on a SiDi or a MiSTer board",
+  "The bitstreams are local files and are not part of the repository"
+ ]
+}

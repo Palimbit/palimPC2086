@@ -1,0 +1,105 @@
+{
+ "schema": "palimPC2086-lint-record-v1",
+ "date": "2026-11-21",
+ "tool": "Verilator 5.050, -Wall",
+ "command": "python tools/check_lint.py",
+ "result": {
+  "sidi": {
+   "files": 138,
+   "messages": 0,
+   "inputs_checked": 1937,
+   "open_inputs": 0
+  },
+  "mister": {
+   "files": 139,
+   "messages": 0,
+   "inputs_checked": 2002,
+   "open_inputs": 0
+  }
+ },
+ "before": {
+  "sidi_warnings": 170,
+  "mister_warnings": 155,
+  "distinct_findings": 182,
+  "note": "Run on c606169 with the interim whole-design waivers of tools/lint.vlt removed. A finding in a module that is instantiated several times counts once per instance."
+ },
+ "findings": {
+  "WIDTHEXPAND": {
+   "fixed": 81,
+   "waived_in_place": 3
+  },
+  "WIDTHTRUNC": {
+   "fixed": 2
+  },
+  "UNUSEDSIGNAL": {
+   "removed": 17,
+   "waived_in_place": 34,
+   "waived_in_lint_vlt_other_author": 11
+  },
+  "SYNCASYNCNET": {
+   "waived_in_place": 15
+  },
+  "BLKSEQ": {
+   "waived_in_place": 8
+  },
+  "UNUSEDPARAM": {
+   "waived_in_lint_vlt_other_author": 6
+  },
+  "DECLFILENAME": {
+   "waived_in_lint_vlt": 3,
+   "waived_in_lint_vlt_other_author": 1
+  },
+  "VARHIDDEN": {
+   "waived_in_lint_vlt": 1
+  },
+  "totals": {
+   "fixed_or_removed": 100,
+   "waived_in_place": 60,
+   "waived_in_lint_vlt": 22,
+   "lines_with_a_waiver_in_place": 33
+  }
+ },
+ "changes": [
+  "rtl/pc2086_8086_eu.sv: the budgets passed to the six-bit wait counter are written with six bits (71 findings, as the component did for its own file in palim8086 1dd649f), and the high word of a negated product is taken with an explicit 16-bit cast",
+  "rtl/pc2086_wd1004a.sv, rtl/pc2086_sdram_engine.sv, rtl/pc2086_sidi_manager.sv: operands compared or added with a wider one are extended explicitly to the width the expression already had",
+  "seventeen signals that nothing read are removed: twelve wires that only took an unused output of an instance (the pin is left open), the undriven wire vr of pc2086_video_endpoint, the wires target (pc2086_keyboard_8049) and op (pc2086_wd1004a), and the registers saved_pr2 (pc2086_pvga_core) and test_compare (pc2086_wd1004a), which were written and never read",
+  "unused bits, unused inputs that belong to a port, reset synchronizers and nets used both as asynchronous and synchronous reset, the blocking temporaries of the shared register write ports and the menu string of different lengths are waived on their own line, each with its reason",
+  "tools/lint.vlt: the interim whole-design waivers (WIDTHEXPAND, WIDTHTRUNC, UNUSEDSIGNAL, UNUSEDPARAM, SYNCASYNCNET, BLKSEQ, DECLFILENAME) are gone. rtl/t48_core.v is waived as another author's file, like jtopl. Three file-name waivers and the hidden name of the cache array remain, with their reasons"
+ ],
+ "left_as_found": [
+  {
+   "file": "rtl/pc2086_wd1004a.sv",
+   "signal": "action",
+   "finding": "The four-bit register action was loaded from the eight-bit control_q[7:0], so the upper four bits of the control byte were dropped silently. The assignment now says control_q[3:0], which is the same logic. Whether a control byte above 15 can occur, and what should happen then, was not examined.",
+   "followed_up": "verification/hdc-findings-20261121.json: action is the model's own dispatch code (0 to 15 for every opcode), not the command block's control byte, so nothing is dropped. No logic change."
+  },
+  {
+   "file": "rtl/pc2086_system.sv",
+   "signal": "hu",
+   "finding": "The drive that the hard disk controller selects (media_unit) is not read: every hard disk access goes to unit 2 of the media interface, so two drives would share one image. Waived in place with that reason, not changed.",
+   "followed_up": "verification/hdc-findings-20261121.json: drive 1 was already answered as absent (Drive Not Ready) without a media request; hu now selects media unit 3, which no board mounts, and the waiver is gone."
+  },
+  {
+   "file": "rtl/pc2086_video_endpoint.sv",
+   "signal": "vr",
+   "finding": "Declared, driven by nothing and read by nothing. Removed."
+  },
+  {
+   "file": "rtl/pc2086_sidi_manager.sv",
+   "signal": "keyboard_event_valid",
+   "finding": "Tied to 0, so the keyboard event port of the manager never issues an event and its ready input is unused. Waived in place, not changed."
+  },
+  {
+   "file": "rtl/pc2086_video_endpoint.sv",
+   "signal": "scan_valid",
+   "finding": "Tied to 0: the scan port never makes a request and its reply inputs, other than scan_quad_rdata, are unused. Waived in place, not changed."
+  }
+ ],
+ "bitstreams_unchanged": {
+  "sidi_rbf_sha256": "9bb7ebe4bd6ad76553d11511be13b944357a7ff286bb105b50e19a9eb4cca20d",
+  "mister_rbf_sha256": "1addeef4fa6188a36e6ff2aba275178045678dc705127939a8a6654c3c297cf1",
+  "note": "Both boards were rebuilt after the changes with the seeds of the record (SiDi 3, MiSTer 1) and the bitstreams are byte-identical to those of verification/build-20261121.json. No edit had to be reverted."
+ },
+ "manifest_sha256": "c18d6e8948b47efa2c637d1de47c7e216d70d8bf9c66af4ea795fc4dd37abaeb",
+ "not_claimed": "Lint is a source-quality check. No simulation was run for this change; the identical bitstreams are the evidence that the logic is unchanged. Nothing was loaded on a board."
+}

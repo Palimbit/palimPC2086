@@ -1,0 +1,179 @@
+{
+ "schema": "palimPC2086-build-record-v1",
+ "date": "2026-12-14",
+ "state": "Drive sounds (3.5-inch set and hard disk) on both boards, Audio page option, status bit 4. Both boards build and pass their timing checks, the SiDi with its accepted SPI_DO exception. Not loaded on a board.",
+ "tool": "Intel Quartus Prime Lite 21.1",
+ "sources": {
+  "sidi": "1cfd062",
+  "mister": "1cfd062"
+ },
+ "components": {
+  "palim8049": "800d54a78b5bd659262ec7a2a4f49e59702ceca0",
+  "palim8086": "12d51ec54eaea92e6f3e2ef59ec570a2cb92bcc5",
+  "palimDriveSound": "33c040897c021bd98c2178a3ff51a08bf926b7e4",
+  "palimEMS": "dd698d738c250d0c34bc19b1df06c6d65654c2e4",
+  "palimPCPeripherals": "dd02e02b9a8c7b7a9a045eb6c16c598f6a00e223",
+  "palimPVGA1A": "44a5f620a1684b02762ff902135b841c4d2ac171"
+ },
+ "previous_record": "verification/build-keyboard-palim8049-20261214.json (SiDi seed 7: 21,794 LE, 64 M9K; MiSTer seed 2: 19,224 ALM)",
+ "sidi": {
+  "device": "EP4CE22F17C8",
+  "execution_unit": "compact",
+  "seed": 1,
+  "seed_trials": {
+   "1": {
+    "logic_elements": 21981,
+    "M9K": 66,
+    "memory_bits": 389756,
+    "timing_accepted": true,
+    "worst_setup_ns": {
+     "slow_85c": 0.471,
+     "slow_0c": 1.006,
+     "fast_0c": 1.747
+    },
+    "worst_hold_ns": {
+     "slow_85c": 0.407,
+     "slow_0c": 0.383,
+     "fast_0c": 0.145
+    },
+    "chosen": true,
+    "rbf_sha256": "4791ed9157ee88159fd30a472588f20a6a1bc0811028ed13d064b5afba801dd0"
+   },
+   "3": {
+    "logic_elements": 22033,
+    "M9K": 66,
+    "memory_bits": 389756,
+    "timing_accepted": true,
+    "worst_setup_ns": {
+     "slow_85c": 0.485,
+     "slow_0c": 1.019,
+     "fast_0c": 1.753
+    },
+    "worst_hold_ns": {
+     "slow_85c": 0.283,
+     "slow_0c": 0.261,
+     "fast_0c": 0.115
+    }
+   },
+   "7": {
+    "logic_elements": 21987,
+    "M9K": 66,
+    "memory_bits": 389756,
+    "timing_accepted": true,
+    "worst_setup_ns": {
+     "slow_85c": 0.451,
+     "slow_0c": 1.034,
+     "fast_0c": 1.753
+    },
+    "worst_hold_ns": {
+     "slow_85c": 0.419,
+     "slow_0c": 0.382,
+     "fast_0c": 0.144
+    }
+   }
+  },
+  "entities_seed_1": {
+   "palim_drive_sound_pcm": {
+    "LE": 139,
+    "registers": 44,
+    "memory_bits": 8448,
+    "M9K": 3
+   },
+   "palim_fdc765_step_events": {
+    "LE": 66
+   },
+   "pc2086_wd1004a": {
+    "LE": 1266,
+    "before_LE": 1208
+   },
+   "pc2086_audio_mix": {
+    "LE": 55,
+    "before_LE": 37
+   },
+   "jtopl2": {
+    "LE": 1247,
+    "M9K": 7,
+    "before_LE": 1246,
+    "before_M9K": 8
+   }
+  },
+  "jtopl_note": "Shift-register recognition is off for the jtopl_sh u_delay instance; it moves into 27 logic cells.",
+  "SPI_DO_note": "Known SiDi exception, applied by the timing script; every other path passes."
+ },
+ "mister": {
+  "device": "5CSEBA6U23I7",
+  "execution_unit": "standard",
+  "seed": 1,
+  "seed_trials": {
+   "1": {
+    "ALMs": 19448,
+    "RAM_blocks": 265,
+    "passed": true,
+    "worst_setup_ns": 0.207,
+    "worst_hold_ns": 0.018,
+    "chosen": true,
+    "rbf_sha256": "79fca7506a76e21f19cd65df629cef7697cf10f7951d2d09e7584f57a799d610"
+   },
+   "2": {
+    "ALMs": 19420,
+    "RAM_blocks": 265,
+    "passed": false,
+    "worst_setup_ns": -0.126,
+    "failing_path": "pc2086_mister_video_switch applied_low to selected_sync[0], slow 100 C corner"
+   },
+   "3": {
+    "ALMs": 19415,
+    "RAM_blocks": 265,
+    "passed": false,
+    "worst_setup_ns": -0.041,
+    "failing_path": "pc2086_mister_video_switch blank_req synchronizer, slow 100 C corner"
+   },
+   "4": {
+    "ALMs": 19401,
+    "RAM_blocks": 265,
+    "passed": false,
+    "worst_setup_ns": -0.235,
+    "failing_path": "pc2086_mister_video_switch applied_low to selected_sync[0], slow 100 C corner"
+   }
+  },
+  "entities_seed_1": {
+   "palim_drive_sound_pcm_ALMs": 57.2,
+   "palim_fdc765_step_events_ALMs": 35.3,
+   "pc2086_wd1004a_ALMs": 611.8,
+   "pc2086_audio_mix_ALMs": 6.8
+  }
+ },
+ "physical_hardware_validated": false,
+ "packed_tables_rebuild": {
+  "sources": "519380e",
+  "palimDriveSound": "9b18be6",
+  "board": "sidi",
+  "seed": 1,
+  "timing_accepted": true,
+  "logic_elements": 22052,
+  "M9K": 66,
+  "memory_bits": 389789,
+  "worst_setup_ns": {
+   "slow_85c": 0.26,
+   "slow_0c": 0.939,
+   "fast_0c": 1.753
+  },
+  "worst_hold_ns": {
+   "slow_85c": 0.407,
+   "slow_0c": 0.344,
+   "fast_0c": 0.146
+  },
+  "palim_drive_sound_pcm": {
+   "LE": 156,
+   "M9K": 2,
+   "memory_bits": 8448
+  },
+  "jtopl2": {
+   "LE": 1220,
+   "M9K": 8
+  },
+  "note": "The player needs one block RAM less; the fitter fills the free block with a JTOPL shift register, so the core total stays at 66 M9K.",
+  "rbf_sha256": "74c319c6133671fdbe2e8dc0f3bb66a69cbcd727629d2990573e92b29004cbb7",
+  "mister": "not rebuilt"
+ }
+}

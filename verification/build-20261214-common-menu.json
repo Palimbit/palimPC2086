@@ -1,0 +1,39 @@
+{
+ "schema": "palimPC2086-build-record-v1",
+ "date": "2026-12-14",
+ "tool": "Intel Quartus Prime Lite 21.1",
+ "change": "Common OSD menu on both boards (shared layout, Disk timing Original/Fast, drive sound volumes, video memory speed); palimPCPeripherals 525d455 with the run-time fast input connected",
+ "commit": "52951a3640c804f9cbf4445e588fd0afac543e5c",
+ "physical_tested": false,
+ "builds": {
+  "sidi": {
+   "seed": 1,
+   "area": "22,048 LE",
+   "memory": "66 / 66 M9K",
+   "core_setup_excl_SPI_DO": 0.308,
+   "core_hold_excl_SPI_DO": 0.139,
+   "timing_summary_min": {
+    "setup": 0.308,
+    "hold": 0.139
+   },
+   "rbf_sha256": "86060d04a1273bba913188b0f255b6a2bfad9fdee99e11f3b1ff0c8fdebdf44d",
+   "readme_sha256": "0a35cfa5c71a57c5a90c0214c4b9d64129a9891154e4f72123e475ff02ad2249",
+   "rbf": "PC2086_menu_20261214.rbf",
+   "note": ""
+  },
+  "mister": {
+   "seed": 1,
+   "area": "19,526 ALM",
+   "memory": "264 / 553 RAM blocks",
+   "core_setup_excl_SPI_DO": 0.058,
+   "core_hold_excl_SPI_DO": 0.009,
+   "timing_summary_min": {
+    "setup": 0.058,
+    "hold": 0.009
+   },
+   "rbf_sha256": "45633ef2b8d3a6bb9f4c45ba1c5a2715177c1c834bb1f445f806cea406c64936",
+   "readme_sha256": "3c1b47db77760e714fa933dcbfa9f516426055b2d1709ebf8827c714eabcaf97",
+   "rbf": "PC2086_menu_20261214.rbf"
+  }
+ }
+}

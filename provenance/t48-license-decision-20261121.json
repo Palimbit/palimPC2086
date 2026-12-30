@@ -1,0 +1,38 @@
+{
+  "public_edition_note": "Wording of one action changed. SHA-256 of the record before this change: 3a3e7fffe9d11ad4637f2b3c877221bb6d47c7b9a460c84e1bd494c3df9bacd0",
+ "schema": "palimPC2086-license-decision-v1",
+ "date": "2026-11-21",
+ "decided_by": "the copyright owner of the project, rtzor (Palimbit)",
+ "subject": "The seven VHDL packages of T48 that carry a copyright line and no license grant",
+ "upstream": {
+  "repository": "https://github.com/devsaurus/t48",
+  "revision": "837bd24f8a93275e0233c679b4f00e344bb4e912",
+  "author": "Arnim Laeuger",
+  "COPYING": {
+   "path": "LICENSES/T48-upstream-COPYING",
+   "sha256": "b15f41248f0957edfd2d91202ee810a6ef2d92c0256d330585d806677306a706",
+   "content": "GNU General Public License, version 2, June 1991 (unmodified text)"
+  }
+ },
+ "files": [
+  {"path": "provenance/t48/original-rtl/vhdl/alu_pack-p.vhd", "sha256": "dfe6251d66b3cd7ea93e792e082c0c78a10959cafe13c77da91f2902cee2e50c", "copyright": "Copyright (c) 2004, Arnim Laeuger (arniml@opencores.org)"},
+  {"path": "provenance/t48/original-rtl/vhdl/cond_branch_pack-p.vhd", "sha256": "3067c13389ea2511b641d05c1a1542e91108f441b7e7e53c5e9e815bbf8c3177", "copyright": "Copyright (c) 2004, Arnim Laeuger (arniml@opencores.org)"},
+  {"path": "provenance/t48/original-rtl/vhdl/decoder_pack-p.vhd", "sha256": "ad53c3c4413cf19a205a906e47b63b643830418c3d89c1a0402cdc11bad1dee5", "copyright": "Copyright (c) 2004-2023, Arnim Laeuger (arniml@opencores.org)"},
+  {"path": "provenance/t48/original-rtl/vhdl/dmem_ctrl_pack-p.vhd", "sha256": "30a2014337daa2d4c3f469e64e9c4e8c801d853838e1aea37646f4db50c0551c", "copyright": "Copyright (c) 2004, Arnim Laeuger (arniml@opencores.org)"},
+  {"path": "provenance/t48/original-rtl/vhdl/pmem_ctrl_pack-p.vhd", "sha256": "d111bd6dde635a5600870661ec7740548c37cf2b5ac0c03d70bcfbc90ab92e3f", "copyright": "Copyright (c) 2004, Arnim Laeuger (arniml@opencores.org)"},
+  {"path": "provenance/t48/original-rtl/vhdl/t48_pack-p.vhd", "sha256": "958e36119f0b8f8dc345aae45269ddd340be95d2339194ab2f1c5e3bf1f53ee7", "copyright": "Copyright (c) 2004, Arnim Laeuger (arniml@opencores.org)"},
+  {"path": "provenance/t48/original-rtl/vhdl/t48_tb_pack-p.vhd", "sha256": "4117ae942f6180168afd78592521078e7efcdb5ca827b6590a3e0ed7c74fd13a", "copyright": "Copyright (c) 2004, Arnim Laeuger (arniml@opencores.org)"}
+ ],
+ "decision": {
+  "license": "GPL-2.0-or-later",
+  "basis": "Each package carries only a copyright line and \"All rights reserved\", with no grant of its own. The upstream project ships the GNU General Public License version 2 as COPYING, which is taken as the project-level grant for files without one. That text names no version number for these files, and its section 9 lets a recipient choose any version ever published by the Free Software Foundation when the program specifies none; the packages are therefore treated as GPL-2.0-or-later.",
+  "kept": "The files are not edited: their copyright lines and every other line stay as upstream wrote them, with the hashes above. The credit to Arnim Laeuger stays in NOTICE.md, README.md and docs/LICENSING.md.",
+  "combination": "The other fourteen T48 files compiled into rtl/t48_core.v carry their own BSD-style grant (three conditions, including reproduction of the notice for synthesized forms). Both terms allow use in this GPL-3.0-or-later core.",
+  "supersedes": "The open item \"T48 seven copyright-only VHDL packages and generated aggregate\" of provenance/LICENSE-REVIEW-20261116.json (source_release_blockers) and the LicenseRef-Grant-Pending entries of those seven files there. That dated record is kept as written."
+ },
+ "generated_file_rtl_t48_core_v": {
+  "sha256_unchanged": true,
+  "finding": "The header of rtl/t48_core.v is not a complete statement of its license. It holds one notice, the BSD-style notice of t48_core.vhd (Copyright (c) 2004, 2005). It does not say that the file also contains the seven packages (now GPL-2.0-or-later), and it does not reproduce the copyright line of decoder.vhd and decoder_pack-p.vhd (2004-2023); the other files say 2004 or 2004, 2005. Its first line, written at conversion, points to \"upstream/ and ORIGIN.json\", which are now provenance/t48/original-rtl and provenance/intake/vendor/t48/ORIGIN.json.",
+  "action": "Not edited: the rules of the project forbid editing the notices of rtl/t48_core.v, and the file is a hashed build input. NOTICE.md and docs/LICENSING.md now state the complete terms and point to the originals, which keep every original notice. Adding a header line to the generated file is left to the owner."
+ }
+}

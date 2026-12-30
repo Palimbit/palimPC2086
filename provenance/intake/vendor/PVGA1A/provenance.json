@@ -1,0 +1,833 @@
+{
+  "schema": "pvga1a-source-extraction-v1",
+  "origin_repository": "https://github.com/Palimbit/OlivettiPCS86",
+  "origin_commit": "74560c54ec3123b5d5c3285eafd7ad2b3197d9ee",
+  "origin_stage": "mister-ems-audio-ring-20261026-r1",
+  "origin_stage_manifest_sha256": "10c6e80b80a2874f089f5c5754118c6004f3905d42714b3fd7d2ea1c3ff72d8e",
+  "origin_rbf_sha256": "c3ac0ee64651420037d4c61e006133b0d9164c7a4dc0050cc546ffecef41527a",
+  "ownership": "Project-authored RTL according to owner; original per-file notices retained. Reference documentation is not included.",
+  "profile": {
+    "vram_bytes": 262144,
+    "top": "pcs86_mister_video",
+    "storage_top": "pcs86_mister_vram_bram",
+    "status": "PC2086 local derivative; baseline extraction hashes retained separately; tested equivalence and area fit recorded 2026-11-03, timing/physical qualification pending",
+    "origin_stage_status": "byte-identical extraction; standalone regression and consumer fit pending"
+  },
+  "generated_source_note": "Frozen production sources, including pixel-enable and BRAM delay/FIFO transformations. These bytes are the editable production profile in this repository; historical generators remain in the origin repository.",
+  "reference_recipes": [
+    "tools/pvga_pixel_enable.py",
+    "tools/prepare-mister-pcs86-video.py",
+    "tools/mister_video_bram_delay.py",
+    "tools/mister_video_bram_fifo.py"
+  ],
+  "sources": [
+    {
+      "path": "rtl/profile256/pcs86_bios_cpu_decode.v",
+      "sha256": "3b610c472b59ca83493ff10d3e550fdad4c5b479a2ca4c7b79f8288ae9aef4dc",
+      "stage_path": "pcs86_bios_cpu_decode.v",
+      "identical_tracked_sources": [
+        "rtl/system/pcs86_bios_cpu_decode.v"
+      ],
+      "modules": [
+        "pcs86_bios_cpu_decode"
+      ],
+      "origin_stage_sha256": "3bbcb07b6186bd3e48cdfa4dec811cefc3bf06d7712dc29eee4f64bd8ee46c1b",
+      "byte_identical_to_original_stage": false,
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "kind": "metadata-only clarification",
+          "note": "Previous sha256 still described the original extraction, not the already-existing PC2086 derivative. Stage hash retained separately; no RTL changed. Earlier derivation details remain in components.lock.json and retained source histories."
+        }
+      ]
+    },
+    {
+      "path": "rtl/profile256/pcs86_bios_cpu_memory.v",
+      "sha256": "f2a242f93eb2aff7dd6b6a6d8f53cc15f816a2d6a1646ae9c580dcf10d0bc4c5",
+      "stage_path": "pcs86_bios_cpu_memory.v",
+      "identical_tracked_sources": [
+        "rtl/system/pcs86_bios_cpu_memory.v"
+      ],
+      "modules": [
+        "pcs86_bios_cpu_memory"
+      ],
+      "origin_stage_sha256": "f2a242f93eb2aff7dd6b6a6d8f53cc15f816a2d6a1646ae9c580dcf10d0bc4c5"
+    },
+    {
+      "path": "rtl/profile256/pcs86_ce_delay_bram.sv",
+      "sha256": "33050f60f90857d29edacf9952312f79a7ad193993a1013544d2383d0f050947",
+      "stage_path": "pcs86_ce_delay_bram.sv",
+      "identical_tracked_sources": [
+        "rtl/system/pcs86_ce_delay_bram.sv"
+      ],
+      "modules": [
+        "pcs86_ce_delay_bram"
+      ],
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "previous_sha256": "67bb0e5180411f2b0209a5909f6bb4328f65fe1efec7548e4f3968c8f05e13e7",
+          "previous_source_preserved_as": "docs/history/pvga-area-20261103-before/vendor/PVGA1A/rtl/profile256/pcs86_ce_delay_bram.sv",
+          "origin": "docs/pvga-area-origin-20261103.json"
+        }
+      ],
+      "byte_identical_to_original_stage": false,
+      "origin_stage_sha256": "67bb0e5180411f2b0209a5909f6bb4328f65fe1efec7548e4f3968c8f05e13e7"
+    },
+    {
+      "path": "rtl/profile256/pcs86_fifo_head_bram.sv",
+      "sha256": "6e0fbb276f907fb640c6457b815129a2e8e205806a636729990575258fe66c4a",
+      "stage_path": "pcs86_fifo_head_bram.sv",
+      "identical_tracked_sources": [
+        "rtl/system/pcs86_fifo_head_bram.sv"
+      ],
+      "modules": [
+        "pcs86_fifo_head_bram"
+      ],
+      "origin_stage_sha256": "6e0fbb276f907fb640c6457b815129a2e8e205806a636729990575258fe66c4a"
+    },
+    {
+      "path": "rtl/profile256/pcs86_mister_attribute_regs.v",
+      "sha256": "542d853d698d38db1fe7fd685063cb14a472260727b6a922f59b15d9f4face67",
+      "stage_path": "pcs86_mister_attribute_regs.v",
+      "identical_tracked_sources": [
+        "rtl/system/pcs86_mister_attribute_regs.v"
+      ],
+      "modules": [
+        "pcs86_mister_attribute_regs"
+      ],
+      "origin_stage_sha256": "ff725f9fdbff927df231dea2e3bf064c3c6b1fda6855fff93e219bed02302823",
+      "byte_identical_to_original_stage": false,
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "kind": "metadata-only clarification",
+          "note": "Previous sha256 still described the original extraction, not the already-existing PC2086 derivative. Stage hash retained separately; no RTL changed. Earlier derivation details remain in components.lock.json and retained source histories."
+        }
+      ]
+    },
+    {
+      "path": "rtl/profile256/pcs86_mister_blanking_vce.v",
+      "sha256": "61818a00e242795e2d9d986f67edaf177342c984b9e5c3054be7536190fafcf3",
+      "stage_path": "pcs86_mister_blanking_vce.v",
+      "identical_tracked_sources": [],
+      "modules": [
+        "pcs86_mister_blanking_vce"
+      ],
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "previous_sha256": "17a914bd9bae255af37697d16779e331b433fb77ace393395fa6dc8a36aed9a2",
+          "previous_source_preserved_as": "docs/history/pvga-area-20261103-before/vendor/PVGA1A/rtl/profile256/pcs86_mister_blanking_vce.v",
+          "origin": "docs/pvga-area-origin-20261103.json"
+        }
+      ],
+      "byte_identical_to_original_stage": false,
+      "origin_stage_sha256": "17a914bd9bae255af37697d16779e331b433fb77ace393395fa6dc8a36aed9a2"
+    },
+    {
+      "path": "rtl/profile256/pcs86_mister_color_host.v",
+      "sha256": "0a21a3e03383314d93b669bf7d63a77cd5ace5d8bbe9a59bcfdcb80f8cae602f",
+      "stage_path": "pcs86_mister_color_host.v",
+      "identical_tracked_sources": [
+        "rtl/system/pcs86_mister_color_host.v"
+      ],
+      "modules": [
+        "pcs86_mister_color_host"
+      ],
+      "origin_stage_sha256": "0808a8b89d94c5ff5774a56f1dd2dfd08b3340e264d11887badd65a1c39f0c90",
+      "byte_identical_to_original_stage": false,
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "kind": "metadata-only clarification",
+          "note": "Previous sha256 still described the original extraction, not the already-existing PC2086 derivative. Stage hash retained separately; no RTL changed. Earlier derivation details remain in components.lock.json and retained source histories."
+        },
+        {
+          "date": "2026-11-03",
+          "previous_sha256": "855ca76c1c3402cec349067c4124806531dc216f41fd1ae11f633ef7df7a6a25",
+          "previous_source_preserved_as": "docs/history/pop-video-20261103-before/vendor/PVGA1A/rtl/profile256/pcs86_mister_color_host.v",
+          "origin": "docs/pop-video-origin-20261103.json"
+        }
+      ]
+    },
+    {
+      "path": "rtl/profile256/pcs86_mister_counter_vce.v",
+      "sha256": "e0834bdf8621385401c6b672124914bb436e73cd62392f5d828255c3711e4e61",
+      "stage_path": "pcs86_mister_counter_vce.v",
+      "identical_tracked_sources": [],
+      "modules": [
+        "pcs86_mister_counter_vce"
+      ],
+      "origin_stage_sha256": "e0834bdf8621385401c6b672124914bb436e73cd62392f5d828255c3711e4e61"
+    },
+    {
+      "path": "rtl/profile256/pcs86_mister_display_address_vce.v",
+      "sha256": "33ca973c28561cb67ae4a0104528e6f8ac1b50742ed69cc18f244addd213877a",
+      "stage_path": "pcs86_mister_display_address_vce.v",
+      "identical_tracked_sources": [],
+      "modules": [
+        "pcs86_mister_display_address_vce"
+      ],
+      "origin_stage_sha256": "6efb4fcbf07773a2712947c14413d00482af542347f772381eb9871228e116b6",
+      "byte_identical_to_original_stage": false,
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "kind": "metadata-only clarification",
+          "note": "Previous sha256 still described the original extraction, not the already-existing PC2086 derivative. Stage hash retained separately; no RTL changed. Earlier derivation details remain in components.lock.json and retained source histories."
+        }
+      ]
+    },
+    {
+      "path": "rtl/profile256/pcs86_mister_display_skew_vce.v",
+      "sha256": "7af1b3ab19198e8141851b54943eef19fd324244768cd1434032b4dbf3b467a6",
+      "stage_path": "pcs86_mister_display_skew_vce.v",
+      "identical_tracked_sources": [],
+      "modules": [
+        "pcs86_mister_display_skew_vce"
+      ],
+      "origin_stage_sha256": "44db4fc9753b058bdd31ed3df1e5708f37423f94eae63cb20f6a8353a64ac451",
+      "byte_identical_to_original_stage": false,
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "kind": "metadata-only clarification",
+          "note": "Previous sha256 still described the original extraction, not the already-existing PC2086 derivative. Stage hash retained separately; no RTL changed. Earlier derivation details remain in components.lock.json and retained source histories."
+        }
+      ]
+    },
+    {
+      "path": "rtl/profile256/pcs86_mister_ext_host.v",
+      "sha256": "582f6376d5847bfd7bdb2a1df00ee258127adc781fef53ca9494c5dff4609585",
+      "stage_path": "pcs86_mister_ext_host.v",
+      "identical_tracked_sources": [
+        "rtl/system/pcs86_mister_ext_host.v"
+      ],
+      "modules": [
+        "pcs86_mister_ext_host"
+      ],
+      "origin_stage_sha256": "a1d449b816f72902b2a85db0fdd5f1be3edc683b66b66e9c37cd0766ddef08a9",
+      "byte_identical_to_original_stage": false,
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "previous_sha256": "a1d449b816f72902b2a85db0fdd5f1be3edc683b66b66e9c37cd0766ddef08a9",
+          "previous_source_preserved_as": "docs/history/pop-video-20261103-before/vendor/PVGA1A/rtl/profile256/pcs86_mister_ext_host.v",
+          "origin": "docs/pop-video-origin-20261103.json"
+        }
+      ]
+    },
+    {
+      "path": "rtl/profile256/pcs86_mister_graphics_engine_vce.v",
+      "sha256": "ece405f66269e7a18faa832e23334f87b44ec1aa474308e200e378bd15ba0ab4",
+      "stage_path": "pcs86_mister_graphics_engine_vce.v",
+      "identical_tracked_sources": [],
+      "modules": [
+        "pcs86_mister_graphics_engine_vce"
+      ],
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "previous_sha256": "a852a4f93e0c2e8788d91a1136a8d24a9b09f097d29460dd72fa9b7cb1c7bc8d",
+          "previous_source_preserved_as": "docs/history/pvga-area-20261103-before/vendor/PVGA1A/rtl/profile256/pcs86_mister_graphics_engine_vce.v",
+          "origin": "docs/pvga-area-origin-20261103.json"
+        }
+      ],
+      "byte_identical_to_original_stage": false,
+      "origin_stage_sha256": "a852a4f93e0c2e8788d91a1136a8d24a9b09f097d29460dd72fa9b7cb1c7bc8d"
+    },
+    {
+      "path": "rtl/profile256/pcs86_mister_graphics_scanout_vce.v",
+      "sha256": "0f6c0ecdef21dec1f1329df7d664d7cd8ed4d179921e3f167f9c76450996af4a",
+      "stage_path": "pcs86_mister_graphics_scanout_vce.v",
+      "identical_tracked_sources": [],
+      "modules": [
+        "pcs86_mister_graphics_scanout_vce"
+      ],
+      "origin_stage_sha256": "7fa35d9494c5e0b469ac13deca495407747627eb9c76760314c40240936ecaa0",
+      "byte_identical_to_original_stage": false,
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "kind": "metadata-only clarification",
+          "note": "Previous sha256 still described the original extraction, not the already-existing PC2086 derivative. Stage hash retained separately; no RTL changed. Earlier derivation details remain in components.lock.json and retained source histories."
+        }
+      ]
+    },
+    {
+      "path": "rtl/profile256/pcs86_mister_retrace_delay_vce.v",
+      "sha256": "da497efb2bd9df786a873b44fa2a00fa61971818ee61bceb8eb3842eacf80a1d",
+      "stage_path": "pcs86_mister_retrace_delay_vce.v",
+      "identical_tracked_sources": [],
+      "modules": [
+        "pcs86_mister_retrace_delay_vce"
+      ],
+      "origin_stage_sha256": "8c7680593c441405938ba7e8b663eb03075855c025b90116c62929c6e8538c66",
+      "byte_identical_to_original_stage": false,
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "kind": "metadata-only clarification",
+          "note": "Previous sha256 still described the original extraction, not the already-existing PC2086 derivative. Stage hash retained separately; no RTL changed. Earlier derivation details remain in components.lock.json and retained source histories."
+        }
+      ]
+    },
+    {
+      "path": "rtl/profile256/pcs86_mister_scaler_window_vce.v",
+      "sha256": "b7565023797da913b475c4b8ac65758d08d3ac7b93c59c630f5a608fa553fe43",
+      "stage_path": "pcs86_mister_scaler_window_vce.v",
+      "identical_tracked_sources": [],
+      "modules": [
+        "pcs86_mister_scaler_window_vce"
+      ],
+      "origin_stage_sha256": "b7565023797da913b475c4b8ac65758d08d3ac7b93c59c630f5a608fa553fe43"
+    },
+    {
+      "path": "rtl/profile256/pcs86_mister_text_engine_vce.v",
+      "sha256": "a123605944564f10b187b4b3e3e728e675a764ebc3bdd5cc0a059c59c6d417cc",
+      "stage_path": "pcs86_mister_text_engine_vce.v",
+      "identical_tracked_sources": [],
+      "modules": [
+        "pcs86_mister_text_engine_vce"
+      ],
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "previous_sha256": "5a1e2a558bec7550cc9a729775b0e10a3483150e25d90c9e984e1c827eb3df83",
+          "previous_source_preserved_as": "docs/history/pvga-area-20261103-before/vendor/PVGA1A/rtl/profile256/pcs86_mister_text_engine_vce.v",
+          "origin": "docs/pvga-area-origin-20261103.json"
+        }
+      ],
+      "byte_identical_to_original_stage": false,
+      "origin_stage_sha256": "caa24d78ff6ec5d8fd6af6e9e3c1659e17e1de4ce4b77843563f0ce570a6eb7d"
+    },
+    {
+      "path": "rtl/profile256/pcs86_mister_text_plan_vce.v",
+      "sha256": "c2348088388ed3876173b7300b171679635fd9e4d8786e22d3790458fb8df57c",
+      "stage_path": "pcs86_mister_text_plan_vce.v",
+      "identical_tracked_sources": [],
+      "modules": [
+        "pcs86_mister_text_plan_vce"
+      ],
+      "origin_stage_sha256": "c2348088388ed3876173b7300b171679635fd9e4d8786e22d3790458fb8df57c"
+    },
+    {
+      "path": "rtl/profile256/pcs86_mister_text_rows_vce.v",
+      "sha256": "7c19b93f92f64a2b434387b2b92eb42f20ed11745feb20e5ac76c5b0c03e9c93",
+      "stage_path": "pcs86_mister_text_rows_vce.v",
+      "identical_tracked_sources": [],
+      "modules": [
+        "pcs86_mister_text_rows_vce"
+      ],
+      "origin_stage_sha256": "51902d9bd67a8c1c51d71354874e249f92830422b1cc47672cae4b20f8aaf38d",
+      "byte_identical_to_original_stage": false,
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "kind": "metadata-only clarification",
+          "note": "Previous sha256 still described the original extraction, not the already-existing PC2086 derivative. Stage hash retained separately; no RTL changed. Earlier derivation details remain in components.lock.json and retained source histories."
+        }
+      ]
+    },
+    {
+      "path": "rtl/profile256/pcs86_mister_timing_vce.v",
+      "sha256": "639eedc3cd55e30a09bc9b074853683d5c53d4cae93a39d2655b3f706f9518fc",
+      "stage_path": "pcs86_mister_timing_vce.v",
+      "identical_tracked_sources": [],
+      "modules": [
+        "pcs86_mister_timing_vce"
+      ],
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "previous_sha256": "edcc5b9f3daa1989209af143b323a887685e50d48618346e3c5fd8eb384377ce",
+          "previous_source_preserved_as": "docs/history/pvga-area-20261103-before/vendor/PVGA1A/rtl/profile256/pcs86_mister_timing_vce.v",
+          "origin": "docs/pvga-area-origin-20261103.json"
+        }
+      ],
+      "byte_identical_to_original_stage": false,
+      "origin_stage_sha256": "edcc5b9f3daa1989209af143b323a887685e50d48618346e3c5fd8eb384377ce"
+    },
+    {
+      "path": "rtl/profile256/pcs86_mister_video.v",
+      "sha256": "be3b79a840bd2f23dcdedbb6b19d8b21c5b881624273c3a6a7bee0c028324c5f",
+      "stage_path": "pcs86_mister_video.v",
+      "identical_tracked_sources": [
+        "rtl/system/pcs86_mister_video.v"
+      ],
+      "modules": [
+        "pcs86_mister_video"
+      ],
+      "origin_stage_sha256": "be3b79a840bd2f23dcdedbb6b19d8b21c5b881624273c3a6a7bee0c028324c5f"
+    },
+    {
+      "path": "rtl/profile256/pcs86_mister_vram_bram.v",
+      "sha256": "e88cd1c6707481e9f2d82ae9e3f83d93d125cb3fd4bd1e959b7eb307a8578335",
+      "stage_path": "pcs86_mister_vram_bram.v",
+      "identical_tracked_sources": [
+        "rtl/system/pcs86_mister_vram_bram.v"
+      ],
+      "modules": [
+        "pcs86_mister_vram_bram",
+        "pcs86_mister_vram_bram_byte"
+      ],
+      "origin_stage_sha256": "e88cd1c6707481e9f2d82ae9e3f83d93d125cb3fd4bd1e959b7eb307a8578335"
+    },
+    {
+      "path": "rtl/profile256/pcs86_video_gather.sv",
+      "sha256": "3e1be57b652a7fb6fed1e7906a38df592d736a7eb39f5d7c03bdfd75f32e2525",
+      "stage_path": "pcs86_video_gather.sv",
+      "identical_tracked_sources": [
+        "rtl/system/pcs86_video_gather.sv"
+      ],
+      "modules": [
+        "pcs86_video_gather"
+      ],
+      "origin_stage_sha256": "3e1be57b652a7fb6fed1e7906a38df592d736a7eb39f5d7c03bdfd75f32e2525"
+    },
+    {
+      "path": "rtl/profile256/pcs86_video_port.sv",
+      "sha256": "574876dd0243084a19dd2c94d69c446f4ae14e1c6950600e71f01e9cfd650275",
+      "stage_path": "pcs86_video_port.sv",
+      "identical_tracked_sources": [
+        "rtl/system/pcs86_video_port.sv"
+      ],
+      "modules": [
+        "pcs86_video_port"
+      ],
+      "origin_stage_sha256": "574876dd0243084a19dd2c94d69c446f4ae14e1c6950600e71f01e9cfd650275"
+    },
+    {
+      "path": "rtl/profile256/pcs86_video_tick.sv",
+      "sha256": "37142ff9de74599803b57db3b20f2dd5b3cdb42bbe57f03977d62ddba6707682",
+      "stage_path": "pcs86_video_tick.sv",
+      "identical_tracked_sources": [
+        "rtl/system/pcs86_video_tick.sv"
+      ],
+      "modules": [
+        "pcs86_video_tick"
+      ],
+      "origin_stage_sha256": "61543f72d06b9863f0134ccbdfbb1aa994da32ac9baec2d4300b9df6c4375ac4",
+      "byte_identical_to_original_stage": false,
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "kind": "metadata-only clarification",
+          "note": "Previous sha256 still described the original extraction, not the already-existing PC2086 derivative. Stage hash retained separately; no RTL changed. Earlier derivation details remain in components.lock.json and retained source histories."
+        }
+      ]
+    },
+    {
+      "path": "rtl/profile256/pvga1a_256_pan_load_serializer_vce.v",
+      "sha256": "05ae1a5ae805c7f6f7eecc30568791751d980c2ef443128a3eef71e9343b8c64",
+      "stage_path": "pvga1a_256_pan_load_serializer_vce.v",
+      "identical_tracked_sources": [],
+      "modules": [
+        "pvga1a_256_pan_load_serializer_vce"
+      ],
+      "origin_stage_sha256": "92fe2f250d8291de9e821c2f7443420eb532b7a73ce192e41f49d8e1e0f5fbae",
+      "byte_identical_to_original_stage": false,
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "kind": "metadata-only clarification",
+          "note": "Previous sha256 still described the original extraction, not the already-existing PC2086 derivative. Stage hash retained separately; no RTL changed. Earlier derivation details remain in components.lock.json and retained source histories."
+        }
+      ]
+    },
+    {
+      "path": "rtl/profile256/pvga1a_256_streams_vce.v",
+      "sha256": "ebe53aaf683001020d2c08d1ff503a1d566cc10ba6dec2a1fd5b8d9ea2b31f70",
+      "stage_path": "pvga1a_256_streams_vce.v",
+      "identical_tracked_sources": [],
+      "modules": [
+        "pvga1a_256_streams_vce"
+      ],
+      "origin_stage_sha256": "ebe53aaf683001020d2c08d1ff503a1d566cc10ba6dec2a1fd5b8d9ea2b31f70"
+    },
+    {
+      "path": "rtl/profile256/pvga1a_decoded_cpu_memory.v",
+      "sha256": "40059f644aebb4bb370c6d8d34aa44cbda8f229bcd97d39ad32fb3fd181ea010",
+      "stage_path": "pvga1a_decoded_cpu_memory.v",
+      "identical_tracked_sources": [
+        "rtl/pvga1a/pvga1a_decoded_cpu_memory.v"
+      ],
+      "modules": [
+        "pvga1a_decoded_cpu_memory"
+      ],
+      "origin_stage_sha256": "40059f644aebb4bb370c6d8d34aa44cbda8f229bcd97d39ad32fb3fd181ea010"
+    },
+    {
+      "path": "rtl/profile256/pvga1a_display_skew_vce.v",
+      "sha256": "b6a4b0c7f63808daf3619ec851c79502b587e3d74713338830a120f804a3e46f",
+      "stage_path": "pvga1a_display_skew_vce.v",
+      "identical_tracked_sources": [],
+      "modules": [
+        "pvga1a_display_skew_vce"
+      ],
+      "origin_stage_sha256": "b6a4b0c7f63808daf3619ec851c79502b587e3d74713338830a120f804a3e46f"
+    },
+    {
+      "path": "rtl/profile256/pvga1a_ext_256_pixels_vce.v",
+      "sha256": "17739177d70354d67d716b12bd95f4cc76a3c7d268e0585068d00501446fc45f",
+      "stage_path": "pvga1a_ext_256_pixels_vce.v",
+      "identical_tracked_sources": [],
+      "modules": [
+        "pvga1a_ext_256_pixels_vce"
+      ],
+      "origin_stage_sha256": "17739177d70354d67d716b12bd95f4cc76a3c7d268e0585068d00501446fc45f"
+    },
+    {
+      "path": "rtl/profile256/pvga1a_ext_text_controls_vce.v",
+      "sha256": "f18b65c04af9df0e72f178b787268fff833f193f6204bf23bc3666914141248a",
+      "stage_path": "pvga1a_ext_text_controls_vce.v",
+      "identical_tracked_sources": [],
+      "modules": [
+        "pvga1a_ext_text_controls_vce"
+      ],
+      "origin_stage_sha256": "f18b65c04af9df0e72f178b787268fff833f193f6204bf23bc3666914141248a"
+    },
+    {
+      "path": "rtl/profile256/pvga1a_ext_text_pixel_vce.v",
+      "sha256": "d7117026444da6b65ec11f18f0d47c37f65d16214582e8c066995239cac4d13a",
+      "stage_path": "pvga1a_ext_text_pixel_vce.v",
+      "identical_tracked_sources": [],
+      "modules": [
+        "pvga1a_ext_text_pixel_vce"
+      ],
+      "origin_stage_sha256": "d7117026444da6b65ec11f18f0d47c37f65d16214582e8c066995239cac4d13a"
+    },
+    {
+      "path": "rtl/profile256/pvga1a_gc_interleave_streams_vce.v",
+      "sha256": "2724d8cd570085483fbc2a2baf0132ea56af51b5cb68ddc563ac41761ea26699",
+      "stage_path": "pvga1a_gc_interleave_streams_vce.v",
+      "identical_tracked_sources": [],
+      "modules": [
+        "pvga1a_gc_interleave_streams_vce"
+      ],
+      "origin_stage_sha256": "2724d8cd570085483fbc2a2baf0132ea56af51b5cb68ddc563ac41761ea26699"
+    },
+    {
+      "path": "rtl/profile256/pvga1a_graphics_regs.v",
+      "sha256": "c8047a46c9534dd1e33495255b799e61cb1177ee0c5da44676d5a8b4c39d1f0f",
+      "stage_path": "pvga1a_graphics_regs.v",
+      "identical_tracked_sources": [
+        "rtl/pvga1a/pvga1a_graphics_regs.v"
+      ],
+      "modules": [
+        "pvga1a_graphics_regs"
+      ],
+      "origin_stage_sha256": "c8047a46c9534dd1e33495255b799e61cb1177ee0c5da44676d5a8b4c39d1f0f"
+    },
+    {
+      "path": "rtl/profile256/pvga1a_paradise_address.v",
+      "sha256": "be5a3d2cb2fad14c16b7fada9ac465a5107697be19943a0c4b9e6e96a8ee3904",
+      "stage_path": "pvga1a_paradise_address.v",
+      "identical_tracked_sources": [
+        "rtl/pvga1a/pvga1a_paradise_address.v"
+      ],
+      "modules": [
+        "pvga1a_paradise_address"
+      ],
+      "origin_stage_sha256": "45187755ece6eddce1820f4d48b77aec9d236239d5b92cc1a0be871770e3b3b5",
+      "byte_identical_to_original_stage": false,
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "kind": "metadata-only clarification",
+          "note": "Previous sha256 still described the original extraction, not the already-existing PC2086 derivative. Stage hash retained separately; no RTL changed. Earlier derivation details remain in components.lock.json and retained source histories."
+        }
+      ]
+    },
+    {
+      "path": "rtl/profile256/pvga1a_paradise_cpu_decode.v",
+      "sha256": "aa2fe8ca7284404d16127519024f181dcda39e6005ecff659075ebbe0b9cd77d",
+      "stage_path": "pvga1a_paradise_cpu_decode.v",
+      "identical_tracked_sources": [
+        "rtl/pvga1a/pvga1a_paradise_cpu_decode.v"
+      ],
+      "modules": [
+        "pvga1a_paradise_cpu_decode"
+      ],
+      "origin_stage_sha256": "2162d3c10bbfbdaebd76145b40923f7ed23bc53db714d9babcd0323339b39250",
+      "byte_identical_to_original_stage": false,
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "kind": "metadata-only clarification",
+          "note": "Previous sha256 still described the original extraction, not the already-existing PC2086 derivative. Stage hash retained separately; no RTL changed. Earlier derivation details remain in components.lock.json and retained source histories."
+        }
+      ]
+    },
+    {
+      "path": "rtl/profile256/pvga1a_paradise_crtc_regs.v",
+      "sha256": "078a0840fa349a84ce175540d24dba22bef3cef0eaba6a105b66cd9fd74aad25",
+      "stage_path": "pvga1a_paradise_crtc_regs.v",
+      "identical_tracked_sources": [
+        "rtl/pvga1a/pvga1a_paradise_crtc_regs.v"
+      ],
+      "modules": [
+        "pvga1a_paradise_crtc_regs"
+      ],
+      "origin_stage_sha256": "078a0840fa349a84ce175540d24dba22bef3cef0eaba6a105b66cd9fd74aad25"
+    },
+    {
+      "path": "rtl/profile256/pvga1a_paradise_graphics_regs.v",
+      "sha256": "923eab0bb99507c619429177208ce0040282a8602411e96e2a22006665cccfe0",
+      "stage_path": "pvga1a_paradise_graphics_regs.v",
+      "identical_tracked_sources": [
+        "rtl/pvga1a/pvga1a_paradise_graphics_regs.v"
+      ],
+      "modules": [
+        "pvga1a_paradise_graphics_regs"
+      ],
+      "origin_stage_sha256": "c4ee9decce478f625689d032589184dfadc2b59cac7e4e74614e61af56c91828",
+      "byte_identical_to_original_stage": false,
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "previous_sha256": "c4ee9decce478f625689d032589184dfadc2b59cac7e4e74614e61af56c91828",
+          "previous_source_preserved_as": "docs/history/pop-video-20261103-before/vendor/PVGA1A/rtl/profile256/pvga1a_paradise_graphics_regs.v",
+          "origin": "docs/pop-video-origin-20261103.json"
+        }
+      ]
+    },
+    {
+      "path": "rtl/profile256/pvga1a_paradise_ma.v",
+      "sha256": "8c7ca0f85b30f04c05ca81aaf73437319bd0f28e8c52bd3bcdac5fc9f65886ae",
+      "stage_path": "pvga1a_paradise_ma.v",
+      "identical_tracked_sources": [
+        "rtl/pvga1a/pvga1a_paradise_ma.v"
+      ],
+      "modules": [
+        "pvga1a_paradise_ma"
+      ],
+      "origin_stage_sha256": "8c7ca0f85b30f04c05ca81aaf73437319bd0f28e8c52bd3bcdac5fc9f65886ae"
+    },
+    {
+      "path": "rtl/profile256/pvga1a_paradise_ma_vce.v",
+      "sha256": "668c2ac8173b7c981e32a0896932e6730f62d3ed662e3cb5e2f225c2157500dc",
+      "stage_path": "pvga1a_paradise_ma_vce.v",
+      "identical_tracked_sources": [],
+      "modules": [
+        "pvga1a_paradise_ma_vce"
+      ],
+      "origin_stage_sha256": "668c2ac8173b7c981e32a0896932e6730f62d3ed662e3cb5e2f225c2157500dc"
+    },
+    {
+      "path": "rtl/profile256/pvga1a_paradise_misc_output.v",
+      "sha256": "d50c01036176884a16b96d7d58deee8a168ea24a53c9ffeaca06ca3778edc2f4",
+      "stage_path": "pvga1a_paradise_misc_output.v",
+      "identical_tracked_sources": [
+        "rtl/pvga1a/pvga1a_paradise_misc_output.v"
+      ],
+      "modules": [
+        "pvga1a_paradise_misc_output"
+      ],
+      "origin_stage_sha256": "d50c01036176884a16b96d7d58deee8a168ea24a53c9ffeaca06ca3778edc2f4"
+    },
+    {
+      "path": "rtl/profile256/pvga1a_paradise_scan_values_vce.v",
+      "sha256": "dc5b49b3af4e9f70c538b21bb464d6f9351cc1a8f1603d2c3edb09fbb809113b",
+      "stage_path": "pvga1a_paradise_scan_values_vce.v",
+      "identical_tracked_sources": [],
+      "modules": [
+        "pvga1a_paradise_scan_values_vce"
+      ],
+      "origin_stage_sha256": "dc5b49b3af4e9f70c538b21bb464d6f9351cc1a8f1603d2c3edb09fbb809113b"
+    },
+    {
+      "path": "rtl/profile256/pvga1a_planar_datapath.v",
+      "sha256": "f07abf015f47a3c2b31fc807e8f9af43580ba3e0a478666113f28feb70369fe3",
+      "stage_path": "pvga1a_planar_datapath.v",
+      "identical_tracked_sources": [
+        "rtl/pvga1a/pvga1a_planar_datapath.v"
+      ],
+      "modules": [
+        "pvga1a_planar_datapath"
+      ],
+      "origin_stage_sha256": "f07abf015f47a3c2b31fc807e8f9af43580ba3e0a478666113f28feb70369fe3"
+    },
+    {
+      "path": "rtl/profile256/pvga1a_retrace_delay_vce.v",
+      "sha256": "179ebaf408b1635c4f018d8edb68efc49276902e28e76d2f4ed39fd806ddc921",
+      "stage_path": "pvga1a_retrace_delay_vce.v",
+      "identical_tracked_sources": [],
+      "modules": [
+        "pvga1a_retrace_delay_vce"
+      ],
+      "origin_stage_sha256": "179ebaf408b1635c4f018d8edb68efc49276902e28e76d2f4ed39fd806ddc921"
+    },
+    {
+      "path": "rtl/profile256/pvga1a_sequencer_regs.v",
+      "sha256": "53834bda6e9137a31eb7b7fdc3dc2b465a637f9fe86d1a051938b9e17251c37e",
+      "stage_path": "pvga1a_sequencer_regs.v",
+      "identical_tracked_sources": [
+        "rtl/pvga1a/pvga1a_sequencer_regs.v"
+      ],
+      "modules": [
+        "pvga1a_sequencer_regs"
+      ],
+      "origin_stage_sha256": "53834bda6e9137a31eb7b7fdc3dc2b465a637f9fe86d1a051938b9e17251c37e"
+    },
+    {
+      "path": "rtl/profile256/pvga1a_text_panning_vce.v",
+      "sha256": "6a1c06b6de06fe210369ae0d2da5b2d8db6616ca1d9cf841d52b0e22d63fd1fe",
+      "stage_path": "pvga1a_text_panning_vce.v",
+      "identical_tracked_sources": [],
+      "modules": [
+        "pvga1a_text_panning_vce",
+        "pvga1a_text_pan_position_vce",
+        "pvga1a_video_window_vce"
+      ],
+      "origin_stage_sha256": "42d67222310c52e4fc2e870a0fa8c9e9331793e30345bba49771a363b3fb84d6",
+      "byte_identical_to_original_stage": false,
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "kind": "metadata-only clarification",
+          "note": "Previous sha256 still described the original extraction, not the already-existing PC2086 derivative. Stage hash retained separately; no RTL changed. Earlier derivation details remain in components.lock.json and retained source histories."
+        }
+      ]
+    },
+    {
+      "path": "rtl/profile256/pvga1a_text_phase_vce.v",
+      "sha256": "f3cf7e9196ca3b815c36c9ee380759cebd6eadba456c2b6b62624d1e2df27141",
+      "stage_path": "pvga1a_text_phase_vce.v",
+      "identical_tracked_sources": [],
+      "modules": [
+        "pvga1a_text_phase_vce"
+      ],
+      "origin_stage_sha256": "f3cf7e9196ca3b815c36c9ee380759cebd6eadba456c2b6b62624d1e2df27141"
+    },
+    {
+      "path": "rtl/profile256/vga_palette_ram.v",
+      "sha256": "d3d541ee09aa7158c74c61cf2e3d5c96566cf9f11224af218ddf99069ed38df8",
+      "stage_path": "vga_palette_ram.v",
+      "identical_tracked_sources": [
+        "rtl/pvga1a/vga_palette_ram.v"
+      ],
+      "modules": [
+        "vga_palette_ram"
+      ],
+      "origin_stage_sha256": "d3d541ee09aa7158c74c61cf2e3d5c96566cf9f11224af218ddf99069ed38df8"
+    },
+    {
+      "path": "rtl/profile256/vga_ramdac.v",
+      "sha256": "6b640afa8e06cee951c019eb47ad4585afa011fbf31ca39f9079839202273df1",
+      "stage_path": "vga_ramdac.v",
+      "identical_tracked_sources": [
+        "rtl/pvga1a/vga_ramdac.v"
+      ],
+      "modules": [
+        "vga_ramdac"
+      ],
+      "origin_stage_sha256": "6b640afa8e06cee951c019eb47ad4585afa011fbf31ca39f9079839202273df1"
+    }
+  ],
+  "tests": [
+    {
+      "path": "tests/pcs86_mister_video_tb.sv",
+      "origin_path": "tests/system/pcs86_mister_video_tb.sv",
+      "sha256": "334c4c864778213ec7006f075fa99f3d18f9cefd71c8a356d7d6e8f1c4c57cb7"
+    },
+    {
+      "path": "tests/pcs86_mister_bram_video_memory.sv",
+      "origin_path": "tests/system/pcs86_mister_bram_video_memory.sv",
+      "sha256": "204391fd40265635b7bd456f6cb3d12d4a4e7e128f5d36da1b808af193558284"
+    }
+  ],
+  "consumer_derivatives": [
+    {
+      "date": "2026-11-03",
+      "origin": "docs/pvga-area-origin-20261103.json",
+      "note": "Frozen production derivatives only; original extraction lineage and all licenses preserved"
+    },
+    {
+      "date": "2026-11-03",
+      "origin": "docs/pop-video-origin-20261103.json",
+      "note": "Correct originalROM graphics transition: locked PR reads and auto colour/mono option; no pipeline/CPU/ROM changes."
+    }
+  ],
+  "metadata_clarifications_20261103": [
+    {
+      "path": "rtl/profile256/pcs86_bios_cpu_decode.v",
+      "origin_stage_sha256": "3bbcb07b6186bd3e48cdfa4dec811cefc3bf06d7712dc29eee4f64bd8ee46c1b",
+      "production_sha256": "3b610c472b59ca83493ff10d3e550fdad4c5b479a2ca4c7b79f8288ae9aef4dc",
+      "RTL_changed_in_this_session": false
+    },
+    {
+      "path": "rtl/profile256/pcs86_mister_attribute_regs.v",
+      "origin_stage_sha256": "ff725f9fdbff927df231dea2e3bf064c3c6b1fda6855fff93e219bed02302823",
+      "production_sha256": "542d853d698d38db1fe7fd685063cb14a472260727b6a922f59b15d9f4face67",
+      "RTL_changed_in_this_session": false
+    },
+    {
+      "path": "rtl/profile256/pcs86_mister_color_host.v",
+      "origin_stage_sha256": "0808a8b89d94c5ff5774a56f1dd2dfd08b3340e264d11887badd65a1c39f0c90",
+      "production_sha256": "855ca76c1c3402cec349067c4124806531dc216f41fd1ae11f633ef7df7a6a25",
+      "RTL_changed_in_this_session": false
+    },
+    {
+      "path": "rtl/profile256/pcs86_mister_display_address_vce.v",
+      "origin_stage_sha256": "6efb4fcbf07773a2712947c14413d00482af542347f772381eb9871228e116b6",
+      "production_sha256": "33ca973c28561cb67ae4a0104528e6f8ac1b50742ed69cc18f244addd213877a",
+      "RTL_changed_in_this_session": false
+    },
+    {
+      "path": "rtl/profile256/pcs86_mister_display_skew_vce.v",
+      "origin_stage_sha256": "44db4fc9753b058bdd31ed3df1e5708f37423f94eae63cb20f6a8353a64ac451",
+      "production_sha256": "7af1b3ab19198e8141851b54943eef19fd324244768cd1434032b4dbf3b467a6",
+      "RTL_changed_in_this_session": false
+    },
+    {
+      "path": "rtl/profile256/pcs86_mister_graphics_scanout_vce.v",
+      "origin_stage_sha256": "7fa35d9494c5e0b469ac13deca495407747627eb9c76760314c40240936ecaa0",
+      "production_sha256": "0f6c0ecdef21dec1f1329df7d664d7cd8ed4d179921e3f167f9c76450996af4a",
+      "RTL_changed_in_this_session": false
+    },
+    {
+      "path": "rtl/profile256/pcs86_mister_retrace_delay_vce.v",
+      "origin_stage_sha256": "8c7680593c441405938ba7e8b663eb03075855c025b90116c62929c6e8538c66",
+      "production_sha256": "da497efb2bd9df786a873b44fa2a00fa61971818ee61bceb8eb3842eacf80a1d",
+      "RTL_changed_in_this_session": false
+    },
+    {
+      "path": "rtl/profile256/pcs86_mister_text_rows_vce.v",
+      "origin_stage_sha256": "51902d9bd67a8c1c51d71354874e249f92830422b1cc47672cae4b20f8aaf38d",
+      "production_sha256": "7c19b93f92f64a2b434387b2b92eb42f20ed11745feb20e5ac76c5b0c03e9c93",
+      "RTL_changed_in_this_session": false
+    },
+    {
+      "path": "rtl/profile256/pcs86_video_tick.sv",
+      "origin_stage_sha256": "61543f72d06b9863f0134ccbdfbb1aa994da32ac9baec2d4300b9df6c4375ac4",
+      "production_sha256": "37142ff9de74599803b57db3b20f2dd5b3cdb42bbe57f03977d62ddba6707682",
+      "RTL_changed_in_this_session": false
+    },
+    {
+      "path": "rtl/profile256/pvga1a_256_pan_load_serializer_vce.v",
+      "origin_stage_sha256": "92fe2f250d8291de9e821c2f7443420eb532b7a73ce192e41f49d8e1e0f5fbae",
+      "production_sha256": "05ae1a5ae805c7f6f7eecc30568791751d980c2ef443128a3eef71e9343b8c64",
+      "RTL_changed_in_this_session": false
+    },
+    {
+      "path": "rtl/profile256/pvga1a_paradise_address.v",
+      "origin_stage_sha256": "45187755ece6eddce1820f4d48b77aec9d236239d5b92cc1a0be871770e3b3b5",
+      "production_sha256": "be5a3d2cb2fad14c16b7fada9ac465a5107697be19943a0c4b9e6e96a8ee3904",
+      "RTL_changed_in_this_session": false
+    },
+    {
+      "path": "rtl/profile256/pvga1a_paradise_cpu_decode.v",
+      "origin_stage_sha256": "2162d3c10bbfbdaebd76145b40923f7ed23bc53db714d9babcd0323339b39250",
+      "production_sha256": "aa2fe8ca7284404d16127519024f181dcda39e6005ecff659075ebbe0b9cd77d",
+      "RTL_changed_in_this_session": false
+    },
+    {
+      "path": "rtl/profile256/pvga1a_text_panning_vce.v",
+      "origin_stage_sha256": "42d67222310c52e4fc2e870a0fa8c9e9331793e30345bba49771a363b3fb84d6",
+      "production_sha256": "6a1c06b6de06fe210369ae0d2da5b2d8db6616ca1d9cf841d52b0e22d63fd1fe",
+      "RTL_changed_in_this_session": false
+    }
+  ]
+}

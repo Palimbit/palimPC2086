@@ -1,0 +1,200 @@
+{
+ "schema": "palimPC2086-findings-record-v1",
+ "date": "2026-11-21",
+ "subject": "The two hard disk controller findings left as found by verification/lint-20261121.json (hu in rtl/pc2086_system.sv, action in rtl/pc2086_wd1004a.sv), and the reference to a missing record in sim/README.md.",
+ "documents": {
+  "WD1002S-WX2 OEM manual": {
+   "reference": "library asset western-digital-wd1002s-wx2-oem-198507 (WD1002S-WX2 OEM manual OEM79-000029, July 1985, sha256 5a6f557750a0f265fdeac9570df9409ec7e0661ff754941bcecfe89f20967b64)",
+   "role": "Related controller of the same family; the protocol reference already used by the model. Not proof of identical WD1004A-27X firmware.",
+   "pages": {
+    "3-4 (PDF page 18)": "J1 carries DSEL0 and DSEL1, decoded from the SDH register, to select drive 0 or drive 1; data cables: drive 0 on J2, drive 1 on J3.",
+    "5-3 (PDF page 27)": "Figure 5-1, command block: byte 1 bit 5 (D) selects one of two drives, zero or one; byte 5 is R1, R2, three bits shown as 0, and the step code SP (bits 2-0). Port 322 returns configuration bits for drive 0 and drive 1.",
+    "5-4 (PDF page 28)": "R1 disables retries for all errors but data ECC; R2 selects ECC correction on the first syndrome; table 5-4 step rates. 5.4 Test Drive Ready: possible error 04 Drive Not Ready.",
+    "5-5 (PDF page 29)": "Command completion byte: D = drive that terminated, E = error; figure 5-2, four sense bytes, byte 1 holds the drive bit.",
+    "5-6 (PDF page 30)": "Table 5-5: 04 Drive Not Ready, reported when DRDY is not received from the drive at the time selection is attempted.",
+    "6-6 (PDF page 41)": "6.8.1: no command can be executed with DRDY de-asserted; the WD1015 aborts the command and makes no attempt to recover."
+   }
+  },
+  "WD1004-27X / WD1004A-27X installation guide": {
+   "reference": "library asset western-digital-wd1004-27x-wd1004a-27x-installation-198902 (WD1004-27X / WD1004A-27X installation guide, February 1989, sha256 018c6f5f9156f307f2e04a820d25124ea4f1cdc98ec3915ed05910683f4c41bc)",
+   "pages": {
+    "1-2 (PDF page 2)": "Default drive parameters 32 MB, 4 heads, 615 cylinders, 26 sectors per track (the model's geometry). MFM drives need the WDXT-GEN2 or WD1004A-WX1 board instead.",
+    "2-5 (PDF page 6)": "Figure 2-1, daisy chain: the controller's J1 cable goes to a second drive (termination removed) and a first drive.",
+    "B-1 (PDF page 7)": "W19/W20 select the factory drive table of the second hard disk; these jumpers exist on the WD1004-27X, not on the WD1004A-27X, which has only W25-W28."
+   }
+  },
+  "Amstrad PC2086 service manual": {
+   "reference": "library amstrad/pc2086/docs/manufacturer/Amstrad_PC_2086_Service_Manual.pdf",
+   "pages": {
+    "PDF page 2": "Technical specification: hard disk option with 1:1 interleave, 30 MB; the models are S, D and 30 (single floppy, dual floppy, hard disk). No two-drive configuration is listed. The scan is faint; read from the page image."
+   }
+  },
+  "not_in_the_library": [
+   "A WD1004A-WX1 manual (the MFM board; the core models the WD1004A-27X)",
+   "A WD1004A-27X command reference of its own",
+   "WD1010 or WD1015 data sheets or firmware description",
+   "A PC2086 technical reference that describes the hard disk subsystem"
+  ]
+ },
+ "findings": {
+  "hu": {
+   "file": "rtl/pc2086_system.sv",
+   "what_was_found": "The controller selects drive 0 or 1, but drive_present is {1'b0,hd_present}: for drive 1 every command that needs the drive already ended with error 04 Drive Not Ready in state 19 before any media request, and sense, initialize parameters and the buffer and controller diagnostics, which do not touch the disk, behaved as for drive 0. So no access to drive 1 reached the drive 0 image; the risk was latent (a request with unit 1 would have been mapped to unit 2).",
+   "decision": "Keep drive 1 absent, as on the PC2086/30 with one 30 MB disk; this matches the WX2 manual (Drive Not Ready when DRDY is absent at selection, 5-6; no recovery, 6-6). The media unit of the hard disk is now {1'b1,hu}: drive 0 stays unit 2, drive 1 is unit 3, which neither the SiDi manager nor the MiSTer disk module mounts, so both refuse it with an error the system maps to 04. The UNUSEDSIGNAL waiver on that line is removed.",
+   "second_image_slot": "Not added. The documents allow two drives on the controller, but a second image needs a fourth image slot in the SiDi manager and its ARM side, in the MiSTer OSD and disk module and a second cache owner, on a SiDi with 69 logic elements free. That is not a trivial change.",
+   "unsettled": [
+    "What the real WD1004A-27X returns for an unconnected drive 1 and how long it takes: the evidence is the WX2 manual, not WD1004A-27X documentation",
+    "Whether any PC2086 was fitted with two drives: the service manual lists only the 30 MB option"
+   ]
+  },
+  "action": {
+   "file": "rtl/pc2086_wd1004a.sv",
+   "what_was_found": "action is not loaded from the command block. control_q is the model's own control store, indexed by the opcode in EXEC; its bits 7:0 are the dispatch code, set to 1..15 for the fifteen opcodes it accepts and 0 for every other address, so bits 7:4 are always zero and control_q[3:0] loses nothing. The command block's control byte is command[5].",
+   "control_byte": "Byte 5 is R1 (bit 7, retry disable), R2 (bit 6, ECC correction on first syndrome), bits 5-3 shown as 0, and the step code (bits 2-0) (WX2 manual 5-3, 5-4). Values above 15 are normal (R1/R2 set). The model has no retries, ECC correction or step timing, so it accepts the byte and does not use it; a read returns the same data and the same media traffic for 00, 07, 80, 40, C7, 38 and FF.",
+   "decision": "No logic change. A comment at the assignment says what action is and why command[5] is not used.",
+   "unsettled": [
+    "What the WD1015 firmware does with bits 5-3 of byte 5 set: the manual shows them as 0 and says nothing else",
+    "Step rate and retry timing: mechanical timing is not modelled (already recorded as unqualified)"
+   ]
+  }
+ },
+ "sim_readme": "sim/README.md cited verification/pvga1a-datasheet-corrections-20261121.json, which never existed. verification/mister-cdc-constraints-20261121.json, suggested as the record, does not mention the sim/video run either (its checks_run lists prepare and cdc_postmap only). The text now says that commit ee3d638 describes the bench and that this record holds a later run.",
+ "bench": {
+  "command": "python sim/wd/run_e4.py --verilator-root <Verilator 5.050> --output build/<new>",
+  "before": {
+   "bench": "main 48e7e0b",
+   "cases": {
+    "none": "PASS E4 diagnostic expected_sense=0 checks=5901 cycles=188399 media_requests=0",
+    "ecc": "PASS E4 diagnostic expected_sense=50 checks=132 cycles=4605 media_requests=0"
+   },
+   "note": "The old bench checked drive 1 only with Test Drive Ready after INIT and never looked at media_unit or the control byte."
+  },
+  "new_bench_on_unchanged_controller": {
+   "none": "PASS E4 diagnostic expected_sense=0 checks=53669 cycles=188399 media_requests=0 drive_and_control_cases=18",
+   "ecc": "PASS E4 diagnostic expected_sense=50 checks=132 cycles=4605 media_requests=0",
+   "note": "Run with the controller of 48e7e0b: it already behaved as documented."
+  },
+  "after": {
+   "none": "PASS E4 diagnostic expected_sense=0 checks=53669 cycles=188399 media_requests=0 drive_and_control_cases=18",
+   "ecc": "PASS E4 diagnostic expected_sense=50 checks=132 cycles=4605 media_requests=0",
+   "drive1 (negative control: drive 1 treated as present)": "rejected: FAIL E4 absent drive remains not ready after INIT checks=5901",
+   "unit (negative control: media_unit tied to 0)": "rejected: FAIL E4 drive 1 requests carry unit 1 checks=53669"
+  },
+  "new_cases": [
+   "drive 1 absent, drive 0 present: Test Drive Ready, Recalibrate, Format Drive, Verify, Format Track, Read, Write, Seek and Drive Diagnostic each end with CSB 22h, sense 04 naming drive 1, and no media request",
+   "a read of drive 0 makes 512 requests, all with media_unit 0",
+   "seven control bytes give identical data, completion and media traffic",
+   "with both drives marked present (not a PC2086 configuration) a read of drive 1 makes its requests with media_unit 1"
+  ],
+  "not_covered": "The bench is the controller alone. The mapping of media_unit to unit 3 in pc2086_system and the refusal of unit 3 by the SiDi manager and the MiSTer disk module are checked by reading the code and by lint, not by simulation.",
+  "video_bench": {
+   "command": "python sim/video/run.py --verilator-root <Verilator 5.050> --output build/<new>",
+   "result": "passed, 32 checks"
+  },
+  "sidi_spi_gate": "python sim/sidi/test_gate.py: 8 tests pass"
+ },
+ "manifest_sha256": "3401a94a535fbe441a1601a59c2863b19702e1e3ed3b325e2e579189f5987c15",
+ "checks_run": {
+  "prepare_verify_only": "both boards pass: 147 SiDi and 211 MiSTer inputs match their hashes",
+  "lint": "tools/check_lint.py, Verilator 5.050: 0 messages and 0 open inputs on both boards (SiDi 139 files, 1,937 inputs; MiSTer 140 files, 2,002 inputs). One in-place UNUSEDSIGNAL waiver fewer."
+ },
+ "builds": {
+  "tool": "Intel Quartus Prime Lite 21.1",
+  "sidi": {
+   "build": "hdc-sidi-s2",
+   "seed": 2,
+   "logic_elements": 22251,
+   "logic_elements_available": 22320,
+   "registers": 8217,
+   "memory_bits": 377260,
+   "M9K_blocks": 64,
+   "multiplier_9bit_elements": 35,
+   "timing_accepted": true,
+   "every_path_but_SPI_DO_passes": true,
+   "worst_ns_by_corner": {
+    "8_slow_1200mv_85c": {
+     "setup": 0.422,
+     "hold": 0.377,
+     "recovery": 4.337,
+     "removal": 1.112,
+     "SPI_DO_setup_at_microcontroller": -1.369,
+     "SPI_DO_pin_delay": 5.499
+    },
+    "8_slow_1200mv_0c": {
+     "setup": 1.025,
+     "hold": 0.199,
+     "recovery": 4.391,
+     "removal": 1.004,
+     "SPI_DO_setup_at_microcontroller": -0.835,
+     "SPI_DO_pin_delay": 4.965
+    },
+    "MIN_fast_1200mv_0c": {
+     "setup": 1.753,
+     "hold": 0.093,
+     "recovery": 7.118,
+     "removal": 0.283,
+     "SPI_DO_setup_at_microcontroller": 0.996,
+     "SPI_DO_pin_delay": 3.134
+    }
+   },
+   "SPI_DO_note": "The known, accepted exception of the SiDi builds (pc2086-sam7s-miso-20261116): the pin delay stays within 6.010 ns and every other path passes.",
+   "compared_with": "verification/mister-cdc-constraints-20261121.json, pvga-sidi-s2: 22,226 logic elements, setup 0.153, hold 0.140",
+   "rbf_sha256": "3fef5ea36664640a3b8a68d0175e6e4bc8c89d7d0046f71037de57488decc088",
+   "fit_summary_sha256": "124ee4f29ff9d8a0821d00a9a5db987c99d82cd013b71ab7e4ca0fba883dca79",
+   "timing_summary_sha256": "a61c9cbc094efc0fb349cd2fa829c076d93c59e406c40a0b8763f4e788be3763"
+  },
+  "mister": {
+   "build": "hdc-mister-s1",
+   "seed": 1,
+   "ALMs": 19408,
+   "ALMs_available": 41910,
+   "registers": 24766,
+   "RAM_blocks": 262,
+   "memory_bits": 2008797,
+   "DSP_blocks": 60,
+   "timing_passed": true,
+   "worst_ns_by_corner": {
+    "7_slow_1100mv_100c": {
+     "setup": 0.371,
+     "hold": 0.182,
+     "recovery": 1.751,
+     "removal": 0.635,
+     "cdc_net_delay": 2.168
+    },
+    "7_slow_1100mv_-40c": {
+     "setup": 0.105,
+     "hold": 0.139,
+     "recovery": 2.356,
+     "removal": 0.551,
+     "cdc_net_delay": 2.449
+    },
+    "MIN_fast_1100mv_100c": {
+     "setup": 3.264,
+     "hold": 0.041,
+     "recovery": 4.832,
+     "removal": 0.316,
+     "cdc_net_delay": 4.073
+    },
+    "MIN_fast_1100mv_-40c": {
+     "setup": 3.599,
+     "hold": 0.021,
+     "recovery": 5.11,
+     "removal": 0.236,
+     "cdc_net_delay": 4.88
+    }
+   },
+   "cdc_postmap": "0 unexpected paths between service and video; 14 service-to-video hold paths left to routing",
+   "video_pll_placement": {
+    "verified": true,
+    "counter": 5,
+    "location": "PLLOUTPUTCOUNTER_X89_Y5_N1"
+   },
+   "compared_with": "verification/mister-cdc-constraints-20261121.json, seed 1: 19,420 ALMs, setup 0.133, hold 0.017",
+   "rbf_sha256": "bc56450e6156c5e4cc2e1523ca83bf54e45623cb3fcd11e5b68bd97a0bf020e1",
+   "fit_summary_sha256": "e1d2d099696ef481aa6def5d7e94c64fd2b174adc2e5a7262d6f6287e70f3ba8",
+   "timing_summary_sha256": "413a7f317f4da019bd6ca4f7e3260716b58d6140eb1f7da2486fa0ab30f94259"
+  },
+  "seed_trials": "Only the recorded seeds were built (SiDi 2, MiSTer 1); both passed. The db and incremental_db folders were deleted after recording."
+ },
+ "not_claimed": "Simulation of the controller alone, fit and timing are separate claims. Nothing was loaded on a SiDi or a MiSTer board, and no disk image or ROM was used or run. The bitstreams are local files, not part of the repository."
+}

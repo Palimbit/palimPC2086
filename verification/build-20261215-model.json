@@ -1,0 +1,59 @@
+{
+ "schema": "palimPC2086-build-record-v1",
+ "date": "2026-12-15",
+ "tool": "Intel Quartus Prime Lite 21.1",
+ "change": "MiSTer: Machine, Model (status 41:40): 0 PC2086/30 (default; one 720K floppy drive, 30 MB hard disk with the WD1004A controller), 1 PC2086/D (two 720K floppy drives), 2 PC2086/S (one 720K floppy drive), 3 as 0. Replaces the Hard disk controller option of bit 13. Menu mask bit 1 hides C:, Protect C:, HD controller ROM and HD volume without the hard disk; bit 2 hides Floppy B and Protect B: without drive B, whose media is then absent. Floppy entries read Floppy A 720K / Floppy B 720K. boot1.rom autoload and its 0.7 s wait unchanged. Also carries palimSoundBlaster 1e0f935 (SPDX comment lines only).",
+ "commit": "b6630f0",
+ "physical_tested": false,
+ "sources": {
+  "service_manual": "Amstrad PC2086 S/D/30 service manual: p. 2 technical specification (720K floppy drives, 30MB hard disk option, external 5.25/3.5-inch drive connector); p. 5 mechanical exploded view (floppy frame 3 and hard disk frame 3A in the two drive bays); p. 6 parts list (front inlays PC 2086/S, /D, /30). The number of floppy drives per model is inferred from the model names and the two bays, not stated in words."
+ },
+ "builds": {
+  "mister": {
+   "seed": 1,
+   "area": "22,334 ALM",
+   "registers": 27237,
+   "memory": "268 / 553 RAM blocks",
+   "dsp_blocks": "62 / 112",
+   "worst_ns_by_corner": {
+    "7_slow_1100mv_100c": {
+     "setup": 0.436,
+     "hold": 0.203
+    },
+    "7_slow_1100mv_-40c": {
+     "setup": 0.084,
+     "hold": 0.089
+    },
+    "MIN_fast_1100mv_100c": {
+     "setup": 3.394,
+     "hold": 0.102
+    },
+    "MIN_fast_1100mv_-40c": {
+     "setup": 3.742,
+     "hold": 0.081
+    }
+   },
+   "timing_summary_min": {
+    "setup": 0.084,
+    "hold": 0.081
+   },
+   "rbf": "PC2086_sound_20261215e.rbf",
+   "rbf_sha256": "8e90bced053edf0331dbedb6a6410bfc5c57361d46e0a8e9243a2ea3681233e9",
+   "readme_sha256": "8548f36cae10dbb28054a30eadb4086e9957e8883a711b8b1da45f5e39ad7980",
+   "notes": [
+    "First seed tried.",
+    "3 ALM more than build-20261215-hd-boot1.json (22,331).",
+    "Video PLL counter placement verified (counter 5)."
+   ]
+  }
+ },
+ "sidi": "not rebuilt: menu, sources and compiled hashes unchanged",
+ "simulations": {
+  "test_mister_sound": "passed: sound bench 52 checks; files bench 28 checks (model mapping of the four codes, PC2086/S start, HPS file orders, start without boot1.rom). A mutant giving drive B to model 2 fails it.",
+  "sim/sidi/test_gate.py": "passed",
+  "sim/wd/run_e4.py": "passed",
+  "sim/video/run.py": "passed, 32 checks",
+  "prepare_verify_only": "sidi (154 files) and mister (236 files) passed"
+ },
+ "lint": "both boards passed, Verilator 5.050"
+}

@@ -1,0 +1,108 @@
+{
+ "schema": "palimPC2086-build-record-v1",
+ "date": "2026-12-19",
+ "tool": "Intel Quartus Prime Lite 21.1",
+ "change": "MiSTer only: 8087 socket with the palim8087 component (submodule vendor/palim8087, pinned to 6352c4b of the unmerged branch research/fpatan-pc64-general-20261206; parameter profile of its MiSTer integration guide, CPU_8088=0). OSD Machine > 8087: No (default) or Yes, status bit 7, taken while the machine is reset like EMS 2 MB. The board header selects the socket (PC2086_NDP_SOCKET 1 on MiSTer, 0 on SiDi); the SiDi elaborates no socket.",
+ "commit": "9e0f0f5 on feature/mister-8087, from cleanup/release b736769",
+ "physical_tested": false,
+ "wiring": {
+  "sources": {
+   "SM": "Amstrad PC2086 S/D/30 service manual, PDF and printed page 11 (CPU and memory chassis schematic) and page 10 (memory and disc controller chassis schematic)",
+   "8087": "Intel 8087 pin descriptions as reviewed for palim8087 (docs of that component); not held in the PC2086 library record"
+  },
+  "decisions": [
+   "The socket is IC119, 8087-2, marked OPTION (SM p.11).",
+   "8087 RQ/GT0 (pin 31) to 8086 RQ/GT1 (pin 30); 8087 RQ/GT1 (pin 33) not connected. The 8086 RQ/GT0 (pin 31, NRQGT0) goes to the bus gate array IC125 (AMS40039) for DMA (SM p.11).",
+   "8087 BUSY (pin 23) to 8086 TEST (pin 23), with R115 15k to ground, so TEST is low with the socket empty (SM p.11).",
+   "QS0/QS1, READY, RESET and CK8 shared by the 8086 and the 8087; NS2-NS0, NBHE, A19-A16 and AD15-AD0 shared; IC125 decodes the status of whichever master drives it (SM p.11).",
+   "8087 INT (pin 32) is the net INT87, with R116 and C133 (68 pF) to ground, carried on the CONTROL bus to the memory gate array IC118 (AMS40040) pin 50 INT87; IC118 pin 57 drives NMI (SM p.10 and p.11). The core takes it as ndp_irq of pc2086_system_control, behind the existing model of the NMI mask (port A0h bit 7); the mask logic inside IC118 is not documented in the manual.",
+   "The 8087 bus cycles go to the same CPU bus interface (pc2086_cpu_bus) as the 8086's, through ALE and the read/write commands of the 8087 slice; its write command also serves as the advanced write command.",
+   "The DMA adapter on RQ/GT0 sees the bus as held from the RQ/GT1 grant until the 8086 owns it again.",
+   "The 8087 reads AD as the CPU does: the bus interface data registered on the falling service edge (sampled_data).",
+   "RQ/GT and BUSY from the 8087 are registered on the falling service edge, so they never change at the edge where the 8086 samples them.",
+   "cpu_rise/cpu_fall: from the observed 8 MHz clock (high 2 service clocks, low 4, 48 MHz service clock); step_enable 1."
+  ]
+ },
+ "status_bit": 7,
+ "builds": {
+  "mister": {
+   "seed": 2,
+   "area": "30,637 / 41,910 ALM (73 %)",
+   "registers": 33777,
+   "memory": "270 / 553 RAM blocks, 2,051,677 bits",
+   "dsp_blocks": "62 / 112",
+   "worst_ns_by_corner": {
+    "7_slow_1100mv_100c": {
+     "setup": 0.187,
+     "hold": 0.203
+    },
+    "7_slow_1100mv_-40c": {
+     "setup": 0.602,
+     "hold": 0.087
+    },
+    "MIN_fast_1100mv_100c": {
+     "setup": 3.092,
+     "hold": 0.102
+    },
+    "MIN_fast_1100mv_-40c": {
+     "setup": 3.775,
+     "hold": 0.064
+    }
+   },
+   "timing_summary_min": {
+    "setup": 0.187,
+    "hold": 0.064
+   },
+   "worst_setup_path": "pc2086_mister_video_switch ready_service to ready_sync[0], service clock to video clock synchronizer",
+   "video_pll_placement": "verified, counter 5",
+   "rbf_sha256": "856758540983489222180d34f3e99ceef0502c6d683b6d05ac2ebff60e7c9d8c",
+   "readme_sha256": "a4603db4e1d3178cc0b93a0fada2744df92b87f86356b7d4a7cfb5b258ebc11b",
+   "notes": [
+    "First seed tried (the seed of the project file); all steps passed.",
+    "Against build-20261217-cleanup (seed 2, 22,165 ALM, 27,338 registers, 268 RAM blocks, worst setup 0.035 ns, hold 0.019 ns): +8,472 ALM, +6,439 registers, +2 RAM blocks."
+   ]
+  },
+  "sidi": {
+   "seed": 1,
+   "rebuilt": true,
+   "area": "22,025 / 22,320 LE (99 %)",
+   "registers": 8295,
+   "memory": "389,789 bits",
+   "multiplier_9bit_elements": 38,
+   "worst_ns_by_corner": {
+    "8_slow_1200mv_85c": {
+     "setup": 0.479,
+     "hold": 0.408
+    },
+    "8_slow_1200mv_0c": {
+     "setup": 1.015,
+     "hold": 0.384
+    },
+    "MIN_fast_1200mv_0c": {
+     "setup": 1.753,
+     "hold": 0.144
+    }
+   },
+   "SPI_exception_gate_passed": true,
+   "rbf_sha256": "72e749f79d4d5bedde873af64f93f85d77141f8632b6d3c463a27ea46975a015",
+   "notes": [
+    "Shared sources changed (ndp_fitted port, PC2086_NDP_SOCKET 0), so the SiDi was rebuilt once: area, registers, memory and every slack equal build-20261217-cleanup; the bitstream differs in its build date."
+   ]
+  }
+ },
+ "simulations": {
+  "test_ndp_socket": "passed, seven cases: zero-wait memory, fitted and empty; the CPU bus interface (pc2086_cpu_bus) and DMA adapter (pc2086_dma_rqgt) wired as in pc2086_native with a 6-clock memory, fitted and empty; a 45-clock memory with DMA requests on RQ/GT0 every 720 service clocks and a timer interrupt every 3000, fitted and empty; a 20-clock memory, DMA every 500, timer every 1700, fitted. Each bridge program runs I/O, a string move, a LOOP of OUT to the CRTC and a WAIT/FNINIT/FNSTSW probe before FNINIT and FNSTCW without WAIT to an odd address. Fitted: probe 0000h, control word 03FFh, read back by the CPU; empty: A55Ah stays, no 8087 bus cycle.",
+  "negative_control": "The same bridge bench with palim8087 15bd67f: the 6-clock case passes, the 45-clock case with DMA and interrupts fails (no 8087 bus cycle, A55Ah), the failure Palimbit/palim8087#11 fixes.",
+  "test_mister_sound": "passed: sound bench 52 checks; files bench 28 checks",
+  "sim/video/run.py": "passed, 32 checks",
+  "sim/wd/run_e4.py": "passed",
+  "sim/sidi/test_gate.py": "passed, 8 tests",
+  "prepare_verify_only": "sidi (150 files) and mister (288 files) passed"
+ },
+ "lint": "both boards passed, Verilator 5.050, no open inputs",
+ "open": [
+  "Not run on a board.",
+  "The NMI mask of the memory gate array is the core's existing model (port A0h bit 7); the manual does not describe it.",
+  "The whole machine (SDRAM controller, cache, BIOS) was not simulated with the 8087; the bridge bench stops at the CPU bus interface."
+ ]
+}

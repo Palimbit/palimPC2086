@@ -1,0 +1,66 @@
+{
+ "schema": "palimPC2086-build-record-v1",
+ "date": "2026-12-15",
+ "tool": "Intel Quartus Prime Lite 21.1",
+ "change": "The Sound Blaster DSP comes from palimSoundBlaster-dev 0aafc48 (vendor/palimSoundBlaster; sb_card_mcu, sb_card_bridge, sb_mcu_iram, sb_firmware_store) instead of the Pro 2 component; the instance drops the PRO2 parameter and five unused outputs. IRQ 7 default, DMA 1, MPU-401, menu, DSP loader, CRC check and the registered DAC output unchanged.",
+ "commit": "e379a22",
+ "physical_tested": false,
+ "component": {
+  "palimSoundBlaster-dev": "0aafc484ce31f608f6e47d49c6978fd72703e785",
+  "files": {
+   "rtl/card/sb_card_mcu.sv": "GPL-3.0-or-later",
+   "rtl/card/sb_card_bridge.sv": "MIT",
+   "rtl/mcu/sb_mcu_iram.sv": "MIT",
+   "rtl/mcu/sb_firmware_store.sv": "MIT"
+  },
+  "not_compiled": "C/MS, OPL, analog chain and MiSTer endpoint of the component"
+ },
+ "builds": {
+  "mister": {
+   "seed": 1,
+   "area": "22,288 ALM",
+   "registers": 27234,
+   "memory": "268 / 553 RAM blocks",
+   "dsp_blocks": "62 / 112",
+   "worst_ns_by_corner": {
+    "7_slow_1100mv_100c": {
+     "setup": 0.387,
+     "hold": 0.173
+    },
+    "7_slow_1100mv_-40c": {
+     "setup": 0.075,
+     "hold": 0.064
+    },
+    "MIN_fast_1100mv_100c": {
+     "setup": 3.223,
+     "hold": 0.103
+    },
+    "MIN_fast_1100mv_-40c": {
+     "setup": 3.798,
+     "hold": 0.084
+    }
+   },
+   "timing_summary_min": {
+    "setup": 0.075,
+    "hold": 0.064
+   },
+   "rbf": "PC2086_sound_20261215c.rbf",
+   "rbf_sha256": "cfefd9462a589a10bbd7676293a45859c227c0131cd222cbfd4f77a375b0ec71",
+   "readme_sha256": "e7de956a3f6cd72b8713c38ea7b535b91d90b06edd0b038f6e89aff13d6d6b87",
+   "notes": [
+    "First seed tried.",
+    "The RBF is bit-identical to PC2086_sound_20261215.rbf of build-20261215-sound.json (same build date): the component change leaves the synthesized netlist unchanged.",
+    "The DSP microcontroller multicycle constraints apply (exceptions report)."
+   ]
+  }
+ },
+ "sidi": "not rebuilt: its compiled inputs and their hashes are identical to the previous commit",
+ "simulations": {
+  "test_mister_sound": "passed, 52 checks; a mutant driving the SB request on DRQ 3 fails it",
+  "sim/sidi/test_gate.py": "passed",
+  "sim/wd/run_e4.py": "passed",
+  "sim/video/run.py": "passed, 32 checks",
+  "prepare_verify_only": "sidi (154 files) and mister (235 files) passed"
+ },
+ "lint": "both boards passed, Verilator 5.050"
+}

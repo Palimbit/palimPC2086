@@ -1,0 +1,58 @@
+{
+ "schema": "palimPC2086-build-record-v1",
+ "date": "2026-12-15",
+ "tool": "Intel Quartus Prime Lite 21.1",
+ "change": "palimPCPeripherals 1b457d9 (branch fix/fdc-absent-drive, Palimbit/palimPCPeripherals-dev#89): palim_fdc765 input no_drive. The machine input fdc_b_missing reaches it as no_drive[1]; drive A is always fitted. MiSTer: fdc_b_missing = !drive_b_fitted (PC2086/30 and /S have no drive B, /D has one). SiDi: drive B fitted (0), menu unchanged. Without drive B, RECALIBRATE of unit 1 ends with ST0 71h after 77 step pulses and SENSE DRIVE STATUS shows TRACK 0 clear.",
+ "commit": "bdd16d3",
+ "physical_tested": false,
+ "builds": {
+  "mister": {
+   "seed": 1,
+   "area": "22,085 ALM",
+   "registers": 27368,
+   "memory": "268 / 553 RAM blocks",
+   "dsp_blocks": "62 / 112",
+   "worst_ns_by_corner": {
+    "7_slow_1100mv_100c": {
+     "setup": 0.418,
+     "hold": 0.183
+    },
+    "7_slow_1100mv_-40c": {
+     "setup": 0.247,
+     "hold": 0.134
+    },
+    "MIN_fast_1100mv_100c": {
+     "setup": 3.221,
+     "hold": 0.041
+    },
+    "MIN_fast_1100mv_-40c": {
+     "setup": 3.541,
+     "hold": 0.022
+    }
+   },
+   "timing_summary_min": {
+    "setup": 0.247,
+    "hold": 0.022
+   },
+   "rbf": "PC2086_sound_20261215f.rbf",
+   "rbf_sha256": "1d58b1953ebd997ccdace46e2e4616232122eaaa56a0a27095228bc5fef8e1ac",
+   "readme_sha256": "8548f36cae10dbb28054a30eadb4086e9957e8883a711b8b1da45f5e39ad7980",
+   "notes": [
+    "First seed tried.",
+    "249 ALM fewer than build-20261215-model.json (22,334); the change adds a few gates, so the difference is placement noise.",
+    "Video PLL counter placement verified (counter 5)."
+   ]
+  }
+ },
+ "sidi": "not rebuilt (owner instruction for this test build): its compiled hashes change (the palim_fdc765 file and the machine port fdc_b_missing tied to 0), so the next SiDi build must compare area and timing with build-20261215-sound.json",
+ "simulations": {
+  "palimPCPeripherals": "fdc-no-drive (new), fdc, fdc-args, fdc-ready, fdc-fast, fdc-ten-sectors, fdc-80-cylinders, fdc-seek-delay, fdc-equivalence-b, fdc-equivalence-split-b80 passed; negative controls rejected (see verification/fdc-no-drive-20261215.json in that repository)",
+  "test_mister_sound": "passed: sound bench 52 checks; files bench 28 checks",
+  "sim/sidi/test_gate.py": "passed",
+  "sim/video/run.py": "passed, 32 checks",
+  "sim/wd/run_e4.py": "run, result not captured (it does not compile the changed files)",
+  "prepare_verify_only": "sidi (154 files) and mister (236 files) passed",
+  "not_covered": "no PC2086 bench drives the floppy controller with drive B missing; the behaviour is covered by the component suite only"
+ },
+ "lint": "both boards passed, Verilator 5.050"
+}

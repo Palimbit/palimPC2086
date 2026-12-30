@@ -1,0 +1,9 @@
+/build/
+/private/
+__pycache__/
+*.rbf
+*.sof
+*.rom
+*.img
+*.hdf
+*.vcd

@@ -1,0 +1,87 @@
+{
+ "schema": "palimPC2086-build-record-v1",
+ "date": "2026-12-17",
+ "tool": "Intel Quartus Prime Lite 21.1",
+ "change": "The menu option Analog output (Auto, VGA 31 kHz, TV 15 kHz, status bits 21:20) is removed on both boards; bits 21:20 are reserved. The Video page, left empty, is removed: Audio becomes page 3 and About page 4. SiDi: the analog output follows the firmware's scandoubler_disable (mist.ini), 0 VGA 31 kHz, 1 TV 15 kHz. MiSTer: the analog output is always the 31 kHz VGA raster, shown on HDMI through the scaler; forced_scandoubler leaves a 31 kHz raster unchanged and is not used. The MiSTer TV raster path (the tv_output synchronizers, the 15 kHz fallback canvas) is removed, with its two reviewed crossing entries in pc2086-mister.sdc and pc2086-mister-cdc-postmap.tcl.",
+ "base_commit": "a7f45cd",
+ "physical_tested": false,
+ "builds": {
+  "mister": {
+   "seed": 1,
+   "area": "22,164 ALM",
+   "registers": 27275,
+   "memory": "268 / 553 RAM blocks",
+   "dsp_blocks": "62 / 112",
+   "worst_ns_by_corner": {
+    "7_slow_1100mv_100c": {
+     "setup": 0.342,
+     "hold": 0.184
+    },
+    "7_slow_1100mv_-40c": {
+     "setup": 0.073,
+     "hold": 0.103
+    },
+    "MIN_fast_1100mv_100c": {
+     "setup": 3.24,
+     "hold": 0.041
+    },
+    "MIN_fast_1100mv_-40c": {
+     "setup": 3.652,
+     "hold": 0.021
+    }
+   },
+   "timing_summary_min": {
+    "setup": 0.073,
+    "hold": 0.021
+   },
+   "rbf_sha256": "38e32079e895cc727f94ac9313ba56b3059b25983ef3ff2831dc4adaeb527989",
+   "readme_sha256": "d3d8a6c8bf868a2bfe6a49de90fe076c7c41f4fc54e84f1c15a68372eedde1bf",
+   "notes": [
+    "First staging: synthesis stopped with the Quartus internal error opt_arm_carry.cpp line 500 (seen before, build-20261215-sound.json).",
+    "Second staging, in a new folder: synthesis passed; the post-map crossing check stopped because the reviewed tv_output synchronizers no longer exist with tv_output constant. The TV path and its two constraint entries were then removed.",
+    "Third staging (these figures): seed 1, all steps passed. Video PLL counter placement verified (counter 5).",
+    "Against the release build of 2026-12-16 (seed 1, 22,085 ALM, 27,402 registers, worst setup 0.161 ns, hold 0.025 ns): +79 ALM, -127 registers; the logic removed is small, so the ALM difference is placement noise."
+   ]
+  },
+  "sidi": {
+   "seed": 1,
+   "area": "22,055 / 22,320 LE (99 %)",
+   "registers": 8295,
+   "memory": "66 / 66 M9K, 389,789 bits",
+   "multiplier_9bit_elements": 38,
+   "worst_ns_by_corner": {
+    "8_slow_1200mv_85c": {
+     "setup": 0.484,
+     "hold": 0.42
+    },
+    "8_slow_1200mv_0c": {
+     "setup": 1.018,
+     "hold": 0.383
+    },
+    "MIN_fast_1200mv_0c": {
+     "setup": 1.753,
+     "hold": 0.108
+    }
+   },
+   "timing_summary_min": {
+    "setup": 0.484,
+    "hold": 0.108
+   },
+   "SPI_DO_pin_delay_slow_85c_ns": 5.506,
+   "SPI_exception_gate_passed": true,
+   "rbf_sha256": "9b593d74b09519f9a087300a0ddb382c60934c0b52439ee7b9d6db70118cb57e",
+   "readme_sha256": "6bc37c3b44c8154f122d5dae2e2125b8dbfaf06da43b04f4c34f9f8910aeaac0",
+   "notes": [
+    "First seed tried. Menu string 634 to 791 bytes depending on the configuration (was 689 to 846).",
+    "Against the release build of 2026-12-16 (seed 1, 22,048 LE, 8,300 registers, worst setup 0.308 ns, hold 0.139 ns): +7 LE."
+   ]
+  }
+ },
+ "simulations": {
+  "test_mister_sound": "passed: sound bench 52 checks; files bench 28 checks (run before and after the MiSTer TV path removal)",
+  "sim/sidi/test_gate.py": "passed",
+  "prepare_verify_only": "sidi (154 files) and mister (236 files) passed",
+  "not_covered": "no bench exercises the menu strings or the analog output selection; the SiDi menu length was computed from the sources"
+ },
+ "lint": "both boards passed, Verilator 5.050"
+}

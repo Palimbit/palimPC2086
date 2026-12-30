@@ -1,0 +1,117 @@
+{
+  "schema": "pc2086-mister-standard-fit-result-v1",
+  "date": "2026-11-16",
+  "passed": true,
+  "strict_global_STA_passed": true,
+  "all206_declared_inputs_reverified_after_STA": true,
+  "base_candidate_commit": "ea12c88bc58b893b4951eb6966f59b8b40684fe6",
+  "worktree": "palim-repositories\\experiments\\pc2086-mister-standard-20261116-r1",
+  "project": "builds\\pc2086-mister-standard-20261116-r1\\build\\mister-standard-seed1-r1",
+  "preflight_sha256": "b124568452082277cbd1aef8aeab0a12dc8d94a7ee800ffddd9e1bbd6eead6a2",
+  "prepared_sha256": "753da936e5e59bfb9d648b180e159048292230e9ffd4d59d4f716b64597c0466",
+  "build_result_sha256": "b84a3853d9024e9590639fbcb647cc72aee76d55b8be00d17e811478d58dc48d",
+  "QSF_sha256": "5daab89193fa753c89186b83c88109d0a91f9e17835eaef20d1786227c7cadb4",
+  "physical_choices": {
+    "seed": 1,
+    "fitter_effort": "STANDARD FIT",
+    "video_clock_resource": "RCLK37 / CLKCTRL_R37",
+    "clock_resource_explicitly_constrained": false
+  },
+  "changes": [
+    "SEED2->1",
+    "FITTER_EFFORT AUTO FIT->STANDARD FIT"
+  ],
+  "other205_compiler_inputs_byte_identical": true,
+  "HDL_or_constraints_changed": false,
+  "resources": {
+    "ALM": 19408,
+    "registers": 24542,
+    "memory_bits": 751325,
+    "M10K": 109,
+    "DSP": 59
+  },
+  "PLL_count": 4,
+  "physical_video_PLL": {
+    "schema": "pc2086-mister-video-pll-placement-v1",
+    "verified": true,
+    "physical_counter": 5,
+    "programmed_counter": 5,
+    "power_on_divider": [
+      8,
+      8
+    ],
+    "atom": "emu|video_pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter",
+    "physical_location": "PLLOUTPUTCOUNTER_X89_Y5_N1",
+    "fit_report_sha256": "5e6cd24620377a6a11ea70d29e87d03932392c433939a021c072cf2373469fcc",
+    "eda_netlist_sha256": "4a9cbea243ba0ca41108f6ff5259b4a77f446e23884e4c0fc82c78cf2b7dcc25",
+    "pll_rtl_sha256": "80b9ae07a1fcb6fa0846ce137c069b08f1f6b23813564864d40f1123245dbfcd"
+  },
+  "corners": [
+    {
+      "index": "0",
+      "condition": "7_slow_1100mv_100c",
+      "setup_ns": "0.025",
+      "hold_ns": "0.177",
+      "recovery_ns": "1.156",
+      "removal_ns": "0.718",
+      "pulse_ns": "1.041",
+      "cdc_net_delay_margin_ns": "4.566",
+      "cdc_groups": "30"
+    },
+    {
+      "index": "1",
+      "condition": "7_slow_1100mv_-40c",
+      "setup_ns": "0.223",
+      "hold_ns": "0.131",
+      "recovery_ns": "1.947",
+      "removal_ns": "0.665",
+      "pulse_ns": "1.041",
+      "cdc_net_delay_margin_ns": "4.843",
+      "cdc_groups": "30"
+    },
+    {
+      "index": "2",
+      "condition": "MIN_fast_1100mv_100c",
+      "setup_ns": "2.729",
+      "hold_ns": "0.037",
+      "recovery_ns": "4.148",
+      "removal_ns": "0.311",
+      "pulse_ns": "1.041",
+      "cdc_net_delay_margin_ns": "6.321",
+      "cdc_groups": "30"
+    },
+    {
+      "index": "3",
+      "condition": "MIN_fast_1100mv_-40c",
+      "setup_ns": "3.463",
+      "hold_ns": "0.019",
+      "recovery_ns": "4.993",
+      "removal_ns": "0.264",
+      "pulse_ns": "1.041",
+      "cdc_net_delay_margin_ns": "6.877",
+      "cdc_groups": "30"
+    }
+  ],
+  "minimum_setup_ns": 0.025,
+  "minimum_hold_ns": 0.019,
+  "total_seconds": 1448.6424381,
+  "RBF_generated": false,
+  "physical_tested": false,
+  "ROMs_modified": false,
+  "SD_ARM_flash_changed": false,
+  "publication_authorized": false,
+  "limits": [
+    "Setup+0.025ns and hold+0.019ns are tight positive modelled margins, not physical validation",
+    "All existing clock/IO/CDC contracts were preserved",
+    "Simulation regression evidence inherited only through205byte-identical HDL/constraint inputs, not rerun in this experiment"
+  ],
+  "report_sha256": {
+    "output_files/PC2086.fit.summary": "df0f787187af0256ce613da371b6e5b0eca08a60481e41617a3e705caf8d4b44",
+    "output_files/PC2086.fit.rpt": "5e6cd24620377a6a11ea70d29e87d03932392c433939a021c072cf2373469fcc",
+    "timing-summary.txt": "81f99f7eeeea512a1c165522f6dba3af48c043b58aba568a760c5cf8284f343e",
+    "timing-gate.txt": "3bd299cea1e679f5e0069a0d52e71b5112769ddfba6c87f865321588a2632889",
+    "video-pll-placement.json": "1aa9205ca3a67b636e4abae9519ec8646fe217de2b461ea38e942378bbe16d8c",
+    "source/build-tools/pc2086-mister-timing.tcl": "31606bb9d443fe12b90f2f7bdf235a74c82240ba0fe654ae5e57e0b7c746b9e4",
+    "source/cdc-overlay/pc2086-framework-cdc.sdc": "0af36c55a41d489b6eb7315ab161f301502eaca0d9478606ae168d41e5995f56"
+  }
+}

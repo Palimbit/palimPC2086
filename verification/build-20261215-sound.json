@@ -1,0 +1,52 @@
+{
+ "schema": "palimPC2086-build-record-v1",
+ "date": "2026-12-15",
+ "tool": "Intel Quartus Prime Lite 21.1",
+ "change": "MiSTer sound cards in an expansion slot of the machine: Sound card AdLib/None/Sound Blaster 2.0 on one JTOPL2 (palimSoundBlasterPro2 482bbe5 sb_card_mcu PRO2=0, JT8051 f64dbe2), DSP image load (boot2.rom, entry 5), MPU-401 in UART mode (palim_mpu401_uart of palimPCPeripherals 7a45412) at 330h; default map SB 220h IRQ 7 DMA 1, MPU-401 IRQ 3; SiDi slot tied off",
+ "commit": "9b0050a",
+ "physical_tested": false,
+ "builds": {
+  "mister": {
+   "seed": 1,
+   "area": "22,288 ALM",
+   "memory": "268 / 553 RAM blocks",
+   "dsp_blocks": "62 / 112",
+   "core_setup_excl_SPI_DO": 0.075,
+   "core_hold_excl_SPI_DO": 0.064,
+   "timing_summary_min": {
+    "setup": 0.075,
+    "hold": 0.064
+   },
+   "rbf_sha256": "cfefd9462a589a10bbd7676293a45859c227c0131cd222cbfd4f77a375b0ec71",
+   "readme_sha256": "e7de956a3f6cd72b8713c38ea7b535b91d90b06edd0b038f6e89aff13d6d6b87",
+   "rbf": "PC2086_sound_20261215.rbf",
+   "notes": [
+    "The first fit of a690bfc (seed 1, 22,303 ALM) failed setup by 69.6 ns and hold by 1.56 ns on the framework's audio_out: the Sound Blaster DAC output depends combinationally on a bus write to the DSP reset port. 858768a registers it.",
+    "858768a, seed 1: 22,345 ALM, 268 RAM blocks, setup 0.012 ns, hold 0.017 ns, timing passed; RBF sha256 9bc8761a35c39ff5fc7249daf60c12a8b29f3196dc8f26fd601bc1dc7cbd5f01, superseded by 9b0050a, which adds two About lines.",
+    "The first synthesis of 9b0050a stopped with the Quartus internal error opt_arm_carry.cpp line 500; the same sources synthesized in a new folder.",
+    "Against build-20261214-common-menu (19,526 ALM, 264 RAM blocks): +2,762 ALM and +4 RAM blocks for the sound cards."
+   ]
+  },
+  "sidi": {
+   "seed": 1,
+   "commit": "a690bfc",
+   "area": "22,048 LE",
+   "memory": "66 / 66 M9K",
+   "core_setup_excl_SPI_DO": 0.308,
+   "core_hold_excl_SPI_DO": 0.139,
+   "timing_summary_min": {
+    "setup": 0.308,
+    "hold": 0.139
+   },
+   "rbf_sha256": "40a12e69752ea86eea7d77a3e503ac7dec8f9a0cd08041f567bd45ffba915db0",
+   "note": "Built to check that the shared RTL changes leave the SiDi machine as it was: area, worst slacks and the whole Fitter Resource Utilization by Entity table are identical to build-20261214-common-menu. The RBF differs because the menu carries the build date. Its later compiled changes (858768a, 9b0050a) are a MiSTer-only file and one unused macro in pc2086_about.vh; not rebuilt."
+  }
+ },
+ "simulations": {
+  "test_mister_sound": "passed, 52 checks, test program not DSP firmware; DRQ negative control shown to fail on a mutant driving DRQ3",
+  "sim/sidi/test_gate.py": "passed",
+  "sim/wd/run_e4.py": "passed",
+  "sim/video/run.py": "passed, 32 checks"
+ },
+ "lint": "both boards passed, Verilator 5.050"
+}

@@ -1,0 +1,30 @@
+{
+  "release_note": "0.1.0: links to private development repositories removed, names and commits kept. SHA-256 of the original record: a956aa05533b9e62bdf5c080c69c5176f9ec7b4562fd285f6bf0b859f2376405",
+  "date": "2026-11-16",
+  "scope": "Owner-authorized PC2086 reconstruction, component update and private curation",
+  "original_local_tree": "D:\\pc2086-fpga",
+  "original_local_git_had_no_HEAD": true,
+  "original_source_backup_sha256": "6ef2c411bb1381ab711577b03efdec8ca324d36456a8fcb7cddc6b9dbe76e853",
+  "repositories": {
+    "palimPC2086-dev": {
+      "html_url": "Palimbit/palimPC2086-dev",
+      "id": 1459690302,
+      "private": true
+    },
+    "palimPC2086": {
+      "html_url": "https://github.com/Palimbit/palimPC2086",
+      "id": 1459690379,
+      "private": true
+    }
+  },
+  "baseline_source_bindings": {
+    "sidi": "600288c34a5ee60ed5048f94db4426ced5ec69264b03b227e7ca949c52a1e0e5",
+    "mister": "1eae02e4d6cb0da59e47f0e0da6785368665ce5d258fcac8458b2cf5288bdade"
+  },
+  "compiler_input_counts": {
+    "sidi": 142,
+    "mister": 206
+  },
+  "hardware_or_SD_modified": false,
+  "public_visibility_authorized": false
+}

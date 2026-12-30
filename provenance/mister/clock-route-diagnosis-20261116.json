@@ -1,0 +1,297 @@
+{
+  "schema": "pc2086-physical-clock-diagnosis-v1",
+  "date": "2026-11-16",
+  "observation": "Qualified r13 and seed1 use video RCLK37/service GCLK4; all newer seeds2-4 choose video GCLK6 and differ in service GCLK/counter. Failed telemetry paths have no logic levels and shorter data delay, but larger adverse clock skew.",
+  "inference": "Restoring video regional-clock topology can recover clock-insertion margin without any timing exception, payload logic change, frequency change or ROM patch. Full routed STA remains required; the independent HDMI scaler path can still fail.",
+  "protocol_observation": "Snapshot launches payload and request together, holds payload until acknowledge crossed two source flops, and captures payload on third destination edge after first-stage request sampling. Current module byte-identical to r13.",
+  "snapshot_sha256": "e03eed75da04a3e125b89757ca4f54588e413d5a7e684ceb1971afc199f189f4",
+  "weaken_constraints_recommended": false,
+  "source_changes_performed": false,
+  "rows": [
+    {
+      "id": "qualified-r13",
+      "path": "builds\\pc2086-mister-port-20261109-r1\\build\\full-r13-pc2086-id",
+      "fit_report_sha256": "9a07fcdad8d056150f4eecfe7a613f4e293549b3d4e90c0aaf6a225161a63914",
+      "slow100_setup_report_sha256": "8e147c1486ebca208af4cd427429d2ca565cfc86b1c07ecd27fbf1c73fa25545",
+      "clock_routes": [
+        [
+          "emu:emu|pc2086_mister_pll:pll|pc2086_mister_service_pll:pll_inst|altera_pll:altera_pll_i|outclk_wire[0]",
+          "PLLOUTPUTCOUNTER_X0_Y21_N1",
+          "8884",
+          "Clock",
+          "yes",
+          "Global Clock",
+          "GCLK4",
+          "--",
+          "--"
+        ],
+        [
+          "emu:emu|pc2086_mister_video_pll:video_pll|pc2086_mister_raster_pll:pll_inst|altera_pll:altera_pll_i|altera_cyclonev_pll:cyclonev_pll|divclk[0]",
+          "PLLOUTPUTCOUNTER_X89_Y5_N1",
+          "6606",
+          "Clock",
+          "yes",
+          "Regional Clock",
+          "RCLK37",
+          "--",
+          "--"
+        ],
+        [
+          "emu:emu|pc2086_mister_video_pll:video_pll|pc2086_mister_raster_pll:pll_inst|altera_pll:altera_pll_i|altera_cyclonev_pll:cyclonev_pll|divclk[0]",
+          "PLLOUTPUTCOUNTER_X89_Y5_N1",
+          "3",
+          "Clock",
+          "no",
+          "--",
+          "--",
+          "--",
+          "--"
+        ]
+      ],
+      "slow100_worst_setup": {
+        "From Node": "emu:emu|hps_io:host|video_calc:video_calc|pc2086_mister_cdc_snapshot:telemetry_video|payload[116]",
+        "To Node": "emu:emu|hps_io:host|video_calc:video_calc|pc2086_mister_cdc_snapshot:telemetry_video|dst_data[116]",
+        "Launch Clock": "emu|video_pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk",
+        "Latch Clock": "emu|pll|pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk",
+        "Max Delay Exception": "8.000",
+        "Data Arrival Time": "9.870",
+        "Data Required Time": "9.968",
+        "Slack": "0.098"
+      },
+      "statistics": {
+        "Setup Relationship (from Max Delay)": "8.000",
+        "Clock Skew": "-6.066",
+        "Data Delay": "1.576"
+      },
+      "timing_summary": "CORNER 0 7_slow_1100mv_100c\nsetup 0.098\nhold 0.169\nrecovery 1.166\nremoval 0.808\npulse 1.041\ncdc-net-delay 4.183 groups 30\nCORNER 1 7_slow_1100mv_-40c\nsetup 0.322\nhold 0.110\nrecovery 1.917\nremoval 0.759\npulse 1.041\ncdc-net-delay 4.240 groups 30\nCORNER 2 MIN_fast_1100mv_100c\nsetup 3.267\nhold 0.032\nrecovery 4.113\nremoval 0.368\npulse 1.041\ncdc-net-delay 5.867 groups 30\nCORNER 3 MIN_fast_1100mv_-40c\nsetup 3.558\nhold 0.015\nrecovery 5.160\nremoval 0.318\npulse 1.041\ncdc-net-delay 6.181 groups 30\nvideo-vco period 2.204\nvideo-text period 35.264 paths 1\nvideo-graphics period 39.672 paths 1\n"
+    },
+    {
+      "id": "new-seed1",
+      "path": "builds\\palimPC2086-dev\\build\\mister-fit-20261116-r1",
+      "fit_report_sha256": "8620934472cff4f04f3c52270790248e25772aff18d36fa6c4213755fdebbe2c",
+      "slow100_setup_report_sha256": "a1bcf76dac7ae8da45fa6ff758c64232054dcc81dc2eb51a8e9e66f8e58c39c6",
+      "clock_routes": [
+        [
+          "emu:emu|pc2086_mister_pll:pll|pc2086_mister_service_pll:pll_inst|altera_pll:altera_pll_i|outclk_wire[0]",
+          "PLLOUTPUTCOUNTER_X0_Y21_N1",
+          "8809",
+          "Clock",
+          "yes",
+          "Global Clock",
+          "GCLK4",
+          "--",
+          "--"
+        ],
+        [
+          "emu:emu|pc2086_mister_video_pll:video_pll|pc2086_mister_raster_pll:pll_inst|altera_pll:altera_pll_i|altera_cyclonev_pll:cyclonev_pll|divclk[0]",
+          "PLLOUTPUTCOUNTER_X89_Y5_N1",
+          "6532",
+          "Clock",
+          "yes",
+          "Regional Clock",
+          "RCLK37",
+          "--",
+          "--"
+        ],
+        [
+          "emu:emu|pc2086_mister_video_pll:video_pll|pc2086_mister_raster_pll:pll_inst|altera_pll:altera_pll_i|altera_cyclonev_pll:cyclonev_pll|divclk[0]",
+          "PLLOUTPUTCOUNTER_X89_Y5_N1",
+          "3",
+          "Clock",
+          "no",
+          "--",
+          "--",
+          "--",
+          "--"
+        ]
+      ],
+      "slow100_worst_setup": {
+        "From Node": "emu:emu|hps_io:host|video_calc:video_calc|pc2086_mister_cdc_snapshot:telemetry_video|payload[42]",
+        "To Node": "emu:emu|hps_io:host|video_calc:video_calc|pc2086_mister_cdc_snapshot:telemetry_video|dst_data[42]",
+        "Launch Clock": "emu|video_pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk",
+        "Latch Clock": "emu|pll|pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk",
+        "Max Delay Exception": "8.000",
+        "Data Arrival Time": "9.881",
+        "Data Required Time": "9.959",
+        "Slack": "0.078"
+      },
+      "statistics": {
+        "Setup Relationship (from Max Delay)": "8.000",
+        "Clock Skew": "-6.029",
+        "Data Delay": "1.633"
+      },
+      "timing_summary": "CORNER 0 7_slow_1100mv_100c\nsetup 0.078\nhold 0.182\nrecovery 1.601\nremoval 0.708\npulse 1.041\ncdc-net-delay 4.136 groups 30\nCORNER 1 7_slow_1100mv_-40c\nsetup -0.053\nhold 0.167\nrecovery 2.057\nremoval 0.662\npulse 1.041\ncdc-net-delay 4.197 groups 30\nCORNER 2 MIN_fast_1100mv_100c\nsetup 3.200\nhold 0.039\nrecovery 5.111\nremoval 0.311\npulse 1.041\ncdc-net-delay 5.550 groups 30\nCORNER 3 MIN_fast_1100mv_-40c\nsetup 3.757\nhold 0.021\nrecovery 5.635\nremoval 0.237\npulse 1.041\ncdc-net-delay 6.046 groups 30\nvideo-vco period 2.204\nvideo-text period 35.264 paths 1\nvideo-graphics period 39.672 paths 1\n"
+    },
+    {
+      "id": "new-seed2",
+      "path": "builds\\palimPC2086\\build\\mister-fit-20261116-seed2-r1",
+      "fit_report_sha256": "ece94e9fc6736cf61357891ab61152b541979c78b4eb16fe2eacdc6481d2eeac",
+      "slow100_setup_report_sha256": "af30527f0c0afe877ee39256a5769f087a7ae68fbe165def4e1e80727552ec31",
+      "clock_routes": [
+        [
+          "emu:emu|pc2086_mister_pll:pll|pc2086_mister_service_pll:pll_inst|altera_pll:altera_pll_i|outclk_wire[0]",
+          "PLLOUTPUTCOUNTER_X0_Y21_N1",
+          "8861",
+          "Clock",
+          "yes",
+          "Global Clock",
+          "GCLK3",
+          "--",
+          "--"
+        ],
+        [
+          "emu:emu|pc2086_mister_video_pll:video_pll|pc2086_mister_raster_pll:pll_inst|altera_pll:altera_pll_i|altera_cyclonev_pll:cyclonev_pll|divclk[0]",
+          "PLLOUTPUTCOUNTER_X89_Y5_N1",
+          "6609",
+          "Clock",
+          "yes",
+          "Global Clock",
+          "GCLK6",
+          "--",
+          "--"
+        ],
+        [
+          "emu:emu|pc2086_mister_video_pll:video_pll|pc2086_mister_raster_pll:pll_inst|altera_pll:altera_pll_i|altera_cyclonev_pll:cyclonev_pll|divclk[0]",
+          "PLLOUTPUTCOUNTER_X89_Y5_N1",
+          "3",
+          "Clock",
+          "no",
+          "--",
+          "--",
+          "--",
+          "--"
+        ]
+      ],
+      "slow100_worst_setup": {
+        "From Node": "emu:emu|hps_io:host|video_calc:video_calc|pc2086_mister_cdc_snapshot:telemetry_video|payload[15]",
+        "To Node": "emu:emu|hps_io:host|video_calc:video_calc|pc2086_mister_cdc_snapshot:telemetry_video|dst_data[15]",
+        "Launch Clock": "emu|video_pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk",
+        "Latch Clock": "emu|pll|pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk",
+        "Max Delay Exception": "8.000",
+        "Data Arrival Time": "9.911",
+        "Data Required Time": "9.503",
+        "Slack": "-0.408 (VIOLATED)"
+      },
+      "statistics": {
+        "Setup Relationship (from Max Delay)": "8.000",
+        "Clock Skew": "-6.906",
+        "Data Delay": "1.242"
+      },
+      "timing_summary": "CORNER 0 7_slow_1100mv_100c\nsetup -0.408\nhold 0.172\nrecovery 0.863\nremoval 0.718\npulse 1.041\ncdc-net-delay 3.700 groups 30\nCORNER 1 7_slow_1100mv_-40c\nsetup -0.254\nhold 0.126\nrecovery 1.688\nremoval 0.664\npulse 1.041\ncdc-net-delay 3.945 groups 30\nCORNER 2 MIN_fast_1100mv_100c\nsetup 3.026\nhold 0.034\nrecovery 3.912\nremoval 0.315\npulse 1.041\ncdc-net-delay 5.086 groups 30\nCORNER 3 MIN_fast_1100mv_-40c\nsetup 3.682\nhold 0.016\nrecovery 5.327\nremoval 0.271\npulse 1.041\ncdc-net-delay 5.691 groups 30\nvideo-vco period 2.204\nvideo-text period 35.264 paths 1\nvideo-graphics period 39.672 paths 1\n"
+    },
+    {
+      "id": "new-seed3",
+      "path": "builds\\pc2086-mister-seed3-20261116\\build\\mister-fit-seed3-r1",
+      "fit_report_sha256": "63b3adf324d02081338f2dc3f7de1436e86f1aa872edcbf6cee08ea05e9a2601",
+      "slow100_setup_report_sha256": "ff64199bacd3d10ed1e964517b0c53eb1c9c4f3fe42f8d8ade6ca314845fbebd",
+      "clock_routes": [
+        [
+          "emu:emu|pc2086_mister_pll:pll|pc2086_mister_service_pll:pll_inst|altera_pll:altera_pll_i|outclk_wire[0]",
+          "PLLOUTPUTCOUNTER_X0_Y19_N1",
+          "8829",
+          "Clock",
+          "yes",
+          "Global Clock",
+          "GCLK1",
+          "--",
+          "--"
+        ],
+        [
+          "emu:emu|pc2086_mister_video_pll:video_pll|pc2086_mister_raster_pll:pll_inst|altera_pll:altera_pll_i|altera_cyclonev_pll:cyclonev_pll|divclk[0]",
+          "PLLOUTPUTCOUNTER_X89_Y5_N1",
+          "6596",
+          "Clock",
+          "yes",
+          "Global Clock",
+          "GCLK6",
+          "--",
+          "--"
+        ],
+        [
+          "emu:emu|pc2086_mister_video_pll:video_pll|pc2086_mister_raster_pll:pll_inst|altera_pll:altera_pll_i|altera_cyclonev_pll:cyclonev_pll|divclk[0]",
+          "PLLOUTPUTCOUNTER_X89_Y5_N1",
+          "3",
+          "Clock",
+          "no",
+          "--",
+          "--",
+          "--",
+          "--"
+        ]
+      ],
+      "slow100_worst_setup": {
+        "From Node": "emu:emu|hps_io:host|video_calc:video_calc|pc2086_mister_cdc_snapshot:telemetry_video|payload[92]",
+        "To Node": "emu:emu|hps_io:host|video_calc:video_calc|pc2086_mister_cdc_snapshot:telemetry_video|dst_data[92]",
+        "Launch Clock": "emu|video_pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk",
+        "Latch Clock": "emu|pll|pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk",
+        "Max Delay Exception": "8.000",
+        "Data Arrival Time": "9.850",
+        "Data Required Time": "9.439",
+        "Slack": "-0.411 (VIOLATED)"
+      },
+      "statistics": {
+        "Setup Relationship (from Max Delay)": "8.000",
+        "Clock Skew": "-6.885",
+        "Data Delay": "1.266"
+      },
+      "timing_summary": "CORNER 0 7_slow_1100mv_100c\nsetup -0.411\nhold 0.176\nrecovery 0.504\nremoval 0.719\npulse 1.041\ncdc-net-delay 3.879 groups 30\nCORNER 1 7_slow_1100mv_-40c\nsetup -0.258\nhold 0.081\nrecovery 1.509\nremoval 0.668\npulse 1.041\ncdc-net-delay 4.024 groups 30\nCORNER 2 MIN_fast_1100mv_100c\nsetup 3.105\nhold 0.035\nrecovery 3.334\nremoval 0.319\npulse 1.041\ncdc-net-delay 5.347 groups 30\nCORNER 3 MIN_fast_1100mv_-40c\nsetup 3.617\nhold 0.018\nrecovery 4.933\nremoval 0.276\npulse 1.041\ncdc-net-delay 5.870 groups 30\nvideo-vco period 2.204\nvideo-text period 35.264 paths 1\nvideo-graphics period 39.672 paths 1\n"
+    },
+    {
+      "id": "new-seed4",
+      "path": "builds\\pc2086-mister-seed4-20261116\\build\\mister-fit-seed4-r1",
+      "fit_report_sha256": "71b7529d00ff8a3fe5492451d1982fc2fe326f920c63c251af180ade91a1d7f8",
+      "slow100_setup_report_sha256": "7a6d0602d561d6caa07d5084af56c3316f8299291f8f0feb6ebf11b3c2865b10",
+      "clock_routes": [
+        [
+          "emu:emu|pc2086_mister_pll:pll|pc2086_mister_service_pll:pll_inst|altera_pll:altera_pll_i|outclk_wire[0]",
+          "PLLOUTPUTCOUNTER_X0_Y20_N1",
+          "8808",
+          "Clock",
+          "yes",
+          "Global Clock",
+          "GCLK2",
+          "--",
+          "--"
+        ],
+        [
+          "emu:emu|pc2086_mister_video_pll:video_pll|pc2086_mister_raster_pll:pll_inst|altera_pll:altera_pll_i|altera_cyclonev_pll:cyclonev_pll|divclk[0]",
+          "PLLOUTPUTCOUNTER_X89_Y5_N1",
+          "6631",
+          "Clock",
+          "yes",
+          "Global Clock",
+          "GCLK6",
+          "--",
+          "--"
+        ],
+        [
+          "emu:emu|pc2086_mister_video_pll:video_pll|pc2086_mister_raster_pll:pll_inst|altera_pll:altera_pll_i|altera_cyclonev_pll:cyclonev_pll|divclk[0]",
+          "PLLOUTPUTCOUNTER_X89_Y5_N1",
+          "3",
+          "Clock",
+          "no",
+          "--",
+          "--",
+          "--",
+          "--"
+        ]
+      ],
+      "slow100_worst_setup": {
+        "From Node": "emu:emu|hps_io:host|video_calc:video_calc|pc2086_mister_cdc_snapshot:telemetry_video|payload[149]",
+        "To Node": "emu:emu|hps_io:host|video_calc:video_calc|pc2086_mister_cdc_snapshot:telemetry_video|dst_data[149]",
+        "Launch Clock": "emu|video_pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk",
+        "Latch Clock": "emu|pll|pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk",
+        "Max Delay Exception": "8.000",
+        "Data Arrival Time": "9.852",
+        "Data Required Time": "9.504",
+        "Slack": "-0.348 (VIOLATED)"
+      },
+      "statistics": {
+        "Setup Relationship (from Max Delay)": "8.000",
+        "Clock Skew": "-6.921",
+        "Data Delay": "1.167"
+      },
+      "timing_summary": "CORNER 0 7_slow_1100mv_100c\nsetup -0.348\nhold 0.170\nrecovery 0.776\nremoval 0.715\npulse 1.041\ncdc-net-delay 4.778 groups 30\nCORNER 1 7_slow_1100mv_-40c\nsetup -0.197\nhold 0.063\nrecovery 1.664\nremoval 0.663\npulse 1.041\ncdc-net-delay 4.802 groups 30\nCORNER 2 MIN_fast_1100mv_100c\nsetup 2.958\nhold 0.037\nrecovery 3.725\nremoval 0.315\npulse 1.041\ncdc-net-delay 6.254 groups 30\nCORNER 3 MIN_fast_1100mv_-40c\nsetup 3.567\nhold 0.020\nrecovery 5.186\nremoval 0.268\npulse 1.041\ncdc-net-delay 6.498 groups 30\nvideo-vco period 2.204\nvideo-text period 35.264 paths 1\nvideo-graphics period 39.672 paths 1\n"
+    }
+  ]
+}

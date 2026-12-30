@@ -1,0 +1,1 @@
+set_global_assignment -name SYSTEMVERILOG_FILE source/pc2086_mister_pll.sv

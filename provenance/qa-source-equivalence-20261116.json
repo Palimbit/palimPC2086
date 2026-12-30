@@ -1,0 +1,161 @@
+{
+  "release_note": "0.1.0: links to private development repositories removed, names and commits kept. SHA-256 of the original record: 6b6dec37839b40814f8e1841155c54b8d82f8a1d77ef9fd1ca1e1c77d2fe3ae2",
+  "schema": "pc2086-source-equivalence-QA-v1",
+  "date": "2026-11-16",
+  "passed": true,
+  "candidate_commit": "2284fb9c55d2e5dcafaa02caf4f359c8b23d6dc6",
+  "candidate_config_sha256": "3f07fed20af5ff5deff702b03587140f3b3985df4443cafac8556216ad025574",
+  "candidate_views_sha256": "a9a3c017035528af621afaf4bcefdc095fd4608ec506d65e9f027dd4646c171a",
+  "independent_method": "Independent byte reconstruction from raw preimages and descending indexed edits, not importing prepare.py. Compare every declared baseline hash to its frozen file and every current compiled view to both declared hash and baseline.",
+  "detailed_report": "tmp\\pc2086-reconstruction-20261116-r1\\qa\\source-equivalence-2284fb9.json",
+  "detailed_report_sha256": "1796d44a2d6d8503e503bff26109e2777775b15a5ce83d7d93ef979209bb95e0",
+  "summary": {
+    "sidi": {
+      "baseline_inputs_verified": 142,
+      "current_compiled_views_verified": 143,
+      "byte_identical_to_frozen": 137,
+      "changed": [
+        "pc2086.qsf",
+        "source/boards/sidi/pc2086-cdc.sdc",
+        "source/boards/sidi/pc2086.sdc",
+        "source/tools/sidi_timing.tcl",
+        "source/vendor/palim8086/rtl/cpu/pc1512_8086_eu.sv"
+      ],
+      "added": [
+        "spi-miso-exception.json"
+      ],
+      "removed": [],
+      "frozen_errors": [],
+      "placement_seed_change": {
+        "qualified": 6,
+        "candidate": 7,
+        "only_QSF_change": true
+      },
+      "unselected_RTL": {
+        "retained-byte-identical-duplicate": 20
+      },
+      "missing_references": 0
+    },
+    "mister": {
+      "baseline_inputs_verified": 206,
+      "current_compiled_views_verified": 206,
+      "byte_identical_to_frozen": 204,
+      "changed": [
+        "PC2086.qsf",
+        "source/vendor/palim8086/rtl/cpu/pc1512_8086_eu.sv"
+      ],
+      "added": [],
+      "removed": [],
+      "frozen_errors": [],
+      "placement_seed_change": {
+        "qualified": 1,
+        "candidate": 2,
+        "only_QSF_change": true
+      },
+      "unselected_RTL": {
+        "other-board-or-unused-utility": 9,
+        "other-board-raw-source-replaced-by-qualified-view": 10,
+        "retained-byte-identical-duplicate": 19
+      },
+      "missing_references": 0
+    }
+  },
+  "baseline_bindings": {
+    "sidi": {
+      "path": "builds\\pc2086-sidi-about-20261110-r1\\build\\fit-fixed-length\\source-binding.json",
+      "sha256": "600288c34a5ee60ed5048f94db4426ced5ec69264b03b227e7ca949c52a1e0e5",
+      "matches_ORIGIN": true,
+      "embedded_copy_present": true
+    },
+    "mister": {
+      "path": "builds\\pc2086-mister-port-20261109-r1\\build\\full-r13-pc2086-id\\integration.json",
+      "sha256": "1eae02e4d6cb0da59e47f0e0da6785368665ce5d258fcac8458b2cf5288bdade",
+      "matches_ORIGIN": true,
+      "embedded_copy_present": false
+    }
+  },
+  "features_retained": [
+    "8MHz CPU profile",
+    "640KiB stored parity;8KiB RAM cache;16KiB VRAM cache",
+    "WD HD and unchanged original-runtime-ROM loader",
+    "JTOPL2 AdLib",
+    "VGA and TV, including SiDi host configuration selection"
+  ],
+  "preservation_basis": "All corresponding board-specific compiled HDL, QSF macro definitions and loaders match their original qualified frozen bytes; only the CPU EU selector HDL changes. This QA alone does not revalidate runtime/hardware fidelity.",
+  "notes": [
+    "No RTL/config/candidate/Git/hardware was changed. All reconstruction/output writes are confined to this QA scratch directory, plus the requested short DEV report.",
+    "SiDi raw retained duplicates count20; the active shared providers reconstruct identical compiled bytes. MiSTer retains additional SiDi raw files; board-specific historical M10K/wrapper views are selected and independently frozen-hash checked.",
+    "The SiDi timing changes alter constraints/analysis and acknowledge the retained SAM7S informational shortfall; they are not a runtime feature deletion or claim of universal SPI closure.",
+    "MiSTer SEED1->2 affects placement/routing only. QSF active macro definitions, all feature RTL and both board-specific profiles remain unchanged.",
+    "MiSTer binding hash resolves frozen integration.json (1eae02e4...). The first pushed candidate2284fb9 did not embed that metadata document. An intact SHA-verified copy has now been added only to DEV provenance/mister/integration.json for the coordinator subsequent normal commit/export, with no compiler-byte change.",
+    "SiDi SEED6->7 is the additional owner-coordinated placement change at freeze2284fb9; MiSTer remains SEED1->2. Both QSF files are otherwise byte-identical to their frozen baseline.",
+    "QA found a metadata-profile receipt gap in the first pushed SiDi builder. The coordinator fixed it without compiler-input changes. Its exact tool bytes were checked in a temporary fresh-clone overlay; positive143inputs and rejection of a16MHz forged receipt both pass. The base2284 clone is restored clean; final pushed tool qualification remains separate."
+  ],
+  "fresh_recursive_QA": {
+    "passed": true,
+    "commit": "2284fb9c55d2e5dcafaa02caf4f359c8b23d6dc6",
+    "submodules": [
+      " 88aa25f434f55f763b0aa63d8717f5c198a566c8 vendor/palim8086 (heads/main)",
+      " 304a9158529006bfa1d0e61d955da25740f19e3d vendor/palimPCPeripherals (heads/main)"
+    ],
+    "source_API_private": [
+      {
+        "id": 1459690379,
+        "full_name": "Palimbit/palimPC2086",
+        "private": true,
+        "html_url": "https://github.com/Palimbit/palimPC2086",
+        "default_branch": "main"
+      },
+      {
+        "id": 1459690302,
+        "full_name": "Palimbit/palimPC2086-dev",
+        "private": true,
+        "html_url": "Palimbit/palimPC2086-dev",
+        "default_branch": "main"
+      }
+    ],
+    "check_release_passed": true,
+    "license_review_recursive_passed": true,
+    "stage_comparison": {
+      "sidi": {
+        "current_inputs": 143,
+        "matches_fit_inputs": true,
+        "fit_project": "builds\\palimPC2086\\build\\sidi-fit-20261116-seed7-r1",
+        "fit_prepared_sha256": "292bb320aed9c154e8f545e50934b1a7fb9485139187bb68424ec78a55d798f9",
+        "fresh_prepared_sha256": "292bb320aed9c154e8f545e50934b1a7fb9485139187bb68424ec78a55d798f9"
+      },
+      "mister": {
+        "current_inputs": 206,
+        "matches_fit_inputs": true,
+        "fit_project": "builds\\palimPC2086\\build\\mister-fit-20261116-seed2-r1",
+        "fit_prepared_sha256": "1455b35d5e9bfb3457a31811954a96a2f414c6a0df9b1b350566dd8b20f5781a",
+        "fresh_prepared_sha256": "1455b35d5e9bfb3457a31811954a96a2f414c6a0df9b1b350566dd8b20f5781a"
+      }
+    },
+    "negative_controls_rejected_before_Quartus": 6,
+    "fresh_Git_clean": true,
+    "report": "tmp\\pc2086-reconstruction-20261116-r1\\qa\\fresh-recursive-result.json",
+    "report_sha256": "147884ea29f587a2dd975b9d3c8c511669bc218e169a027adcea8e5dc522cf84",
+    "Quartus_ROM_hardware_executed": false
+  },
+  "integration_metadata_recovered_to_DEV": {
+    "path": "palim-repositories\\development\\palimPC2086-dev\\provenance\\mister\\integration.json",
+    "sha256": "1eae02e4d6cb0da59e47f0e0da6785368665ce5d258fcac8458b2cf5288bdade"
+  },
+  "authoritative_candidate_Git_mutated": false,
+  "temporary_fresh_source_tamper_restored": true,
+  "receipt_profile_finding": {
+    "original_commit": "2284fb9c55d2e5dcafaa02caf4f359c8b23d6dc6",
+    "before": "SiDi accepted a receipt with profile.CPU_MHz16 while declaring8; MiSTer rejected it. Actual compiler bytes remained unchanged.",
+    "status": "FIX-VERIFIED-BY-EXACT-TOOL-OVERLAY; pending final commit pull qualification",
+    "fix_tool_path": "tools/sidi_build.py",
+    "fix_tool_sha256": "5c0ae0f6e99167158d3f18a1b69ec1afdbc40e525268bcfce3ff49ebbd2a5a08",
+    "DEV_candidate_tool_bytes_equal": true,
+    "positive_inputs_verified": 143,
+    "negative_16MHz_rejected_before_Quartus": true,
+    "before_after_evidence": "tmp\\pc2086-reconstruction-20261116-r1\\qa\\profile-receipt-fixed-result.json",
+    "before_after_sha256": "542e63b828d8888e82a6713cdcf3cd1802749722ae1f00e2fb9f30d57f9382ae",
+    "fresh_base_restored_Git_clean": true,
+    "new_tool_committed_clone_not_yet_tested": true
+  }
+}

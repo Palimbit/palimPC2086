@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "date": "2026-12-27",
+ "source_tree": "74f11da5d8a596eef65e5540019d3ed9d88284c0",
+ "quartus": "21.1.0 Lite",
+ "slack": "worst corner, ns",
+ "sidi": {
+  "seed": 1,
+  "logic_elements": 21881,
+  "of": 22320,
+  "setup": 0.288,
+  "hold": 0.144,
+  "rbf_sha256": "9c1bc9b0177d2eb7a172f47172cb996b441f8ddd784ec4957481d43b72fca8e0"
+ },
+ "mister": {
+  "seed": 2,
+  "alm": 30633,
+  "of": 41910,
+  "setup": 0.244,
+  "hold": 0.113,
+  "rbf_sha256": "e8b6fb1d3909887996186102260ef4ff4e8e1c019564d42bc98391a171c7d4cc"
+ },
+ "note": "Fit and timing analysis. A test on a board is another thing."
+}

@@ -1,0 +1,4 @@
+corner,condition,clock_pin_to_register_ns,register_to_pin_ns,pin_delay_ns,limit_ns,limit_margin_ns,SAM7S_info_margin_ns,setup_slack_ns,hold_slack_ns,IOE,direct_SCK,falling_launch,falling_capture
+0,8_slow_1200mv_85c,2.747,3.161,5.908,6.010,0.102,-1.778,0.082,5.689,1,1,1,1
+1,8_slow_1200mv_0c,2.511,2.822,5.333,6.010,0.677,-1.203,0.657,5.144,1,1,1,1
+2,MIN_fast_1200mv_0c,1.641,1.704,3.345,6.010,2.665,0.785,2.645,3.240,1,1,1,1

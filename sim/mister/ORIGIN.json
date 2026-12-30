@@ -1,0 +1,81 @@
+{
+  "schema": "pc2086-portable-mister-test-origin-v1",
+  "files": {
+    "cold_tb.sv": {
+      "source_path": "builds\\pc2086-mister-cold-dos-20261110-r13\\build\\source\\sim\\pc2086_topbench_tb.sv",
+      "source_sha256": "c2b28d4548e56c2b1ae69ed90e60372979c57f28a758418780683a1a422800be",
+      "copied_sha256": "c2b28d4548e56c2b1ae69ed90e60372979c57f28a758418780683a1a422800be"
+    },
+    "cold_host.cpp": {
+      "source_path": "builds\\pc2086-mister-cold-dos-20261110-r13\\build\\source\\sim\\pc2086_topbench_host.cpp",
+      "source_sha256": "83b168354ba9b0d6a2b7a78813b3bcaabb7c5c55ab96c471fabf8dc6b4a7e5fd",
+      "copied_sha256": "83b168354ba9b0d6a2b7a78813b3bcaabb7c5c55ab96c471fabf8dc6b4a7e5fd"
+    },
+    "mist_host.hpp": {
+      "source_path": "builds\\pc2086-mister-cold-dos-20261110-r13\\build\\source\\sim\\mist_host.hpp",
+      "source_sha256": "f7f139bfbd74d3a7a7cd0ac2f4eef7b2c7c8e051c1cf56d04e1a916e14a4ed0f",
+      "copied_sha256": "f7f139bfbd74d3a7a7cd0ac2f4eef7b2c7c8e051c1cf56d04e1a916e14a4ed0f"
+    },
+    "cold_pixel_clock_model.sv": {
+      "source_path": "builds\\pc2086-mister-cold-dos-20261110-r13\\build\\source\\sim\\pc2086_sidi_pll.sv",
+      "source_sha256": "7ba1e0585bdbdc74305bb8bccbe7178f657d09c025e0d08325ef84bf77ae29d1",
+      "copied_sha256": "7ba1e0585bdbdc74305bb8bccbe7178f657d09c025e0d08325ef84bf77ae29d1"
+    },
+    "storage_tb.sv": {
+      "source_path": "tmp\\pc2086-mister-port-20261109-r1\\storage\\pc2086_mister_storage_tb.sv",
+      "source_sha256": "359925f6094c14cb1b3fe53bc4eff5c59d0704c506990aeba4e8253d67e5c867",
+      "copied_sha256": "359925f6094c14cb1b3fe53bc4eff5c59d0704c506990aeba4e8253d67e5c867"
+    },
+    "pin_model.sv": {
+      "source_path": "builds\\pc2086-mister-port-20261109-r1\\build\\pin-tests\\source\\model.sv",
+      "source_sha256": "47afe727f24e664a57b43e74175ea4e197d3291e2b8baaca0d6dd10c04ff00db",
+      "copied_sha256": "47afe727f24e664a57b43e74175ea4e197d3291e2b8baaca0d6dd10c04ff00db"
+    },
+    "pins_tb.sv": {
+      "source_path": "builds\\pc2086-mister-port-20261109-r1\\build\\pin-tests\\source\\tb.sv",
+      "source_sha256": "fbeb7113780e99fd6fa72fdefa87ffca3981752eb18b5e607840cde008cb54be",
+      "copied_sha256": "fbeb7113780e99fd6fa72fdefa87ffca3981752eb18b5e607840cde008cb54be"
+    },
+    "pins_phase_negative_tb.sv": {
+      "source_path": "builds\\pc2086-mister-port-20261109-r1\\build\\pin-tests\\source\\phase_negative_tb.sv",
+      "source_sha256": "f1c9298e15fc22fc48e986e2638e297850d0f80fd611a9e15528a7b4b25bf5ab",
+      "copied_sha256": "f1c9298e15fc22fc48e986e2638e297850d0f80fd611a9e15528a7b4b25bf5ab"
+    },
+    "pins_mask_negative.sv": {
+      "source_path": "builds\\pc2086-mister-port-20261109-r1\\build\\pin-tests\\source\\mask_negative_pins.sv",
+      "source_sha256": "1ef3df67f5996b70162166ebbba4989b26b9775aafb6e909a8a81faf0cca8ce3",
+      "copied_sha256": "1ef3df67f5996b70162166ebbba4989b26b9775aafb6e909a8a81faf0cca8ce3"
+    },
+    "video_switch_tb.sv": {
+      "source_path": "tmp\\pc2086-mister-video-switch-20261110-r1\\video_switch_tb.sv",
+      "source_sha256": "424924cd2d0fca243a2315950e3263f7c47a835fb4e4c73e116ddb0e122dbeea",
+      "copied_sha256": "424924cd2d0fca243a2315950e3263f7c47a835fb4e4c73e116ddb0e122dbeea"
+    },
+    "adlib_probe.sv": {
+      "source_path": "tmp\\pc2086-adlib-area-20261103\\adlib-functional\\source\\adlib_probe.sv",
+      "source_sha256": "794a7e510a8ff72ff7ae092be1bbad16efec1d93de2c02ea6341c24e00ad1b15",
+      "copied_sha256": "794a7e510a8ff72ff7ae092be1bbad16efec1d93de2c02ea6341c24e00ad1b15"
+    },
+    "adlib_test.cpp": {
+      "source_path": "tmp\\pc2086-adlib-area-20261103\\adlib-functional\\source\\adlib_test.cpp",
+      "source_sha256": "43611c82b3feaee70b694fc56db9ed691da9fbd224b4da2787c12e663d73aef1",
+      "copied_sha256": "43611c82b3feaee70b694fc56db9ed691da9fbd224b4da2787c12e663d73aef1"
+    }
+  },
+  "private_ROM_or_media": false,
+  "licenses": "Per-file MIT notices retained",
+  "removed": [
+    {
+      "files": ["cold_tb.sv", "cold_host.cpp", "cold_pixel_clock_model.sv", "mist_host.hpp"],
+      "date": "2026-12-24",
+      "reason": "Cold boot bench of the earlier tree. It no longer elaborates (the ports of pc2086_mister_service changed), and it needed the original ROMs and a DOS disk. The files stay in the history up to commit 46167a8; the entries above keep their origin."
+    }
+  ],
+  "modifications": [
+    {
+      "file": "video_switch_tb.sv",
+      "reason": "Bind register5 writes to the qualified physical C5 counter and both divider halves, preserve all stalled-write/reset/relock checks",
+      "current_sha256": "5944d414856db0ec3ecb1b324511e1b3c0ad81364567f0282b2e8fa5caf16e8b"
+    }
+  ]
+}

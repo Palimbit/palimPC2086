@@ -1,0 +1,78 @@
+--- a/rtl/cpu/pc1512_8086_eu.sv
++++ b/rtl/cpu/pc1512_8086_eu.sv
+@@ -205,9 +205,13 @@
+     task automatic write_gpr_second(input [2:0] a,input [15:0] d,input [1:0] be);
+         begin gpr_w2=1;gpr_a2=a;gpr_d2=d;gpr_b2=be;end
+     endtask
+-    wire [2:0] gpr_read_address_a=state==DECODE ? decode_byte[2:0]:queue_byte[2:0];
++    // Shared palim8086 ModR/M read sharing; retain PC2086 onehot/write ports.
++    wire [2:0] gpr_read_address_a=state==DECODE ? decode_byte[2:0] :
++        {alu_word && queue_byte[2],queue_byte[1:0]};
+     wire [15:0] gpr_read_a=gpr[gpr_read_address_a];
+-    wire [15:0] gpr_read_b=gpr[queue_byte[5:3]];
++    wire [15:0] gpr_read_b=gpr[{alu_word && queue_byte[5],queue_byte[4:3]}];
++    wire [7:0] gpr_read_byte_a=queue_byte[2] ? gpr_read_a[15:8] : gpr_read_a[7:0];
++    wire [7:0] gpr_read_byte_b=queue_byte[5] ? gpr_read_b[15:8] : gpr_read_b[7:0];
+     reg [15:0] segment[0:3]; // ES CS SS DS
+     reg [15:0] ip, flags, base_offset, pending_flags;
+     reg [7:0] opcode, low_byte;
+@@ -274,7 +278,7 @@
+     wire [16:0] division_remainder=division_bit ? division_difference[16:0] : division_trial;
+     wire [31:0] multiplication_sum=math_acc+(math_shift[0] ? math_multiplicand : 32'b0);
+     wire inline_shift=state==MODRM && queue_valid && extension_mode==EXT_SHIFT && !opcode[1] && queue_byte[7:6]==3;
+-    wire [15:0] shift_input=inline_shift ? (alu_word ? gpr_read_a : {8'b0,byte_register(queue_byte[2:0],byte_registers)}) : destination_value;
++    wire [15:0] shift_input=inline_shift ? (alu_word ? gpr_read_a : {8'b0,gpr_read_byte_a}) : destination_value;
+     wire [2:0] shift_kind=inline_shift ? queue_byte[5:3] : indirect_kind;
+     function automatic [3:0] popcount8(input [7:0] value);
+         begin popcount8=0;for(integer n=0;n<8;n=n+1)popcount8=popcount8+{3'b0,value[n]};end
+@@ -316,17 +320,9 @@
+     reg [2:0] exchange_register;
+     reg [1:0] override_segment;
+ 
+-    wire [63:0] byte_registers={gpr[3],gpr[2],gpr[1],gpr[0]};
+     wire apply_segment_override=override_valid && !(retired && run);
+     wire [15:0] data_segment=apply_segment_override ? segment[override_segment] : segment[3];
+     wire [15:0] stack_segment=apply_segment_override ? segment[override_segment] : segment[2];
+-    function automatic [7:0] byte_register(input [2:0] code,input [63:0] registers);
+-        reg [5:0] bit_index;
+-        begin
+-            bit_index={code[1:0],4'b0000}+(code[2] ? 6'd8 : 6'd0);
+-            byte_register=registers[bit_index +: 8];
+-        end
+-    endfunction
+     function automatic [15:0] address_base(input [2:0] code,input [15:0] bx,bp,si,di);
+         begin
+             // Select the two operands before one adder, instead of selecting
+@@ -797,8 +793,8 @@
+                     destination_register<=extension_mode==EXT_SHIFT || group_immediate || group_incdec || mov_immediate || pop_instruction ? queue_byte[2:0] :
+                         ((opcode[1] || effective_address_only || extension_mode==EXT_POINTER) ? queue_byte[5:3] : queue_byte[2:0]);
+                     memory_destination<=queue_byte[7:6]!=3 && (extension_mode==EXT_SHIFT || group_immediate || group_incdec || mov_immediate || exchange || pop_instruction || (!opcode[1] && extension_mode!=EXT_POINTER));
+-                    source_value<=group_incdec ? 16'd1 : (alu_word ? gpr_read_b : {8'b0,byte_register(queue_byte[5:3],byte_registers)});
+-                    destination_value<=alu_word ? gpr_read_b : {8'b0,byte_register(queue_byte[5:3],byte_registers)};
++                    source_value<=group_incdec ? 16'd1 : (alu_word ? gpr_read_b : {8'b0,gpr_read_byte_b});
++                    destination_value<=alu_word ? gpr_read_b : {8'b0,gpr_read_byte_b};
+                     if(opcode==8'h8c) source_value<=segment[queue_byte[4:3]];
+                     if(group_immediate) begin
+                         alu_operation<=group_test ? 3'd4 : queue_byte[5:3];
+@@ -820,8 +816,8 @@
+                             state<=INDIRECT_EXEC;
+                         end else begin
+                         if(extension_mode==EXT_SHIFT || group_immediate || group_incdec || mov_immediate || !opcode[1])
+-                            destination_value<=alu_word ? gpr_read_a : {8'b0,byte_register(queue_byte[2:0],byte_registers)};
+-                        else source_value<=alu_word ? gpr_read_a : {8'b0,byte_register(queue_byte[2:0],byte_registers)};
++                            destination_value<=alu_word ? gpr_read_a : {8'b0,gpr_read_byte_a};
++                        else source_value<=alu_word ? gpr_read_a : {8'b0,gpr_read_byte_a};
+                         if(opcode>=8'h88 && opcode<=8'h8e && opcode!=8'h8d) begin
+                             if(opcode==8'h8c) write_gpr_shared(queue_byte[2:0],16'(segment[queue_byte[4:3]]),2'b11);
+                             else if(opcode==8'h8e) begin
+@@ -830,8 +826,8 @@
+                             end
+                             else if(alu_word) write_gpr_shared(opcode[1] ? queue_byte[5:3] : queue_byte[2:0],16'((opcode[1] ? gpr_read_a:gpr_read_b)),2'b11);
+                             else if(opcode[1] ? queue_byte[5] : queue_byte[2])
+-                                write_gpr_shared({1'b0,(opcode[1] ? queue_byte[4:3] : queue_byte[1:0])},{8'((opcode[1] ? byte_register(queue_byte[2:0],byte_registers):byte_register(queue_byte[5:3],byte_registers))),8'b0},2'b10);
+-                            else write_gpr_shared({1'b0,(opcode[1] ? queue_byte[4:3] : queue_byte[1:0])},{8'b0,8'((opcode[1] ? byte_register(queue_byte[2:0],byte_registers):byte_register(queue_byte[5:3],byte_registers)))},2'b01);
++                                write_gpr_shared({1'b0,(opcode[1] ? queue_byte[4:3] : queue_byte[1:0])},{8'((opcode[1] ? gpr_read_byte_a:gpr_read_byte_b)),8'b0},2'b10);
++                            else write_gpr_shared({1'b0,(opcode[1] ? queue_byte[4:3] : queue_byte[1:0])},{8'b0,8'((opcode[1] ? gpr_read_byte_a:gpr_read_byte_b))},2'b01);
+                             ip<=consume_ip+16'd1;retired<=1;state<=run ? DECODE : STOP;
+                         end else if(inline_shift) begin
+                             if(alu_word) write_gpr_shared(queue_byte[2:0],16'(shifted_value),2'b11);

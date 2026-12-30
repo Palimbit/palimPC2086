@@ -1,0 +1,125 @@
+{
+ "schema": "palimPC2086-build-record-v1",
+ "date": "2026-12-14",
+ "state": "The keyboard microcontroller is palim8049. Both boards build and pass their timing checks, the SiDi with its accepted SPI_DO exception. Not loaded on a board.",
+ "tool": "Intel Quartus Prime Lite 21.1",
+ "sources": {
+  "sidi": "cb833f6",
+  "mister": "cb833f6",
+  "note": "ff86d09 adds only the keyboard bench"
+ },
+ "components": {
+  "palim8049": "800d54a78b5bd659262ec7a2a4f49e59702ceca0",
+  "palim8086": "12d51ec54eaea92e6f3e2ef59ec570a2cb92bcc5",
+  "palimEMS": "dd698d738c250d0c34bc19b1df06c6d65654c2e4",
+  "palimPCPeripherals": "dd02e02b9a8c7b7a9a045eb6c16c598f6a00e223",
+  "palimPVGA1A": "44a5f620a1684b02762ff902135b841c4d2ac171"
+ },
+ "previous_record": "verification/build-20261214.json (T48 keyboard microcontroller)",
+ "sidi": {
+  "device": "EP4CE22F17C8",
+  "execution_unit": "compact",
+  "seed": 7,
+  "seed_trials": {
+   "1": {
+    "logic_elements": 21785,
+    "setup_slow_85c": 0.431,
+    "hold_fast": 0.14
+   },
+   "3": {
+    "logic_elements": 21713,
+    "setup_slow_85c": 0.147,
+    "hold_fast": 0.11
+   },
+   "7": {
+    "logic_elements": 21794,
+    "setup_slow_85c": 0.465,
+    "hold_fast": 0.118,
+    "chosen": true
+   }
+  },
+  "registers": 8142,
+  "memory_bits": 381356,
+  "keyboard_entity_LE": {
+   "before": 1266,
+   "after": 996
+  },
+  "microcontroller_LE": {
+   "t48_core": 1006,
+   "palim8049": 791
+  },
+  "timing_accepted": true,
+  "SPI_DO_note": "Known SiDi exception: pin delay 5.525 ns at the slow 85 C corner, within 6.010 ns; every other path passes.",
+  "rbf_sha256": "148f19d610533066c343d995309f235478914b4d9fcb22dce29ac92d29062cd2"
+ },
+ "mister": {
+  "device": "5CSEBA6U23I7",
+  "execution_unit": "standard",
+  "seed": 2,
+  "seed_trials": {
+   "1": {
+    "ALMs": 19288,
+    "passed": false,
+    "worst": "setup -0.014 ns, slow -40 C, ascal HDMI scaler"
+   },
+   "3": {
+    "ALMs": 19204,
+    "passed": false,
+    "worst": "setup -0.234 ns, slow 100 C, video switch synchronizer"
+   },
+   "4": {
+    "ALMs": 19204,
+    "passed": false,
+    "worst": "setup -0.237 ns, slow 100 C"
+   },
+   "2": {
+    "ALMs": 19224,
+    "passed": true,
+    "chosen": true
+   }
+  },
+  "ALMs": 19224,
+  "ALMs_before": 19422,
+  "registers": 24767,
+  "keyboard_entity_ALMs": {
+   "before": 557,
+   "after": 417.1
+  },
+  "palim8049_ALMs": 352.3,
+  "timing_accepted": true,
+  "worst_ns_by_corner": {
+   "7_slow_1100mv_100c": {
+    "setup": 0.251,
+    "hold": 0.188
+   },
+   "7_slow_1100mv_-40c": {
+    "setup": 0.372,
+    "hold": 0.066
+   },
+   "MIN_fast_1100mv_100c": {
+    "setup": 3.055,
+    "hold": 0.111
+   },
+   "MIN_fast_1100mv_-40c": {
+    "setup": 3.522,
+    "hold": 0.085
+   }
+  },
+  "video_pll_placement": {
+   "verified": true,
+   "counter": 5,
+   "location": "PLLOUTPUTCOUNTER_X89_Y5_N1"
+  },
+  "rbf_sha256": "6afb21bc926636237f3c971e30908cfc224d32b6c1edbbdcbe938d6c0cfe3f63"
+ },
+ "checks_run": [
+  "tools/check_lint.py: both boards, no messages",
+  "tools/update_manifest.py: hashes current",
+  "sim/keyboard/run.py with the user's 40178 keyboard program: AA after reset, then 01/81, 02/82, 10/90, 1E/9E, 2A/AA, 1C/9C, 39/B9, 3B/BB for Esc, 1, Q, A, left Shift, Enter, Space, F1",
+  "palim8049 bench (its own repository): 36 runs, 230 of 230 codes, cycle counts as the manual"
+ ],
+ "not_done": [
+  "no board test",
+  "no other key, typematic repeat, host-requested reset or keyboard LED check in simulation"
+ ]
+}

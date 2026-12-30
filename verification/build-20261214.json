@@ -1,0 +1,104 @@
+{
+ "schema": "palimPC2086-build-record-v1",
+ "date": "2026-12-14",
+ "state": "Both boards build and pass their timing checks, the SiDi with its accepted SPI_DO exception. Not loaded on a board.",
+ "tool": "Intel Quartus Prime Lite 21.1",
+ "sources": {
+  "sidi": "f1a28d7",
+  "mister": "f08df46, with the timing script of ea9366b; f1a28d7 changes only SiDi files",
+  "manifest_sha256_at_ea9366b": "727bc3dc286830cdee4942af1ddeb62c3e7da30afd70a8f682d9ba8b2b8500ff"
+ },
+ "components": {
+  "palim8086": "12d51ec54eaea92e6f3e2ef59ec570a2cb92bcc5",
+  "palimEMS": "dd698d738c250d0c34bc19b1df06c6d65654c2e4",
+  "palimPCPeripherals": "dd02e02b9a8c7b7a9a045eb6c16c598f6a00e223",
+  "palimPVGA1A": "44a5f620a1684b02762ff902135b841c4d2ac171"
+ },
+ "sidi": {
+  "device": "EP4CE22F17C8",
+  "execution_unit": "compact",
+  "seed": 1,
+  "logic_elements": 21976,
+  "logic_elements_available": 22320,
+  "combinational_functions": 21574,
+  "registers": 8185,
+  "memory_bits": 381356,
+  "M9K_blocks": 64,
+  "multiplier_9bit_elements": 38,
+  "PLLs": 2,
+  "pins": 71,
+  "timing_accepted": true,
+  "every_path_but_SPI_DO_passes": true,
+  "worst_ns_by_corner": {
+   "8_slow_1200mv_85c": {"setup": 0.501, "hold": 0.426, "recovery": 3.743, "removal": 1.391, "SPI_DO_setup_at_microcontroller": -1.359, "SPI_DO_pin_delay": 5.489},
+   "8_slow_1200mv_0c": {"setup": 1.033, "hold": 0.384, "recovery": 3.802, "removal": 1.265, "SPI_DO_setup_at_microcontroller": -0.827, "SPI_DO_pin_delay": 4.957},
+   "MIN_fast_1200mv_0c": {"setup": 1.753, "hold": 0.147, "recovery": 6.849, "removal": 0.574, "SPI_DO_setup_at_microcontroller": 1.001, "SPI_DO_pin_delay": 3.129}
+  },
+  "SPI_DO_note": "Known SiDi exception: the pin delay stays within 6.010 ns (config/boards/sidi/spi-miso-exception.json) and every other path passes.",
+  "rbf_sha256": "30099b6e474b3d5f8c7394cb2f16873964b0e62c27415851f5f35381712f4fd8",
+  "fit_summary_sha256": "f7b4189655cf084e0e4e20590a97de02bc6e12f09d0363c9e4328aab4a003018",
+  "timing_summary_sha256": "4c05220d1f09e24835eac61cca5c49639ad79048a122dd5b6ead0aa1ab6945e5",
+  "seed_trials": {
+   "1": {"logic_elements": 21976, "setup_slow_85c": 0.501, "hold_fast": 0.147, "chosen": true},
+   "3": {"logic_elements": 21908, "setup_slow_85c": 0.482, "hold_fast": 0.135},
+   "7": {"logic_elements": 21920, "setup_slow_85c": 0.491, "hold_fast": 0.143}
+  }
+ },
+ "mister": {
+  "device": "5CSEBA6U23I7",
+  "execution_unit": "standard",
+  "seed": 1,
+  "ALMs": 19422,
+  "ALMs_available": 41910,
+  "registers": 24628,
+  "RAM_blocks": 262,
+  "memory_bits": 2008797,
+  "DSP_blocks": 61,
+  "PLLs": 4,
+  "pins": 145,
+  "timing_accepted": true,
+  "worst_ns_by_corner": {
+   "7_slow_1100mv_100c": {"setup": 0.443, "hold": 0.152, "recovery": 2.097, "removal": 0.691},
+   "7_slow_1100mv_-40c": {"setup": 0.196, "hold": 0.105, "recovery": 2.64, "removal": 0.646},
+   "MIN_fast_1100mv_100c": {"setup": 3.116, "hold": 0.028, "recovery": 5.015, "removal": 0.295},
+   "MIN_fast_1100mv_-40c": {"setup": 3.624, "hold": 0.009, "recovery": 5.291, "removal": 0.2}
+  },
+  "video_pll": {
+   "integer_mode": true,
+   "reference_MHz": 50,
+   "N": 8,
+   "M": 145,
+   "VCO_MHz": 906.25,
+   "text_divider": 32,
+   "text_MHz": 28.3203,
+   "graphics_divider": 36,
+   "graphics_MHz": 25.1736,
+   "measured_periods_ns": {"VCO": 1.103, "text": 35.31, "graphics": 39.724}
+  },
+  "video_pll_placement": {
+   "verified": true,
+   "counter": 5,
+   "power_on_divider": [16, 16],
+   "location": "PLLOUTPUTCOUNTER_X89_Y5_N1"
+  },
+  "rbf_sha256": "75f35346c438720aa4a96f4dde471af1520dd2d6a4b22eb72aa27720ea1164be",
+  "fit_summary_sha256": "db09054b99e38ea9bf5532f21919d8215233dc616eea75229006a7ca6b0e8b43",
+  "timing_summary_sha256": "7ec18d53c590891868616589b770b1ae94ed6d48aeb68655cb64d571dedc5922",
+  "note": "The first timing run stopped on a check that multiplied the VCO period, which TimeQuest rounds to whole picoseconds, by the dividers. ea9366b removes that check; the timing script was then run again on the same fit and the bitstream assembled."
+ },
+ "previous_record": {
+  "build_20261121": {"sidi_logic_elements": 22235, "sidi_multipliers": 35, "mister_ALMs": 19350, "mister_DSP_blocks": 60, "mister_RAM_blocks": 262}
+ },
+ "checks_run": {
+  "prepare_verify_only": "both boards pass: 148 SiDi and 211 MiSTer inputs match their hashes",
+  "lint": "tools/check_lint.py with Verilator 5.050 passes on both boards with the interim waivers of tools/lint.vlt; no instance leaves an input unconnected",
+  "sim/sidi/test_gate.py": "8 tests pass",
+  "sim/video/run.py": "passes, 32 checks",
+  "sim/floppy/pc2086_floppy_change_tb.sv": "passes, 113 checks"
+ },
+ "not_done": [
+  "No simulation of the whole machine was run for this revision",
+  "Not loaded on a SiDi or a MiSTer board: menus, analog output modes and the integer video clocks are unchecked on hardware",
+  "The bitstreams are local files and are not part of the repository"
+ ]
+}

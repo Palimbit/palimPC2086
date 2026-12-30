@@ -1,0 +1,1639 @@
+{
+  "schema": "pc2086-component-snapshot-v1",
+  "purpose": "Experimental whole-motherboard integration; no historical fidelity certification",
+  "source_repository": "PC1640 FPGA local repository",
+  "source_revision": "9bbf176eda0cf2b58d8260f7797aef00df3c097f",
+  "files": [
+    {
+      "source": "vendor/palim8086/rtl/cpu/pc1512_8086_queue.sv",
+      "path": "vendor/palim8086/rtl/cpu/pc1512_8086_queue.sv",
+      "sha256": "ae35ba3fd5d5d12a887de2536cdb0f461c6afa945e392ebab0ba2b0c44522c12",
+      "modified": false,
+      "component_commit": "c8cc71f3067b849f21da8d125c6d726c5b129e4e",
+      "byte_identity": "Pinned working-byte hashes, including original line endings"
+    },
+    {
+      "source": "vendor/palim8086/rtl/cpu/pc1512_8086_biu.sv",
+      "path": "vendor/palim8086/rtl/cpu/pc1512_8086_biu.sv",
+      "sha256": "3aa5a4550137bfdfcb9789749c4ccfa555d7b2f3c2728014a57b9bcfc6f3cf3f",
+      "modified": false,
+      "component_commit": "c8cc71f3067b849f21da8d125c6d726c5b129e4e",
+      "byte_identity": "Pinned working-byte hashes, including original line endings"
+    },
+    {
+      "source": "vendor/palim8086/rtl/cpu/pc1512_8086_eu.sv",
+      "path": "vendor/palim8086/rtl/cpu/pc1512_8086_eu.sv",
+      "sha256": "113d995610c5f1db1a991e536717b7c023a1ebb91d4cace76bda3b4be696aa79",
+      "modified": true,
+      "component_commit": "c8cc71f3067b849f21da8d125c6d726c5b129e4e",
+      "byte_identity": "Local derivative; original and prior derivative byte snapshots retained",
+      "original_sha256": "21e409cdbb9ac4884d952e04a3b587f778c9ea6f760cf23c38fbee1e7f404054",
+      "original_preserved_as": "vendor/palim8086/upstream/pc1512_8086_eu.sv.txt",
+      "derivation": "2026-11-02: sample existing boundary_interrupt in BRANCH_FILL before waiting for target queue; preserves committed target IP, existing priority and STI/segment-load shadows. No BIOS-specific decode or response.",
+      "derivation_history": [
+        {
+          "date": "2026-11-02",
+          "previous_derivative_sha256": "7a9c87ca49008e0af504e2a48da9294a36ddf3363009664387575f17314c937e",
+          "note": "Owner-authorized dummy-port profile or behavior-preserving area restructuring; exact baseline/test snapshots retained."
+        },
+        {
+          "date": "2026-11-02",
+          "before_sha256": "d0985efb5c070d71091867ae51c9d254c0a91a1dac0d0f07d88d0404cc112f78",
+          "sha256": "9f585a4a5c4504660ebf35783c5bd58607cf8ff90a58ab1c16cd6ebdbc1e0762",
+          "previous_source_preserved_as": "vendor/palim8086/history/pc1512_8086_eu-before-hd-space-20261102.sv.txt",
+          "derivation": "Share DECODE and ModRM GPR word read address selection; reuse existing direction-selected word/byte reads. No new clock, state or guest latency."
+        },
+        {
+          "date": "2026-11-03",
+          "before_sha256": "9f585a4a5c4504660ebf35783c5bd58607cf8ff90a58ab1c16cd6ebdbc1e0762",
+          "sha256": "113d995610c5f1db1a991e536717b7c023a1ebb91d4cace76bda3b4be696aa79",
+          "before_preserved_as": "docs/history/multi-area-20261103-before/vendor/palim8086/rtl/cpu/pc1512_8086_eu.sv",
+          "derivation": "One-hot EU state encoding with binary debug code retained; explicit second GPR write port; bounded6-bit waitcounter(max62,shiftcount remains8bits); shared BCD add/sub and18bit divider difference/borrow. No new clock,state latency,opcode/flag clipping or ROM patch.",
+          "evidence": "docs/multi-area-20261103.md"
+        }
+      ],
+      "previous_local_derivative_preserved_as": "vendor/palim8086/history/pc1512_8086_eu-before-area-20261102.sv.txt"
+    },
+    {
+      "source": "vendor/palim8086/rtl/cpu/pc1512_8086_minimal.sv",
+      "path": "vendor/palim8086/rtl/cpu/pc1512_8086_minimal.sv",
+      "sha256": "ba5785eac3b2227468bd055cc2fda3f338b0c3e427d749835fd1ebf541dfc278",
+      "modified": false,
+      "component_commit": "c8cc71f3067b849f21da8d125c6d726c5b129e4e",
+      "byte_identity": "Pinned working-byte hashes, including original line endings"
+    },
+    {
+      "source": "vendor/palim8086/rtl/cpu/pc1512_8288.sv",
+      "path": "vendor/palim8086/rtl/cpu/pc1512_8288.sv",
+      "sha256": "10183350e08e7933e89244bf1c6396dad931055a3815b5094e2f0bc3dca76f03",
+      "modified": false,
+      "component_commit": "c8cc71f3067b849f21da8d125c6d726c5b129e4e",
+      "byte_identity": "Pinned working-byte hashes, including original line endings"
+    },
+    {
+      "source": "vendor/palim8086/rtl/cpu/pc1512_8086_maximum.sv",
+      "path": "vendor/palim8086/rtl/cpu/pc1512_8086_maximum.sv",
+      "sha256": "f8d19fbe5e6498e35fb19b0230d3e027ee8cf707925dd53c52be5eadaaaab40f",
+      "modified": false,
+      "component_commit": "c8cc71f3067b849f21da8d125c6d726c5b129e4e",
+      "byte_identity": "Pinned working-byte hashes, including original line endings"
+    },
+    {
+      "source": "vendor/palim8086/rtl/cpu/pc1512_8284.sv",
+      "path": "vendor/palim8086/rtl/cpu/pc1512_8284.sv",
+      "sha256": "351164eee992aedc8225f2ca2ce7df2007505eee0d2ad1efbf3c6b0e61b0e3cb",
+      "modified": false,
+      "component_commit": "c8cc71f3067b849f21da8d125c6d726c5b129e4e",
+      "byte_identity": "Pinned working-byte hashes, including original line endings"
+    },
+    {
+      "source": "vendor/palim8086/rtl/cpu/pc1512_8086_inputs.sv",
+      "path": "vendor/palim8086/rtl/cpu/pc1512_8086_inputs.sv",
+      "sha256": "bd7d3c9f69c67eea820d6c588556758941f6f279a0cb4aafc06fe8a8e35b0b97",
+      "modified": false,
+      "component_commit": "c8cc71f3067b849f21da8d125c6d726c5b129e4e",
+      "byte_identity": "Pinned working-byte hashes, including original line endings"
+    },
+    {
+      "source": "vendor/palim8086/rtl/cpu/pc1512_8086_frontend.sv",
+      "path": "vendor/palim8086/rtl/cpu/pc1512_8086_frontend.sv",
+      "sha256": "050a5a60286c0a4cf4b3d44c853e7ea4727873647ad9014970199a002b483a9d",
+      "modified": false,
+      "component_commit": "c8cc71f3067b849f21da8d125c6d726c5b129e4e",
+      "byte_identity": "Pinned working-byte hashes, including original line endings"
+    },
+    {
+      "source": "vendor/palim8086/rtl/cpu/pc1512_8086_isolated.sv",
+      "path": "vendor/palim8086/rtl/cpu/pc1512_8086_isolated.sv",
+      "sha256": "a788046220427caa7dd309cdc5a8ea5e909a0ebff85fd9170b9c0a7a3b2fd7b3",
+      "modified": false,
+      "component_commit": "c8cc71f3067b849f21da8d125c6d726c5b129e4e",
+      "byte_identity": "Pinned working-byte hashes, including original line endings"
+    },
+    {
+      "source": "vendor/palim8086/LICENSE",
+      "path": "vendor/palim8086/LICENSE",
+      "sha256": "7b663f946dc50f3ecbd3c16689ad5d3b0288942ae7025aa87dbe1215d4996e23",
+      "modified": false,
+      "component_commit": "c8cc71f3067b849f21da8d125c6d726c5b129e4e"
+    },
+    {
+      "source": "vendor/palim8086/NOTICE.md",
+      "path": "vendor/palim8086/NOTICE.md",
+      "sha256": "231a3836b4f4dde1a4d540e993ba658978f4bc667027d367e9ff4abfa3702fd7",
+      "modified": true,
+      "component_commit": "c8cc71f3067b849f21da8d125c6d726c5b129e4e",
+      "original_sha256": "5609510816a7f2865331e856cb6d385ddb73f1d9c6c420b5e377e37bff6ead7f",
+      "derivation": "Append notice of local PC2086 interrupt boundary correction; original authorship/license retained.",
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "before_sha256": "55164f44c903ec418842c6d447bfba57d09f8e677d1ec0de2f49daf8a1200106",
+          "note": "Append current CPU area derivative notice; historical intake remains unchanged; source/ROM behavior not changed by this note."
+        }
+      ]
+    },
+    {
+      "source": "vendor/palim8086/verification/origin.json",
+      "path": "vendor/palim8086/verification/origin.json",
+      "sha256": "38fd4d573b15dbf51374c39a003a5cd72f2774ec6a5f938f2a95654904d7c0f1",
+      "modified": false,
+      "component_commit": "c8cc71f3067b849f21da8d125c6d726c5b129e4e"
+    },
+    {
+      "source": "vendor/palim8086/docs/interface.md",
+      "path": "vendor/palim8086/docs/interface.md",
+      "sha256": "aafdb12028c0ccbd401bda1dbaecb8ff660e0637beceb21cd38a53446beac059",
+      "modified": false,
+      "component_commit": "c8cc71f3067b849f21da8d125c6d726c5b129e4e"
+    },
+    {
+      "source": "rtl/system/pc1512_pic8259.sv",
+      "path": "vendor/peripherals/pc1512_pic8259.sv",
+      "sha256": "ba6164d53fd9c25d96921781d07b96ffc4062521655aa1b2bf87a5d37a3911c3",
+      "modified": false
+    },
+    {
+      "source": "rtl/system/pc1512_pit8253.sv",
+      "path": "vendor/peripherals/pc1512_pit8253.sv",
+      "sha256": "2da6678e0b88e8d9fd2215d4acf5689d7ca4db58aad9d762c9979528840e1e96",
+      "modified": false
+    },
+    {
+      "source": "rtl/system/pc1512_pit_channel.sv",
+      "path": "vendor/peripherals/pc1512_pit_channel.sv",
+      "sha256": "27606a5f16039e1fa0d271c2dccf2039f12aebade82550e5ea8aefbc5415e49b",
+      "modified": false
+    },
+    {
+      "source": "rtl/system/pc1512_dma8237.sv",
+      "path": "vendor/peripherals/pc1512_dma8237.sv",
+      "sha256": "b981cc4564da93f5ebd53857c8975bcab97dc127db168052dfe3b36c68322341",
+      "modified": false
+    },
+    {
+      "source": "rtl/system/pc1512_dma_rqgt.sv",
+      "path": "vendor/peripherals/pc1512_dma_rqgt.sv",
+      "sha256": "636da5ac185d4a670de34380144f33bd4d4975e5ba6c6fe5a2b7a98752d0d2c9",
+      "modified": false
+    },
+    {
+      "source": "rtl/system/pc1512_rtc146818.sv",
+      "path": "vendor/peripherals/pc1512_rtc146818.sv",
+      "sha256": "bfa2563be4163be807114d1f9e4d9dfee4e636ec416c91eee18a386268662d90",
+      "modified": true,
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "before_sha256": "b571439b257c87578adf90b27b0081e6ee339323e975f276aa96e4d182d474ad",
+          "previous_source_preserved_as": "docs/history/reuse-area-before-20261103-pc1512_rtc146818.sv.txt",
+          "reference_repository": "PC1640 FPGA local repository",
+          "reference_revision": "f8a323dc90a7146059a050e399c0c3e5c6c2691e",
+          "license": "MIT; original notices retained",
+          "derivation": "RTC: direct phase_next[tap] falling-edge detection shares15bit counter. Existingcalendar/NVR/IRQ/response cycles unchanged.",
+          "evidence": "docs/reuse-area-20261103.md"
+        },
+        {
+          "date": "2026-11-03",
+          "before_sha256": "cf179048b87f82844f87d248ff265b368416d93aa8e995347ec8f0863f9583a2",
+          "sha256": "1b263750954278330471801f0929ae21cb293d1c14ef8d7422e28418d827ed22",
+          "before_preserved_as": "docs/history/multi-area-20261103-before/vendor/peripherals/pc1512_rtc146818.sv",
+          "derivation": "Exact saturated decimal decade via combinational DSP multiplication; binary and invalid raw-byte behavior retained. No pipeline or cycle added. Same source previously tested8962946comparisons.",
+          "evidence": "docs/multi-area-20261103.md"
+        },
+        {
+          "date": "2026-11-04",
+          "before_sha256": "1b263750954278330471801f0929ae21cb293d1c14ef8d7422e28418d827ed22",
+          "before_preserved_as": "docs/history/timing-20261104-before/vendor/peripherals/pc1512_rtc146818.sv",
+          "derivation": "WD14bit track captured in existing EXEC/CHS advance, DSP mapping; exact RTC hour decode/encoding; asynchronous local reset with synchronous domain release and synchronized LED. See docs/timing-20261104.md."
+        }
+      ],
+      "original_sha256": "b571439b257c87578adf90b27b0081e6ee339323e975f276aa96e4d182d474ad",
+      "original_preserved_as": "docs/history/reuse-area-before-20261103-pc1512_rtc146818.sv.txt"
+    },
+    {
+      "source": "rtl/system/pc1512_rtc_clock.sv",
+      "path": "vendor/peripherals/pc1512_rtc_clock.sv",
+      "sha256": "c8f5d35ca89694bfc7963ecfc9b30ec621cf3ecede4a3382a011b2e39d7015be",
+      "modified": false
+    },
+    {
+      "source": "rtl/system/pc1512_uart8250.sv",
+      "path": "vendor/peripherals/pc1512_uart8250.sv",
+      "sha256": "5de8d1f771aa868e5058897a180f094f80dca3ba2ef95004df02dedcbaa41cab",
+      "modified": false
+    },
+    {
+      "source": "rtl/system/pc1512_uart_clock.sv",
+      "path": "vendor/peripherals/pc1512_uart_clock.sv",
+      "sha256": "d3cd7fb3d8dfd41daeebdb5e1cd4477883b14be594d93412b3a8c8e9e032f7bd",
+      "modified": false
+    },
+    {
+      "source": "rtl/system/pc1512_keyboard_rx.sv",
+      "path": "vendor/peripherals/pc1512_keyboard_rx.sv",
+      "sha256": "2235efafc367c51a55b1e82ad70a59bafa8306171938a54ed9306c2d3dedbd0f",
+      "modified": false
+    },
+    {
+      "source": "rtl/system/pc1512_mouse.sv",
+      "path": "vendor/peripherals/pc1512_mouse.sv",
+      "sha256": "b5a0b5935902b6040ddbbfdd7fe3fa987c048c1da45ce5fd79e5e3c73d50aa6d",
+      "modified": false
+    },
+    {
+      "source": "rtl/system/pc1640_fdc765.sv",
+      "source_sha256": "854a80d808dce630831d1490442b08cd5f5e8accfa6328a433a149000d5106e1",
+      "path": "rtl/pc2086_fdc765.sv",
+      "sha256": "dc7920c7c77ca3dd336238ec6b816a95d154eb934a21176d7ecea2103991333d",
+      "modified": true,
+      "recipe": "Rename module; native A geometry changes40 to80 cylinders. All other controller logic preserved. Sector-level candidate; PC2086 timing not certified. Later2026-11-02 POST continuation adds auxiliary rate/change control, timing-rate counters and seek/change handling; see retained post-continuation worklog and source snapshots. Functional/inferred PC2086 glue, not verified ASIC implementation. Prior recipe described initial extraction only.",
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "before_sha256": "b8d1a22bde16fe47884d1bddab9e146b02884e7975d8186060898d7148337edd",
+          "previous_source_preserved_as": "docs/history/reuse-area-before-20261103-pc2086_fdc765.sv.txt",
+          "reference_repository": "PC1640 FPGA local repository",
+          "reference_revision": "f8a323dc90a7146059a050e399c0c3e5c6c2691e",
+          "license": "MIT; original notices retained",
+          "derivation": "FDC: exact STP==2 predicate,3bit result counters,FORMAT rawH<=1/rawN==2 predicates,4bit remaining count only after full-byte validation. PC2086 geometry/rate/change/TC retained.",
+          "evidence": "docs/reuse-area-20261103.md"
+        }
+      ]
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pcs86_bios_cpu_decode.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pcs86_bios_cpu_decode.v",
+      "sha256": "3b610c472b59ca83493ff10d3e550fdad4c5b479a2ca4c7b79f8288ae9aef4dc",
+      "modified": true,
+      "source_sha256": "3bbcb07b6186bd3e48cdfa4dec811cefc3bf06d7712dc29eee4f64bd8ee46c1b",
+      "upstream_copy": "vendor/PVGA1A/upstream/pcs86_bios_cpu_decode.v.txt",
+      "changes": "Permit programmable PR1 addressing with physical256KiB address truncation; no extra installed VRAM or synthetic BIOS response."
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pcs86_bios_cpu_memory.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pcs86_bios_cpu_memory.v",
+      "sha256": "f2a242f93eb2aff7dd6b6a6d8f53cc15f816a2d6a1646ae9c580dcf10d0bc4c5",
+      "modified": false
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pcs86_ce_delay_bram.sv",
+      "path": "vendor/PVGA1A/rtl/profile256/pcs86_ce_delay_bram.sv",
+      "sha256": "33050f60f90857d29edacf9952312f79a7ad193993a1013544d2383d0f050947",
+      "modified": true,
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "before_sha256": "67bb0e5180411f2b0209a5909f6bb4328f65fe1efec7548e4f3968c8f05e13e7",
+          "before_preserved_as": "docs/history/pvga-area-20261103-before/vendor/PVGA1A/rtl/profile256/pcs86_ce_delay_bram.sv",
+          "derivation": "Area transformation inventoried in docs/pvga-area-origin-20261103.json; no original ROM change"
+        }
+      ]
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pcs86_fifo_head_bram.sv",
+      "path": "vendor/PVGA1A/rtl/profile256/pcs86_fifo_head_bram.sv",
+      "sha256": "6e0fbb276f907fb640c6457b815129a2e8e205806a636729990575258fe66c4a",
+      "modified": false
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pcs86_mister_attribute_regs.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pcs86_mister_attribute_regs.v",
+      "sha256": "542d853d698d38db1fe7fd685063cb14a472260727b6a922f59b15d9f4face67",
+      "modified": true,
+      "source_sha256": "ff725f9fdbff927df231dea2e3bf064c3c6b1fda6855fff93e219bed02302823",
+      "upstream_copy": "vendor/PVGA1A/upstream/pcs86_mister_attribute_regs.v.txt",
+      "changes": "2026-11-02: TEXT_MDA opt-in propagated to AC capability guard. Existing programmable palette, underline, cursor, blink and ninth-dot data path retained; original bytes preserved. WD19-74/IBM VGA2-16,2-93."
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pcs86_mister_blanking_vce.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pcs86_mister_blanking_vce.v",
+      "sha256": "61818a00e242795e2d9d986f67edaf177342c984b9e5c3054be7536190fafcf3",
+      "modified": true,
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "before_sha256": "17a914bd9bae255af37697d16779e331b433fb77ace393395fa6dc8a36aed9a2",
+          "before_preserved_as": "docs/history/pvga-area-20261103-before/vendor/PVGA1A/rtl/profile256/pcs86_mister_blanking_vce.v",
+          "derivation": "Area transformation inventoried in docs/pvga-area-origin-20261103.json; no original ROM change"
+        }
+      ]
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pcs86_mister_color_host.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pcs86_mister_color_host.v",
+      "sha256": "0a21a3e03383314d93b669bf7d63a77cd5ace5d8bbe9a59bcfdcb80f8cae602f",
+      "modified": true,
+      "source_sha256": "0808a8b89d94c5ff5774a56f1dd2dfd08b3340e264d11887badd65a1c39f0c90",
+      "upstream_copy": "vendor/PVGA1A/upstream/pcs86_mister_color_host.v.txt",
+      "changes": "2026-11-02: TEXT_MDA opt-in propagated to AC capability guard. Existing programmable palette, underline, cursor, blink and ninth-dot data path retained; original bytes preserved. WD19-74/IBM VGA2-16,2-93.",
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "before_sha256": "855ca76c1c3402cec349067c4124806531dc216f41fd1ae11f633ef7df7a6a25",
+          "before_preserved_as": "docs/history/pop-video-20261103-before/vendor/PVGA1A/rtl/profile256/pcs86_mister_color_host.v",
+          "derivation": "Separate PR reads from write key; thread decoded switch status; PC2086 defaults auto colour/mono. See docs/pop-video-origin-20261103.json."
+        }
+      ]
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pcs86_mister_counter_vce.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pcs86_mister_counter_vce.v",
+      "sha256": "e0834bdf8621385401c6b672124914bb436e73cd62392f5d828255c3711e4e61",
+      "modified": false
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pcs86_mister_display_address_vce.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pcs86_mister_display_address_vce.v",
+      "sha256": "33ca973c28561cb67ae4a0104528e6f8ac1b50742ed69cc18f244addd213877a",
+      "modified": true,
+      "source_sha256": "6efb4fcbf07773a2712947c14413d00482af542347f772381eb9871228e116b6",
+      "upstream_copy": "vendor/PVGA1A/upstream/pcs86_mister_display_address_vce.v.txt",
+      "changes": "Permit programmable PR1 addressing with physical256KiB address truncation; no extra installed VRAM or synthetic BIOS response."
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pcs86_mister_display_skew_vce.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pcs86_mister_display_skew_vce.v",
+      "sha256": "7af1b3ab19198e8141851b54943eef19fd324244768cd1434032b4dbf3b467a6",
+      "modified": true,
+      "derivation_history": [
+        {
+          "date": "2026-11-02",
+          "previous_derivative_sha256": "44db4fc9753b058bdd31ed3df1e5708f37423f94eae63cb20f6a8353a64ac451",
+          "note": "Owner-authorized dummy-port profile or behavior-preserving area restructuring; exact baseline/test snapshots retained."
+        }
+      ],
+      "area_provenance": "vendor/PVGA1A/AREA-ORIGIN-20261102.json"
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pcs86_mister_ext_host.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pcs86_mister_ext_host.v",
+      "sha256": "582f6376d5847bfd7bdb2a1df00ee258127adc781fef53ca9494c5dff4609585",
+      "modified": true,
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "before_sha256": "a1d449b816f72902b2a85db0fdd5f1be3edc683b66b66e9c37cd0766ddef08a9",
+          "before_preserved_as": "docs/history/pop-video-20261103-before/vendor/PVGA1A/rtl/profile256/pcs86_mister_ext_host.v",
+          "derivation": "Separate PR reads from write key; thread decoded switch status; PC2086 defaults auto colour/mono. See docs/pop-video-origin-20261103.json."
+        },
+        {
+          "date": "2026-11-03",
+          "derivation": "Match static option straps at FPGA power-up and reset, retaining generic sampled-reset interface. Eliminates invisible initial transition and oneFF; no post-reset guest behavior change.",
+          "intermediate_source_snapshot": "Initial failed fit/source and session before-static-init snapshots retained."
+        }
+      ]
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pcs86_mister_graphics_engine_vce.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pcs86_mister_graphics_engine_vce.v",
+      "sha256": "ece405f66269e7a18faa832e23334f87b44ec1aa474308e200e378bd15ba0ab4",
+      "modified": true,
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "before_sha256": "a852a4f93e0c2e8788d91a1136a8d24a9b09f097d29460dd72fa9b7cb1c7bc8d",
+          "before_preserved_as": "docs/history/pvga-area-20261103-before/vendor/PVGA1A/rtl/profile256/pcs86_mister_graphics_engine_vce.v",
+          "derivation": "Area transformation inventoried in docs/pvga-area-origin-20261103.json; no original ROM change"
+        }
+      ]
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pcs86_mister_graphics_scanout_vce.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pcs86_mister_graphics_scanout_vce.v",
+      "sha256": "0f6c0ecdef21dec1f1329df7d664d7cd8ed4d179921e3f167f9c76450996af4a",
+      "modified": true,
+      "derivation_history": [
+        {
+          "date": "2026-11-02",
+          "before_sha256": "7fa35d9494c5e0b469ac13deca495407747627eb9c76760314c40240936ecaa0",
+          "sha256": "0f6c0ecdef21dec1f1329df7d664d7cd8ed4d179921e3f167f9c76450996af4a",
+          "previous_source_preserved_as": "vendor/PVGA1A/history/20261102-before-hd-space/pcs86_mister_graphics_scanout_vce.v.txt",
+          "derivation": "Pass raw ordered streams and existing five-bit pan offset to indexed serializer; remove four parallel32-bit spatial barrel shifters."
+        }
+      ],
+      "byte_identity": "Local derivative; original and prior derivative byte snapshots retained"
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pcs86_mister_retrace_delay_vce.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pcs86_mister_retrace_delay_vce.v",
+      "sha256": "da497efb2bd9df786a873b44fa2a00fa61971818ee61bceb8eb3842eacf80a1d",
+      "modified": true,
+      "derivation_history": [
+        {
+          "date": "2026-11-02",
+          "previous_derivative_sha256": "8c7680593c441405938ba7e8b663eb03075855c025b90116c62929c6e8538c66",
+          "note": "Owner-authorized dummy-port profile or behavior-preserving area restructuring; exact baseline/test snapshots retained."
+        }
+      ],
+      "area_provenance": "vendor/PVGA1A/AREA-ORIGIN-20261102.json"
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pcs86_mister_scaler_window_vce.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pcs86_mister_scaler_window_vce.v",
+      "sha256": "b7565023797da913b475c4b8ac65758d08d3ac7b93c59c630f5a608fa553fe43",
+      "modified": false
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pcs86_mister_text_engine_vce.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pcs86_mister_text_engine_vce.v",
+      "sha256": "a123605944564f10b187b4b3e3e728e675a764ebc3bdd5cc0a059c59c6d417cc",
+      "modified": true,
+      "source_sha256": "caa24d78ff6ec5d8fd6af6e9e3c1659e17e1de4ce4b77843563f0ce570a6eb7d",
+      "upstream_copy": "vendor/PVGA1A/upstream/pcs86_mister_text_engine_vce.v.txt",
+      "changes": "Permit programmable PR1 addressing with physical256KiB address truncation; no extra installed VRAM or synthetic BIOS response.; 2026-11-02: register raster coordinates with cache/dot/DE/sync stage, correcting observed one-pixel metadata offset. Original upstream bytes retained.",
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "before_sha256": "8d45ed3061c374a4a6052d317c99383ea9ff6ecd4130756386d7051f0d58159d",
+          "previous_source_preserved_as": "vendor/PVGA1A/history/text-engine-before-vga-20261103.v.txt",
+          "derivation": "Prime both complete row banks before scanout; retains rows/attributes/glyph data and timing geometry."
+        },
+        {
+          "date": "2026-11-03",
+          "before_sha256": "5a1e2a558bec7550cc9a729775b0e10a3483150e25d90c9e984e1c827eb3df83",
+          "before_preserved_as": "docs/history/pvga-area-20261103-before/vendor/PVGA1A/rtl/profile256/pcs86_mister_text_engine_vce.v",
+          "derivation": "Area transformation inventoried in docs/pvga-area-origin-20261103.json; no original ROM change"
+        }
+      ]
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pcs86_mister_text_plan_vce.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pcs86_mister_text_plan_vce.v",
+      "sha256": "c2348088388ed3876173b7300b171679635fd9e4d8786e22d3790458fb8df57c",
+      "modified": false
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pcs86_mister_text_rows_vce.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pcs86_mister_text_rows_vce.v",
+      "sha256": "7c19b93f92f64a2b434387b2b92eb42f20ed11745feb20e5ac76c5b0c03e9c93",
+      "modified": true,
+      "source_sha256": "51902d9bd67a8c1c51d71354874e249f92830422b1cc47672cae4b20f8aaf38d",
+      "upstream_copy": "vendor/PVGA1A/upstream/pcs86_mister_text_rows_vce.v.txt",
+      "changes": "Full PR1 address decode followed by existing16-bit physical plane address; no extra VRAM."
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pcs86_mister_timing_vce.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pcs86_mister_timing_vce.v",
+      "sha256": "639eedc3cd55e30a09bc9b074853683d5c53d4cae93a39d2655b3f706f9518fc",
+      "modified": true,
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "before_sha256": "edcc5b9f3daa1989209af143b323a887685e50d48618346e3c5fd8eb384377ce",
+          "before_preserved_as": "docs/history/pvga-area-20261103-before/vendor/PVGA1A/rtl/profile256/pcs86_mister_timing_vce.v",
+          "derivation": "Area transformation inventoried in docs/pvga-area-origin-20261103.json; no original ROM change"
+        }
+      ]
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pcs86_mister_video.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pcs86_mister_video.v",
+      "sha256": "be3b79a840bd2f23dcdedbb6b19d8b21c5b881624273c3a6a7bee0c028324c5f",
+      "modified": false
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pcs86_mister_vram_bram.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pcs86_mister_vram_bram.v",
+      "sha256": "e88cd1c6707481e9f2d82ae9e3f83d93d125cb3fd4bd1e959b7eb307a8578335",
+      "modified": false
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pcs86_video_gather.sv",
+      "path": "vendor/PVGA1A/rtl/profile256/pcs86_video_gather.sv",
+      "sha256": "3e1be57b652a7fb6fed1e7906a38df592d736a7eb39f5d7c03bdfd75f32e2525",
+      "modified": false
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pcs86_video_port.sv",
+      "path": "vendor/PVGA1A/rtl/profile256/pcs86_video_port.sv",
+      "sha256": "574876dd0243084a19dd2c94d69c446f4ae14e1c6950600e71f01e9cfd650275",
+      "modified": false
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pcs86_video_tick.sv",
+      "path": "vendor/PVGA1A/rtl/profile256/pcs86_video_tick.sv",
+      "sha256": "37142ff9de74599803b57db3b20f2dd5b3cdb42bbe57f03977d62ddba6707682",
+      "modified": true,
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "before_sha256": "61543f72d06b9863f0134ccbdfbb1aa994da32ac9baec2d4300b9df6c4375ac4",
+          "previous_source_preserved_as": "vendor/PVGA1A/history/pcs86_video_tick-before-vga-20261103.sv.txt",
+          "derivation": "28.32MHz domain;25.175MHz enable ratio5035/5664, widen phase for optional divisions. No CPU clock change."
+        }
+      ]
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pvga1a_256_pan_load_serializer_vce.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pvga1a_256_pan_load_serializer_vce.v",
+      "sha256": "05ae1a5ae805c7f6f7eecc30568791751d980c2ef443128a3eef71e9343b8c64",
+      "modified": true,
+      "derivation_history": [
+        {
+          "date": "2026-11-02",
+          "before_sha256": "92fe2f250d8291de9e821c2f7443420eb532b7a73ce192e41f49d8e1e0f5fbae",
+          "sha256": "05ae1a5ae805c7f6f7eecc30568791751d980c2ef443128a3eef71e9343b8c64",
+          "previous_source_preserved_as": "vendor/PVGA1A/history/20261102-before-hd-space/pvga1a_256_pan_load_serializer_vce.v.txt",
+          "derivation": "Store raw plane data on loads; shared position/remaining counters select zero-filled pixel streams. Preserve8/16/32-dot modes, CE, reset, active/config/fault semantics; caller supplies original offset."
+        }
+      ],
+      "byte_identity": "Local derivative; original and prior derivative byte snapshots retained"
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pvga1a_256_streams_vce.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pvga1a_256_streams_vce.v",
+      "sha256": "ebe53aaf683001020d2c08d1ff503a1d566cc10ba6dec2a1fd5b8d9ea2b31f70",
+      "modified": false
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pvga1a_decoded_cpu_memory.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pvga1a_decoded_cpu_memory.v",
+      "sha256": "40059f644aebb4bb370c6d8d34aa44cbda8f229bcd97d39ad32fb3fd181ea010",
+      "modified": false
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pvga1a_display_skew_vce.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pvga1a_display_skew_vce.v",
+      "sha256": "b6a4b0c7f63808daf3619ec851c79502b587e3d74713338830a120f804a3e46f",
+      "modified": false
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pvga1a_ext_256_pixels_vce.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pvga1a_ext_256_pixels_vce.v",
+      "sha256": "17739177d70354d67d716b12bd95f4cc76a3c7d268e0585068d00501446fc45f",
+      "modified": false
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pvga1a_ext_text_controls_vce.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pvga1a_ext_text_controls_vce.v",
+      "sha256": "f18b65c04af9df0e72f178b787268fff833f193f6204bf23bc3666914141248a",
+      "modified": false
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pvga1a_ext_text_pixel_vce.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pvga1a_ext_text_pixel_vce.v",
+      "sha256": "d7117026444da6b65ec11f18f0d47c37f65d16214582e8c066995239cac4d13a",
+      "modified": false
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pvga1a_gc_interleave_streams_vce.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pvga1a_gc_interleave_streams_vce.v",
+      "sha256": "2724d8cd570085483fbc2a2baf0132ea56af51b5cb68ddc563ac41761ea26699",
+      "modified": false
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pvga1a_graphics_regs.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pvga1a_graphics_regs.v",
+      "sha256": "c8047a46c9534dd1e33495255b799e61cb1177ee0c5da44676d5a8b4c39d1f0f",
+      "modified": false
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pvga1a_paradise_address.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pvga1a_paradise_address.v",
+      "sha256": "be5a3d2cb2fad14c16b7fada9ac465a5107697be19943a0c4b9e6e96a8ee3904",
+      "modified": true,
+      "source_sha256": "45187755ece6eddce1820f4d48b77aec9d236239d5b92cc1a0be871770e3b3b5",
+      "upstream_copy": "vendor/PVGA1A/upstream/pvga1a_paradise_address.v.txt",
+      "changes": "Honor seven PR0A/B bits as drawn in WD19-85; preserve provisional flag and7-bit modular sum, allow transactions."
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pvga1a_paradise_cpu_decode.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pvga1a_paradise_cpu_decode.v",
+      "sha256": "aa2fe8ca7284404d16127519024f181dcda39e6005ecff659075ebbe0b9cd77d",
+      "modified": true,
+      "source_sha256": "2162d3c10bbfbdaebd76145b40923f7ed23bc53db714d9babcd0323339b39250",
+      "upstream_copy": "vendor/PVGA1A/upstream/pvga1a_paradise_cpu_decode.v.txt",
+      "changes": "Permit programmable PR1 addressing with physical256KiB address truncation; no extra installed VRAM or synthetic BIOS response."
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pvga1a_paradise_crtc_regs.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pvga1a_paradise_crtc_regs.v",
+      "sha256": "078a0840fa349a84ce175540d24dba22bef3cef0eaba6a105b66cd9fd74aad25",
+      "modified": false
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pvga1a_paradise_graphics_regs.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pvga1a_paradise_graphics_regs.v",
+      "sha256": "923eab0bb99507c619429177208ce0040282a8602411e96e2a22006665cccfe0",
+      "modified": true,
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "before_sha256": "c4ee9decce478f625689d032589184dfadc2b59cac7e4e74614e61af56c91828",
+          "before_preserved_as": "docs/history/pop-video-20261103-before/vendor/PVGA1A/rtl/profile256/pvga1a_paradise_graphics_regs.v",
+          "derivation": "Separate PR reads from write key; thread decoded switch status; PC2086 defaults auto colour/mono. See docs/pop-video-origin-20261103.json."
+        },
+        {
+          "date": "2026-11-03",
+          "derivation": "Match static option straps at FPGA power-up and reset, retaining generic sampled-reset interface. Eliminates invisible initial transition and oneFF; no post-reset guest behavior change.",
+          "intermediate_source_snapshot": "Initial failed fit/source and session before-static-init snapshots retained."
+        }
+      ]
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pvga1a_paradise_ma.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pvga1a_paradise_ma.v",
+      "sha256": "8c7ca0f85b30f04c05ca81aaf73437319bd0f28e8c52bd3bcdac5fc9f65886ae",
+      "modified": false
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pvga1a_paradise_ma_vce.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pvga1a_paradise_ma_vce.v",
+      "sha256": "668c2ac8173b7c981e32a0896932e6730f62d3ed662e3cb5e2f225c2157500dc",
+      "modified": false
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pvga1a_paradise_misc_output.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pvga1a_paradise_misc_output.v",
+      "sha256": "d50c01036176884a16b96d7d58deee8a168ea24a53c9ffeaca06ca3778edc2f4",
+      "modified": false
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pvga1a_paradise_scan_values_vce.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pvga1a_paradise_scan_values_vce.v",
+      "sha256": "dc5b49b3af4e9f70c538b21bb464d6f9351cc1a8f1603d2c3edb09fbb809113b",
+      "modified": false
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pvga1a_planar_datapath.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pvga1a_planar_datapath.v",
+      "sha256": "f07abf015f47a3c2b31fc807e8f9af43580ba3e0a478666113f28feb70369fe3",
+      "modified": false
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pvga1a_retrace_delay_vce.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pvga1a_retrace_delay_vce.v",
+      "sha256": "179ebaf408b1635c4f018d8edb68efc49276902e28e76d2f4ed39fd806ddc921",
+      "modified": false
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pvga1a_sequencer_regs.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pvga1a_sequencer_regs.v",
+      "sha256": "53834bda6e9137a31eb7b7fdc3dc2b465a637f9fe86d1a051938b9e17251c37e",
+      "modified": false
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pvga1a_text_panning_vce.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pvga1a_text_panning_vce.v",
+      "sha256": "6a1c06b6de06fe210369ae0d2da5b2d8db6616ca1d9cf841d52b0e22d63fd1fe",
+      "modified": true,
+      "derivation_history": [
+        {
+          "date": "2026-11-02",
+          "previous_derivative_sha256": "42d67222310c52e4fc2e870a0fa8c9e9331793e30345bba49771a363b3fb84d6",
+          "note": "Owner-authorized dummy-port profile or behavior-preserving area restructuring; exact baseline/test snapshots retained."
+        },
+        {
+          "date": "2026-11-02",
+          "previous_derivative_sha256": "3ac4f2c8fd3073b8a21b38ce560d94d30a8565276fd6216f21d0c057a2734f37",
+          "note": "Visibility ring usesN+1cells and readnext/writecurrent: no address collision, no mixed-portRDW assumption; preserve originalN-enable latency. Selected startup qualification tested against exact FF baseline."
+        }
+      ],
+      "area_provenance": "vendor/PVGA1A/AREA-ORIGIN-20261102.json"
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pvga1a_text_phase_vce.v",
+      "path": "vendor/PVGA1A/rtl/profile256/pvga1a_text_phase_vce.v",
+      "sha256": "f3cf7e9196ca3b815c36c9ee380759cebd6eadba456c2b6b62624d1e2df27141",
+      "modified": false
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/vga_palette_ram.v",
+      "path": "vendor/PVGA1A/rtl/profile256/vga_palette_ram.v",
+      "sha256": "d3d541ee09aa7158c74c61cf2e3d5c96566cf9f11224af218ddf99069ed38df8",
+      "modified": false
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/vga_ramdac.v",
+      "path": "vendor/PVGA1A/rtl/profile256/vga_ramdac.v",
+      "sha256": "6b640afa8e06cee951c019eb47ad4585afa011fbf31ca39f9079839202273df1",
+      "modified": false
+    },
+    {
+      "source": "vendor/pc1512-vdu/rtl/memory/pc1512_sdram_engine.sv",
+      "source_revision": "9bbf176eda0cf2b58d8260f7797aef00df3c097f",
+      "path": "vendor/memory/pc1512_sdram_engine.sv",
+      "sha256": "1987c3dd7178bc26af9efab79e8aa795a28276a2baf65a830a6f7aa9a128db75",
+      "modified": true,
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "before_sha256": "5a3b27841c64920929e22d9eff1b82a1a6552da2390be800212cdc31b5785056",
+          "previous_source_preserved_as": "vendor/memory/history/pc1512_sdram_engine-before-vga-20261103.sv.txt",
+          "derivation": "Optional PC2086 scan-only open-row reads, no data cache, precharge before non-scan/row-change/refresh; default closed-page retained."
+        },
+        {
+          "date": "2026-11-03",
+          "before_sha256": "5daf9337bf4fd9240f3686210946e5f763e01744379f0e34b2c7b3209939e256",
+          "previous_source_preserved_as": "vendor/memory/history/pc1512_sdram_engine-open-row-trial-20261103.sv.txt",
+          "derivation": "Open-row trial discarded. Selected coherent display-only aligned16-byte prefetch: four real BL2 reads, invalidate on every write. CPU read masks explicitly bypass cache; closed-page/default profile retained."
+        },
+        {
+          "date": "2026-11-03",
+          "before_sha256": "9dfec1cf6065e7d5c310f0ee872cd8e21a19b29bfd448280087bebfb8d2b5e38",
+          "derivation": "Selected native16-byte display response, four real pipelinedBL2 READs, no cached reuse.32bit CPU/loader ABI retained. Prior open-row/prefetch/fastscan trials rejected and preserved in build snapshots."
+        },
+        {
+          "date": "2026-11-04",
+          "before_sha256": "d2830278b269debce585670c5b3d5fbcb6fb3a26de6894ac08bae91106e6f42f",
+          "before_preserved_as": "docs/history/io-timing-20261104-before/vendor/memory/pc1512_sdram_engine.sv",
+          "derivation": "Parallel SDRAM decode, same-cycle registered OE with asynchronous cold disable; explicit synchronizer attributes; narrow protocol-qualified CDC/max-skew/reset/CS-start budgets; chip-select-only SPI ownership, real loader/guest ready gates retained. See docs/io-timing-20261104.md."
+        }
+      ]
+    },
+    {
+      "source_repository": "PVGA1A",
+      "source_revision": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+      "source": "rtl/profile256/pcs86_mister_video.v",
+      "source_sha256": "be3b79a840bd2f23dcdedbb6b19d8b21c5b881624273c3a6a7bee0c028324c5f",
+      "path": "rtl/pc2086_pvga_core.sv",
+      "sha256": "53bc5a351a0b6f186f603109614527d643c3523607d9c1173f9177803b3734e6",
+      "modified": true,
+      "changes": "Module rename and two read-only register-state outputs; source comments and licensing status retained. Later adaptations: native IO/open-bus/status glue, sparse addressing and BIOS-visible aliases retained from POST work. 2026-11-02: opt in TEXT_MDA for existing attribute pipeline. Prior description covered initial extraction only.",
+      "upstream_copy": "vendor/PVGA1A/rtl/profile256/pcs86_mister_video.v",
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "before_sha256": "fa9d6bffd187044fc68dd674be8b4ba2a33f4ef9b389f3b8b4583db88da4feef",
+          "previous_source_preserved_as": "docs/history/vga-20261103-before-pc2086_pvga_core.sv.txt",
+          "derivation": "Remove global pixel/vertical divide from supported VGA consumer; PR2 special horizontal-counter behavior remains unqualified."
+        },
+        {
+          "date": "2026-11-03",
+          "before_sha256": "5a90510c7e49f0cd80fcc61e7a03b518605674b6ab4eaa984b20e369f2feec47",
+          "before_preserved_as": "docs/history/pvga-area-20261103-before/rtl/pc2086_pvga_core.sv",
+          "derivation": "Area transformation inventoried in docs/pvga-area-origin-20261103.json; no original ROM change"
+        },
+        {
+          "date": "2026-11-03",
+          "before_sha256": "0fd37975299a1daf8eacde33c27c1148452dad394ffc23280c1ce6db3ab6e32f",
+          "before_preserved_as": "docs/history/pop-video-20261103-before/rtl/pc2086_pvga_core.sv",
+          "derivation": "Separate PR reads from write key; thread decoded switch status; PC2086 defaults auto colour/mono. See docs/pop-video-origin-20261103.json."
+        }
+      ]
+    },
+    {
+      "path": "platform/sidi/pc1512_sdram_phy.sv",
+      "sha256": "82790b9216aa39cfb96b463922a24075760985d43c2df0b9829fe74a803600b0",
+      "source_repository": "PC2086 SiDi authored integration / pinned platform adapters",
+      "modified": true,
+      "provenance": "vendor/sidi/ORIGIN.json",
+      "notes": "Per-file licenses retained; authored glue MIT. No firmware embedded. Integration baseline, not optimized or physical qualification."
+    },
+    {
+      "path": "platform/sidi/pc2086_keyboard_8049.sv",
+      "sha256": "2d7f6c56ca7347f4815d412ec29f4472d555a597f1ce577fff4210760dbdf0b7",
+      "source_repository": "PC2086 SiDi authored integration / pinned platform adapters",
+      "modified": true,
+      "provenance": "vendor/sidi/ORIGIN.json",
+      "notes": "2026-11-02: separate unreset RAM payload from resettable control/validity. Cycle comparisons and full platform fixture pass; no guest timing/function change.",
+      "derivation_history": [
+        {
+          "date": "2026-11-05",
+          "before_sha256": "212652dd70a2729a3d4575c930eeaf816e2524a8d7a99a910916a3d03bbc22b4",
+          "before_preserved_as": "docs/history/bram-20261105-before/platform/sidi/pc2086_keyboard_8049.sv",
+          "derivation": "Single program-word synchronous read shared between halted MCU and host loader. Immediate response uses program_q then retained host_read_q; one-edge internal handoff preserves ready/valid/data/latencies,including run-rise underheldresponse. ROMbytes/CPUclock/RC/reset/keys unchanged. Keyboard5to3M9K,fullcore43to41. See bram-compaction-20261105."
+        }
+      ]
+    },
+    {
+      "path": "platform/sidi/pc2086_matrix_input.sv",
+      "sha256": "b461741032bb56e11074aae1e9457c72c37edc4b4c4eddf11a2e651a74c8441a",
+      "source_repository": "PC2086 SiDi authored integration / pinned platform adapters",
+      "modified": true,
+      "provenance": "vendor/sidi/ORIGIN.json",
+      "notes": "Per-file licenses retained; authored glue MIT. No firmware embedded. Integration baseline, not optimized or physical qualification."
+    },
+    {
+      "path": "platform/sidi/pc2086_mist_spi.sv",
+      "sha256": "87b74c0802c5b92a1cd16245c7d57c3e198a653e1d3d3baa6b33e3e775142065",
+      "source_repository": "PC2086 SiDi authored integration / pinned platform adapters",
+      "modified": true,
+      "provenance": "vendor/sidi/ORIGIN.json",
+      "notes": "Per-file licenses retained; authored glue MIT. No firmware embedded. Integration baseline, not optimized or physical qualification.",
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "previous_derivative_sha256": "50448dcc371db4dcbf85af3b82fc64c7de70f093f4b03dca6dfc021c5e6dd9fc",
+          "derivation": "WD1004A experimental card, ROM window, DMA3/IRQ5 and optional ARM/SD transport; exact before sources in docs/history/wd-20261103-before. No CPU/ROM patch or new function removal."
+        }
+      ]
+    },
+    {
+      "path": "platform/sidi/pc2086_mouse_input.sv",
+      "sha256": "3331616d3395be134edd8c8d2f6d27e6796301cf4317b995057b29740ad63e6d",
+      "source_repository": "PC2086 SiDi authored integration / pinned platform adapters",
+      "modified": true,
+      "provenance": "vendor/sidi/ORIGIN.json",
+      "notes": "Per-file licenses retained; authored glue MIT. No firmware embedded. Integration baseline, not optimized or physical qualification."
+    },
+    {
+      "path": "platform/sidi/pc2086_sidi_manager.sv",
+      "sha256": "8f73c9d6f986e767fbbf67c06c718c2c3afcb02e3b597668b7ac440c9b25e5eb",
+      "source_repository": "PC2086 SiDi authored integration / pinned platform adapters",
+      "modified": true,
+      "provenance": "vendor/sidi/ORIGIN.json",
+      "notes": "Per-file licenses retained; authored glue MIT. No firmware embedded. Integration baseline, not optimized or physical qualification.",
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "previous_derivative_sha256": "f040a19a6b7fef8b46c08fb812367bcb30226dae993ddc6ef428cb750013d971",
+          "derivation": "WD1004A experimental card, ROM window, DMA3/IRQ5 and optional ARM/SD transport; exact before sources in docs/history/wd-20261103-before. No CPU/ROM patch or new function removal."
+        },
+        {
+          "date": "2026-11-03",
+          "before_sha256": "9793041f19592d1b1683f32882293006df43c3e69fb13d9ee2051a6bfbf08488",
+          "sha256": "8f73c9d6f986e767fbbf67c06c718c2c3afcb02e3b597668b7ac440c9b25e5eb",
+          "before_preserved_as": "docs/history/multi-area-20261103-before/platform/sidi/pc2086_sidi_manager.sv",
+          "derivation": "Replace64bit image size with exact per-byte zero/floppy/HD predicates, preserving every byte and partial frames. Store accepted cache tags/pending LBA in16bits; retain full32bit range rejection and32bit ARM LBA output. Existing fixed allowed images/geometries unchanged.",
+          "evidence": "docs/multi-area-20261103.md"
+        }
+      ]
+    },
+    {
+      "path": "platform/sidi/pc2086_sidi_osd.sv",
+      "sha256": "8900f7cf7dd73c6d9312b90c27e631160a8ce933c709da912ef97c04ef08f660",
+      "source_repository": "PC2086 SiDi authored integration / pinned platform adapters",
+      "modified": true,
+      "provenance": "vendor/sidi/ORIGIN.json",
+      "notes": "2026-11-02: separate unreset RAM payload from resettable control/validity. Cycle comparisons and full platform fixture pass; no guest timing/function change."
+    },
+    {
+      "path": "platform/sidi/pc2086_sidi_platform.sv",
+      "sha256": "e397d841a1556eab20eb4bd95badfe93531a296d8db3f5cdef04fa54bf8377db",
+      "source_repository": "PC2086 SiDi authored integration / pinned platform adapters",
+      "modified": true,
+      "provenance": "vendor/sidi/ORIGIN.json",
+      "notes": "Per-file licenses retained; authored glue MIT. No firmware embedded. Integration baseline, not optimized or physical qualification.",
+      "derivation_history": [
+        {
+          "date": "2026-11-02",
+          "previous_derivative_sha256": "6687c41fe6343086471768af4ca24f850e53af6efcec248178b7dcd1a5c566fe",
+          "note": "Owner-authorized dummy-port profile or behavior-preserving area restructuring; exact baseline/test snapshots retained."
+        },
+        {
+          "date": "2026-11-03",
+          "previous_derivative_sha256": "db894adcbcb5f947759022a1eb57a00de8eefed83edaa5040483a60d31bad5a2",
+          "derivation": "WD1004A experimental card, ROM window, DMA3/IRQ5 and optional ARM/SD transport; exact before sources in docs/history/wd-20261103-before. No CPU/ROM patch or new function removal."
+        },
+        {
+          "date": "2026-11-03",
+          "before_sha256": "4554dbc1cb7b7a7ae5a8642439d08ba8dad591d40e55ef4d89feb317eebd3986",
+          "before_preserved_as": "docs/history/adlib-isa-20261103-before/platform/sidi/pc2086_sidi_platform.sv",
+          "derivation": "Owner-requested optional AdLib guest-bus and physical FM/speaker DAC integration; original WD/video/CPU logic and ROM bytes retained."
+        }
+      ]
+    },
+    {
+      "path": "platform/sidi/pc2086_spi_rx_clock.sv",
+      "sha256": "bfbbeca0c16afd36e2295a5aa4f1dc56891a6e23bbb58b1e42fa47ef443a2207",
+      "source_repository": "PC2086 SiDi authored integration / pinned platform adapters",
+      "modified": true,
+      "provenance": "vendor/sidi/ORIGIN.json",
+      "notes": "Per-file licenses retained; authored glue MIT. No firmware embedded. Integration baseline, not optimized or physical qualification."
+    },
+    {
+      "path": "boards/sidi/rtl/pc2086_sidi_pll.sv",
+      "sha256": "31f525dcb43554e4963f12733f748f38dd23d87a35103ce5ba1c40418e060013",
+      "source_repository": "PC2086 SiDi authored integration / pinned platform adapters",
+      "modified": true,
+      "provenance": "vendor/sidi/ORIGIN.json",
+      "notes": "Per-file licenses retained; authored glue MIT. No firmware embedded. Integration baseline, not optimized or physical qualification.",
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "before_sha256": "ef74bcd161142b2ee2c58706c2de6449c12c7ceca9c33e20b957cc5eb42bf7d3",
+          "previous_source_preserved_as": "docs/history/vga-20261103-before-pc2086_sidi_pll.sv.txt",
+          "derivation": "28.32MHz video output M236/N5/C45; CPU8MHz and service48MHz unchanged."
+        }
+      ]
+    },
+    {
+      "path": "boards/sidi/rtl/pc2086_sidi_top.sv",
+      "sha256": "1bf9cb62cce4ee0b7f194391c7d15ea5c085db9ef4889ccb39f433e27f5136ca",
+      "source_repository": "PC2086 SiDi authored integration / pinned platform adapters",
+      "modified": true,
+      "provenance": "vendor/sidi/ORIGIN.json",
+      "notes": "Per-file licenses retained; authored glue MIT. No firmware embedded. Integration baseline, not optimized or physical qualification.",
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "previous_derivative_sha256": "25ff07d0c54fa0faaddc8dd32f0d3e32ddad0a1c4ccc46cd9f1889229c4feb57",
+          "derivation": "WD1004A experimental card, ROM window, DMA3/IRQ5 and optional ARM/SD transport; exact before sources in docs/history/wd-20261103-before. No CPU/ROM patch or new function removal."
+        },
+        {
+          "date": "2026-11-03",
+          "before_sha256": "0f8025a5f36b64d3ec10cd6995f7ff163b99cec1f72fec0a30e9844fd2c11a79",
+          "before_preserved_as": "docs/history/adlib-isa-20261103-before/boards/sidi/rtl/pc2086_sidi_top.sv",
+          "derivation": "Owner-requested optional AdLib guest-bus and physical FM/speaker DAC integration; original WD/video/CPU logic and ROM bytes retained."
+        },
+        {
+          "date": "2026-11-04",
+          "before_sha256": "a210a1f3ca5add29ef8b45db2d25dcaa93101ea2aceae552a610ed1643d72d41",
+          "before_preserved_as": "docs/history/timing-20261104-before/boards/sidi/rtl/pc2086_sidi_top.sv",
+          "derivation": "WD14bit track captured in existing EXEC/CHS advance, DSP mapping; exact RTC hour decode/encoding; asynchronous local reset with synchronous domain release and synchronized LED. See docs/timing-20261104.md."
+        },
+        {
+          "date": "2026-11-04",
+          "before_sha256": "323b8ab6b6b97b8c91748abc1c7c36df2d5fe6931b5671b1c826955a16dd1728",
+          "before_preserved_as": "docs/history/io-timing-20261104-before/boards/sidi/rtl/pc2086_sidi_top.sv",
+          "derivation": "Parallel SDRAM decode, same-cycle registered OE with asynchronous cold disable; explicit synchronizer attributes; narrow protocol-qualified CDC/max-skew/reset/CS-start budgets; chip-select-only SPI ownership, real loader/guest ready gates retained. See docs/io-timing-20261104.md."
+        }
+      ]
+    },
+    {
+      "path": "vendor/t48/t48_core.v",
+      "sha256": "bb32c3a28cdd7e199728e8ab3499be0c109d7e0639ea7c7ed3c88d341371d369",
+      "source_repository": "devsaurus/t48",
+      "modified": true,
+      "provenance": "vendor/t48/ORIGIN.json",
+      "notes": "Per-file licenses retained; authored glue MIT. No firmware embedded. Integration baseline, not optimized or physical qualification."
+    },
+    {
+      "path": "rtl/pc2086_uart_dummy.sv",
+      "sha256": "f826e7cbf089bbc5dadadc898fd8ad93bb8be26b7e158aad8fd7c6796a941e44",
+      "modified": true,
+      "source_repository": "PC2086 authored owner-authorized reduced profile",
+      "license": "MIT",
+      "notes": "Deliberate dummy: no external serial orIRQ; register/ID storage and immediate internal loopback. Not exactINS8250."
+    },
+    {
+      "path": "rtl/pc2086_wd1004a.sv",
+      "sha256": "affe5136d6b9ccea458e69a557f66431f0b233c26202f7f7fea8be1d13fc4d9c",
+      "source_repository": "Independently authored PC2086 FPGA WD logical-sector model",
+      "license": "MIT",
+      "modified": true,
+      "provenance": "docs/pvga-area-origin-20261103.json",
+      "notes": "E4 functional self-tests implemented and originalROM discovers one HD from cold-reset lab BIOS. 07/0D/E5/E6,physicalECC,badtrack/flux/timing qualification remain pending.",
+      "derivation_history": [
+        {
+          "date": "2026-11-03",
+          "previous_derivative_sha256": "1bb92003fc993c12d8808668b9ec1c50a4d39640b71a0a61def182c36e11a899",
+          "before_preserved_as": "docs/history/wd-e4-20261103-before/rtl/pc2086_wd1004a.sv",
+          "derivation": "Real functional-model E4 selftests: shared command control-store checksum,100byte command/scratchRAM,actual task counters,9pass512byteRAM and CRC56 known-answer/feedback tests. INIT configures absentdrive without declaring it ready. Original WD BIOS unchanged; internal hardware/firmware equivalence not certified."
+        },
+        {
+          "date": "2026-11-03",
+          "before_sha256": "3c760000fe6f16ae78585599e8eb56dce5885f0594f503756b0ab1759b63dfd0",
+          "before_preserved_as": "docs/history/pvga-area-20261103-before/rtl/pc2086_wd1004a.sv",
+          "derivation": "Area transformation inventoried in docs/pvga-area-origin-20261103.json; no original ROM change"
+        },
+        {
+          "date": "2026-11-04",
+          "before_sha256": "ebce29e9a45048e68a1bc8bb2d806de29ee24a63757d469ca68437322a4f55fd",
+          "before_preserved_as": "docs/history/timing-20261104-before/rtl/pc2086_wd1004a.sv",
+          "derivation": "WD14bit track captured in existing EXEC/CHS advance, DSP mapping; exact RTC hour decode/encoding; asynchronous local reset with synchronous domain release and synchronized LED. See docs/timing-20261104.md."
+        }
+      ]
+    },
+    {
+      "path": "rtl/pc2086_pvga_raster.sv",
+      "sha256": "d425c8cef83221bdc86fa5862bc13249cd44b6b47294d70151a1aae87e28111a",
+      "source_repository": "PC2086 local selected-raster derivative of retained PVGA1A consumers",
+      "modified": true,
+      "provenance": "docs/pvga-area-origin-20261103.json",
+      "license": "GPL-3.0-or-later notice on new glue; inherited file statuses unchanged"
+    },
+    {
+      "path": "rtl/pc2086_native.sv",
+      "source": "rtl/pc2086_native.sv",
+      "sha256": "bba3497c92e5eacc2d06b7241925722f24f8989424c379af4dab1e2edf141893",
+      "modified": true,
+      "before_sha256": "a38b3a5197e182662b105fea68442975eee3dd1602746a683da05be1a266e2ae",
+      "before_preserved_as": "docs/history/adlib-isa-20261103-before/rtl/pc2086_native.sv"
+    },
+    {
+      "path": "rtl/pc2086_sdram_system.sv",
+      "source": "rtl/pc2086_sdram_system.sv",
+      "sha256": "41ee94c8e80128809781253eff8c84ba7ef57cea7dbf9a48e4a3b902c35461cf",
+      "modified": true,
+      "before_sha256": "d2a3a77ff7ad1825b5adbd6582a0127c84d7a7be12ad7c0dff743706964d3af1",
+      "before_preserved_as": "docs/history/adlib-isa-20261103-before/rtl/pc2086_sdram_system.sv"
+    },
+    {
+      "path": "rtl/pc2086_system.sv",
+      "source": "rtl/pc2086_system.sv",
+      "sha256": "01d6889f56d36faf38a803a0e7586a193c6c3be9a524a6714ef45a7d9a8074ee",
+      "modified": true,
+      "before_sha256": "b231bf1a51decab1e537e7fa54035febd33032775cd53ecf11d31fb7a0474fbd",
+      "before_preserved_as": "docs/history/adlib-isa-20261103-before/rtl/pc2086_system.sv"
+    },
+    {
+      "path": "tools/build_sidi.py",
+      "source": "tools/build_sidi.py",
+      "sha256": "22d3f5a510578fa6ea1a5fd99df2e5fad6165652c78df82189ea13b96858e88c",
+      "modified": true,
+      "before_sha256": "846e5ada1f853cdb4d5621a72bd4d5360c02b14596566c160f6f374e6b561b28",
+      "before_preserved_as": "docs/history/adlib-isa-20261103-before/tools/build_sidi.py",
+      "derivation_history": [
+        {
+          "date": "2026-11-04",
+          "before_sha256": "9e1353d315cb954bc66d04129ec327498a4e69ac6912dd7ece2a4fab296c2fca",
+          "before_preserved_as": "docs/history/io-timing-20261104-before/tools/build_sidi.py",
+          "derivation": "Parallel SDRAM decode, same-cycle registered OE with asynchronous cold disable; explicit synchronizer attributes; narrow protocol-qualified CDC/max-skew/reset/CS-start budgets; chip-select-only SPI ownership, real loader/guest ready gates retained. See docs/io-timing-20261104.md."
+        }
+      ]
+    },
+    {
+      "path": "sim/pc2086_fdc_platform_tb.sv",
+      "source": "sim/pc2086_fdc_platform_tb.sv",
+      "sha256": "f3c4046921dedc1c37c8d35e58c91555c7d977c57498a3f48cc7e4e9b562f22c",
+      "modified": true,
+      "before_sha256": "2d3a8f652fd57f64ebe6ec1e6fa0930a8ed45fec7faf8e716f924f5494c92ef3",
+      "before_preserved_as": "docs/history/adlib-isa-20261103-before/sim/pc2086_fdc_platform_tb.sv"
+    },
+    {
+      "path": "sim/pvga_modes/pc2086_video_rom_sidi_tb.sv",
+      "source": "sim/pvga_modes/pc2086_video_rom_sidi_tb.sv",
+      "sha256": "5cd14de9adce0225eaa10312fe9962416d99269c35a4b5865e170cd3d1f94129",
+      "modified": true,
+      "before_sha256": "d662c6ac52d83600225c16c26e5268743fb4b2c1fda1b51b1deb5ebca2abb741",
+      "before_preserved_as": "docs/history/adlib-isa-20261103-before/sim/pvga_modes/pc2086_video_rom_sidi_tb.sv"
+    },
+    {
+      "path": "sim/pc2086_fdc_video_tb.sv",
+      "source": "sim/pc2086_fdc_video_tb.sv",
+      "sha256": "78b292275299a902ca74da92fb38de8f2d776aee61462053def1e8019926f214",
+      "modified": true,
+      "before_sha256": "b820d45ed7ed8b4aa85b2649283f8c23a1a8adfd0422a58e441a19a4aa9339df",
+      "before_preserved_as": "docs/history/adlib-isa-20261103-before/sim/pc2086_fdc_video_tb.sv"
+    },
+    {
+      "path": "sim/pc2086_topbench_tb.sv",
+      "source": "sim/pc2086_topbench_tb.sv",
+      "sha256": "1e3c95b06f96288f956b82346568b5a431101f6306eb894c7e7eeb39d52de19e",
+      "modified": true,
+      "before_sha256": "f126ae75212b43511a3bb224a769179552bad279e420e346bd0895b9adcea10a",
+      "before_preserved_as": "docs/history/adlib-isa-20261103-before/sim/pc2086_topbench_tb.sv"
+    },
+    {
+      "path": "sim/pc2086_platform_tb.sv",
+      "source": "sim/pc2086_platform_tb.sv",
+      "sha256": "4f0747d79976f5e52b0486fcf25486d2b473d86658ccb0aa1738f1f4af23be8a",
+      "modified": true,
+      "before_sha256": "e81223ef1e387df266543b9b181592db094de8e75e43bee81ef4fa28f65bf67a",
+      "before_preserved_as": "docs/history/adlib-isa-20261103-before/sim/pc2086_platform_tb.sv"
+    },
+    {
+      "path": "adlib/adlib_probe.sv",
+      "source": "Retained PC1640/JTOPL snapshot; see adlib/ORIGIN.json",
+      "sha256": "794a7e510a8ff72ff7ae092be1bbad16efec1d93de2c02ea6341c24e00ad1b15",
+      "modified": false,
+      "license": "MIT",
+      "component_commit": "PC1640 snapshot base af32812073374197181c52f01ccbac8b8b4cc2e8; pinned byte hashes",
+      "origin": "adlib/ORIGIN.json"
+    },
+    {
+      "path": "adlib/ORIGIN.json",
+      "source": "Retained PC1640/JTOPL snapshot; see adlib/ORIGIN.json",
+      "sha256": "b8616f14c65ec73c157516da8f0e2954ff9c10b117759b7d136e9a72a2ea5750",
+      "modified": false,
+      "license": "Retained project/source metadata",
+      "component_commit": "PC1640 snapshot base af32812073374197181c52f01ccbac8b8b4cc2e8; pinned byte hashes",
+      "origin": "adlib/ORIGIN.json"
+    },
+    {
+      "path": "adlib/pc1640_adlib.sv",
+      "source": "Retained PC1640/JTOPL snapshot; see adlib/ORIGIN.json",
+      "sha256": "a651a238ff7c7749f73407eb2ad1511e2c094754f07678b8c7f871044552c19c",
+      "modified": false,
+      "license": "GPL-3.0-or-later",
+      "component_commit": "PC1640 snapshot base af32812073374197181c52f01ccbac8b8b4cc2e8; pinned byte hashes",
+      "origin": "adlib/ORIGIN.json"
+    },
+    {
+      "path": "adlib/pc1640_audio_mix.sv",
+      "source": "Retained PC1640/JTOPL snapshot; see adlib/ORIGIN.json",
+      "sha256": "d03ec5e999761a7676f433192350fb19187c1c5984700da85f5af9f33c16914b",
+      "modified": false,
+      "license": "MIT",
+      "component_commit": "PC1640 snapshot base af32812073374197181c52f01ccbac8b8b4cc2e8; pinned byte hashes",
+      "origin": "adlib/ORIGIN.json"
+    },
+    {
+      "path": "adlib/vendor/jtopl/LICENSE",
+      "source": "Retained PC1640/JTOPL snapshot; see adlib/ORIGIN.json",
+      "sha256": "230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809",
+      "modified": false,
+      "license": "GPL-3.0-or-later",
+      "component_commit": "7ac0c819ad274e208206f2acccbbde80aa06ed1a",
+      "origin": "adlib/ORIGIN.json"
+    },
+    {
+      "path": "adlib/vendor/jtopl/README.md",
+      "source": "Retained PC1640/JTOPL snapshot; see adlib/ORIGIN.json",
+      "sha256": "04c2a5b15f04f9c1301068590da1507b72070a54f608a8e969c2a22323d978c3",
+      "modified": false,
+      "license": "Retained project/source metadata",
+      "component_commit": "7ac0c819ad274e208206f2acccbbde80aa06ed1a",
+      "origin": "adlib/ORIGIN.json"
+    },
+    {
+      "path": "adlib/vendor/jtopl/hdl/jtopl.v",
+      "source": "Retained PC1640/JTOPL snapshot; see adlib/ORIGIN.json",
+      "sha256": "9b4e58c0f06b4d6160ab774a075fa656635b0e7e53e2fc7895c9c12f63f97569",
+      "modified": false,
+      "license": "GPL-3.0-or-later",
+      "component_commit": "7ac0c819ad274e208206f2acccbbde80aa06ed1a",
+      "origin": "adlib/ORIGIN.json"
+    },
+    {
+      "path": "adlib/vendor/jtopl/hdl/jtopl2.v",
+      "source": "Retained PC1640/JTOPL snapshot; see adlib/ORIGIN.json",
+      "sha256": "6a71a7e61c4d5aae2eb733b0adff038f29df349352d5177cf71c1f1bb572da50",
+      "modified": false,
+      "license": "GPL-3.0-or-later",
+      "component_commit": "7ac0c819ad274e208206f2acccbbde80aa06ed1a",
+      "origin": "adlib/ORIGIN.json"
+    },
+    {
+      "path": "adlib/vendor/jtopl/hdl/jtopl_acc.v",
+      "source": "Retained PC1640/JTOPL snapshot; see adlib/ORIGIN.json",
+      "sha256": "baa6f92f1b767c425f82dba54e1871bc537e159e69a86c9ceb01c05c8bb6d703",
+      "modified": false,
+      "license": "GPL-3.0-or-later",
+      "component_commit": "7ac0c819ad274e208206f2acccbbde80aa06ed1a",
+      "origin": "adlib/ORIGIN.json"
+    },
+    {
+      "path": "adlib/vendor/jtopl/hdl/jtopl_csr.v",
+      "source": "Retained PC1640/JTOPL snapshot; see adlib/ORIGIN.json",
+      "sha256": "478b319ec670e63d1d24ef49689906974ccead378444b970aec55691570869b1",
+      "modified": false,
+      "license": "GPL-3.0-or-later",
+      "component_commit": "7ac0c819ad274e208206f2acccbbde80aa06ed1a",
+      "origin": "adlib/ORIGIN.json"
+    },
+    {
+      "path": "adlib/vendor/jtopl/hdl/jtopl_div.v",
+      "source": "Retained PC1640/JTOPL snapshot; see adlib/ORIGIN.json",
+      "sha256": "934f6c653bc38835b43ded25c4c25043bdfcce8e0a591d5e94c1ab0346122fa4",
+      "modified": false,
+      "license": "GPL-3.0-or-later",
+      "component_commit": "7ac0c819ad274e208206f2acccbbde80aa06ed1a",
+      "origin": "adlib/ORIGIN.json"
+    },
+    {
+      "path": "adlib/vendor/jtopl/hdl/jtopl_eg.v",
+      "source": "Retained PC1640/JTOPL snapshot; see adlib/ORIGIN.json",
+      "sha256": "c467563605ad21760e8f0d4616b07384a273bcbb47a1262b25ef3f54176ef69c",
+      "modified": false,
+      "license": "GPL-3.0-or-later",
+      "component_commit": "7ac0c819ad274e208206f2acccbbde80aa06ed1a",
+      "origin": "adlib/ORIGIN.json"
+    },
+    {
+      "path": "adlib/vendor/jtopl/hdl/jtopl_eg_cnt.v",
+      "source": "Retained PC1640/JTOPL snapshot; see adlib/ORIGIN.json",
+      "sha256": "929a5e6ef0570ff9af7346f1abb9f75e04be29f8a1c85b4202a47e975ee98d25",
+      "modified": false,
+      "license": "GPL-3.0-or-later",
+      "component_commit": "7ac0c819ad274e208206f2acccbbde80aa06ed1a",
+      "origin": "adlib/ORIGIN.json"
+    },
+    {
+      "path": "adlib/vendor/jtopl/hdl/jtopl_eg_comb.v",
+      "source": "Retained PC1640/JTOPL snapshot; see adlib/ORIGIN.json",
+      "sha256": "1c2b4d698b2c25b76b13e545623bb31c8a2b7752e821cd121e3958aa585e21da",
+      "modified": false,
+      "license": "GPL-3.0-or-later",
+      "component_commit": "7ac0c819ad274e208206f2acccbbde80aa06ed1a",
+      "origin": "adlib/ORIGIN.json"
+    },
+    {
+      "path": "adlib/vendor/jtopl/hdl/jtopl_eg_ctrl.v",
+      "source": "Retained PC1640/JTOPL snapshot; see adlib/ORIGIN.json",
+      "sha256": "342502fb6cbcf32831645e548cf3e41b54c7e8b215cbd8713778ebcde484d5a8",
+      "modified": false,
+      "license": "GPL-3.0-or-later",
+      "component_commit": "7ac0c819ad274e208206f2acccbbde80aa06ed1a",
+      "origin": "adlib/ORIGIN.json"
+    },
+    {
+      "path": "adlib/vendor/jtopl/hdl/jtopl_eg_final.v",
+      "source": "Retained PC1640/JTOPL snapshot; see adlib/ORIGIN.json",
+      "sha256": "558d4595bb321e586489439ca5204c3a0401b2f7b4573819c84948393a43e0ab",
+      "modified": false,
+      "license": "GPL-3.0-or-later",
+      "component_commit": "7ac0c819ad274e208206f2acccbbde80aa06ed1a",
+      "origin": "adlib/ORIGIN.json"
+    },
+    {
+      "path": "adlib/vendor/jtopl/hdl/jtopl_eg_pure.v",
+      "source": "Retained PC1640/JTOPL snapshot; see adlib/ORIGIN.json",
+      "sha256": "16eaa4a7dd982ba68b4e1fe8774c2fa6c658fda425e3f50154411c2c4df1d887",
+      "modified": false,
+      "license": "GPL-3.0-or-later",
+      "component_commit": "7ac0c819ad274e208206f2acccbbde80aa06ed1a",
+      "origin": "adlib/ORIGIN.json"
+    },
+    {
+      "path": "adlib/vendor/jtopl/hdl/jtopl_eg_step.v",
+      "source": "Retained PC1640/JTOPL snapshot; see adlib/ORIGIN.json",
+      "sha256": "fb1bf3d6cf8016ddefbf0ec40fc48f120fd71177d140a88ec11b851f555a0fad",
+      "modified": false,
+      "license": "GPL-3.0-or-later",
+      "component_commit": "7ac0c819ad274e208206f2acccbbde80aa06ed1a",
+      "origin": "adlib/ORIGIN.json"
+    },
+    {
+      "path": "adlib/vendor/jtopl/hdl/jtopl_exprom.v",
+      "source": "Retained PC1640/JTOPL snapshot; see adlib/ORIGIN.json",
+      "sha256": "5b6081366368eb1d5e9076aa7b2894357d912e2ecb5ef6879d21b15309aa8b26",
+      "modified": false,
+      "license": "GPL-3.0-or-later",
+      "component_commit": "7ac0c819ad274e208206f2acccbbde80aa06ed1a",
+      "origin": "adlib/ORIGIN.json"
+    },
+    {
+      "path": "adlib/vendor/jtopl/hdl/jtopl_lfo.v",
+      "source": "Retained PC1640/JTOPL snapshot; see adlib/ORIGIN.json",
+      "sha256": "47d025a7beb04e684a337005dd8c95e11e9f3d0cf19ea0bd171f5154a3a2d6de",
+      "modified": false,
+      "license": "GPL-3.0-or-later",
+      "component_commit": "7ac0c819ad274e208206f2acccbbde80aa06ed1a",
+      "origin": "adlib/ORIGIN.json"
+    },
+    {
+      "path": "adlib/vendor/jtopl/hdl/jtopl_logsin.v",
+      "source": "Retained PC1640/JTOPL snapshot; see adlib/ORIGIN.json",
+      "sha256": "3f134e5c456d7a6b8f9f31463921590aca297280f9ad37abc23bf50b070590b1",
+      "modified": false,
+      "license": "GPL-3.0-or-later",
+      "component_commit": "7ac0c819ad274e208206f2acccbbde80aa06ed1a",
+      "origin": "adlib/ORIGIN.json"
+    },
+    {
+      "path": "adlib/vendor/jtopl/hdl/jtopl_mmr.v",
+      "source": "Retained PC1640/JTOPL snapshot; see adlib/ORIGIN.json",
+      "sha256": "7fbd3290482fab064d6bae636f82224204cc06a443c900974044c96d63c05078",
+      "modified": false,
+      "license": "GPL-3.0-or-later",
+      "component_commit": "7ac0c819ad274e208206f2acccbbde80aa06ed1a",
+      "origin": "adlib/ORIGIN.json"
+    },
+    {
+      "path": "adlib/vendor/jtopl/hdl/jtopl_noise.v",
+      "source": "Retained PC1640/JTOPL snapshot; see adlib/ORIGIN.json",
+      "sha256": "66cb3d06933b355783cafb5ba570c39756423856388becbf7cd1b8a4384de33f",
+      "modified": false,
+      "license": "GPL-3.0-or-later",
+      "component_commit": "7ac0c819ad274e208206f2acccbbde80aa06ed1a",
+      "origin": "adlib/ORIGIN.json"
+    },
+    {
+      "path": "adlib/vendor/jtopl/hdl/jtopl_op.v",
+      "source": "Retained PC1640/JTOPL snapshot; see adlib/ORIGIN.json",
+      "sha256": "479bb71b733c99c2f38e451db5277faba1c5b83200d6f9d1bcbd11b95b25e9b8",
+      "modified": false,
+      "license": "GPL-3.0-or-later",
+      "component_commit": "7ac0c819ad274e208206f2acccbbde80aa06ed1a",
+      "origin": "adlib/ORIGIN.json"
+    },
+    {
+      "path": "adlib/vendor/jtopl/hdl/jtopl_pg.v",
+      "source": "Retained PC1640/JTOPL snapshot; see adlib/ORIGIN.json",
+      "sha256": "47a4901d5e78c06e54d47b17c54fadb7de4bfde2623e9e7e3b3a0efff9f00654",
+      "modified": false,
+      "license": "GPL-3.0-or-later",
+      "component_commit": "7ac0c819ad274e208206f2acccbbde80aa06ed1a",
+      "origin": "adlib/ORIGIN.json"
+    },
+    {
+      "path": "adlib/vendor/jtopl/hdl/jtopl_pg_comb.v",
+      "source": "Retained PC1640/JTOPL snapshot; see adlib/ORIGIN.json",
+      "sha256": "2c864fe9ea3ce74fee1711a3824fa03b3ef0e3a44a1e852bc4888d2017b1e54a",
+      "modified": false,
+      "license": "GPL-3.0-or-later",
+      "component_commit": "7ac0c819ad274e208206f2acccbbde80aa06ed1a",
+      "origin": "adlib/ORIGIN.json"
+    },
+    {
+      "path": "adlib/vendor/jtopl/hdl/jtopl_pg_inc.v",
+      "source": "Retained PC1640/JTOPL snapshot; see adlib/ORIGIN.json",
+      "sha256": "a13cf713d4c5ab5949af1a9925f673eec774c8acc8ff060c9e801916a3d802f9",
+      "modified": false,
+      "license": "GPL-3.0-or-later",
+      "component_commit": "7ac0c819ad274e208206f2acccbbde80aa06ed1a",
+      "origin": "adlib/ORIGIN.json"
+    },
+    {
+      "path": "adlib/vendor/jtopl/hdl/jtopl_pg_rhy.v",
+      "source": "Retained PC1640/JTOPL snapshot; see adlib/ORIGIN.json",
+      "sha256": "d900c2a0d4422da21393429cb8ef220a15fedec589dbd6afbb5e709797f33f71",
+      "modified": false,
+      "license": "GPL-3.0-or-later",
+      "component_commit": "7ac0c819ad274e208206f2acccbbde80aa06ed1a",
+      "origin": "adlib/ORIGIN.json"
+    },
+    {
+      "path": "adlib/vendor/jtopl/hdl/jtopl_pg_sum.v",
+      "source": "Retained PC1640/JTOPL snapshot; see adlib/ORIGIN.json",
+      "sha256": "873044ec88c8085b97d124c32d755aaf2dd58be813030d0f840a850185633a3f",
+      "modified": false,
+      "license": "GPL-3.0-or-later",
+      "component_commit": "7ac0c819ad274e208206f2acccbbde80aa06ed1a",
+      "origin": "adlib/ORIGIN.json"
+    },
+    {
+      "path": "adlib/vendor/jtopl/hdl/jtopl_pm.v",
+      "source": "Retained PC1640/JTOPL snapshot; see adlib/ORIGIN.json",
+      "sha256": "3336db5e9434050054d98d5c2f9a441f9a473ca262b898a6fab7422d15fc847a",
+      "modified": false,
+      "license": "GPL-3.0-or-later",
+      "component_commit": "7ac0c819ad274e208206f2acccbbde80aa06ed1a",
+      "origin": "adlib/ORIGIN.json"
+    },
+    {
+      "path": "adlib/vendor/jtopl/hdl/jtopl_reg.v",
+      "source": "Retained PC1640/JTOPL snapshot; see adlib/ORIGIN.json",
+      "sha256": "796ac4a1a63b9fc6768f4b121eaa689ba8177ae0065028e6f77e751792ebf286",
+      "modified": false,
+      "license": "GPL-3.0-or-later",
+      "component_commit": "7ac0c819ad274e208206f2acccbbde80aa06ed1a",
+      "origin": "adlib/ORIGIN.json"
+    },
+    {
+      "path": "adlib/vendor/jtopl/hdl/jtopl_reg_ch.v",
+      "source": "Retained PC1640/JTOPL snapshot; see adlib/ORIGIN.json",
+      "sha256": "7c89c72d275e87b8e31314eb9eb8d079fd961b61d472ec330ae94d4193f8af73",
+      "modified": false,
+      "license": "GPL-3.0-or-later",
+      "component_commit": "7ac0c819ad274e208206f2acccbbde80aa06ed1a",
+      "origin": "adlib/ORIGIN.json"
+    },
+    {
+      "path": "adlib/vendor/jtopl/hdl/jtopl_sh.v",
+      "source": "Retained PC1640/JTOPL snapshot; see adlib/ORIGIN.json",
+      "sha256": "a531c43fcd6fc73fe6bda3b9d998f20e1a419c95ca1ca11e15cbd9f2237dbb33",
+      "modified": false,
+      "license": "GPL-3.0-or-later",
+      "component_commit": "7ac0c819ad274e208206f2acccbbde80aa06ed1a",
+      "origin": "adlib/ORIGIN.json"
+    },
+    {
+      "path": "adlib/vendor/jtopl/hdl/jtopl_sh_rst.v",
+      "source": "Retained PC1640/JTOPL snapshot; see adlib/ORIGIN.json",
+      "sha256": "81615fbd02b76ddd648fb5d4747407c313112966dfe97fcc1c710ed7955789c6",
+      "modified": false,
+      "license": "GPL-3.0-or-later",
+      "component_commit": "7ac0c819ad274e208206f2acccbbde80aa06ed1a",
+      "origin": "adlib/ORIGIN.json"
+    },
+    {
+      "path": "adlib/vendor/jtopl/hdl/jtopl_single_acc.v",
+      "source": "Retained PC1640/JTOPL snapshot; see adlib/ORIGIN.json",
+      "sha256": "7ff3c5c31a2c5aee4e3534796fd3be9572aa1ac0d8d76ff429d4c0af637c4084",
+      "modified": false,
+      "license": "GPL-3.0-or-later",
+      "component_commit": "7ac0c819ad274e208206f2acccbbde80aa06ed1a",
+      "origin": "adlib/ORIGIN.json"
+    },
+    {
+      "path": "adlib/vendor/jtopl/hdl/jtopl_slot_cnt.v",
+      "source": "Retained PC1640/JTOPL snapshot; see adlib/ORIGIN.json",
+      "sha256": "9ea07ccfb01b93dd9e1f88aaec5a7bc3b57f89efb073223e4fa9569229df842f",
+      "modified": false,
+      "license": "GPL-3.0-or-later",
+      "component_commit": "7ac0c819ad274e208206f2acccbbde80aa06ed1a",
+      "origin": "adlib/ORIGIN.json"
+    },
+    {
+      "path": "adlib/vendor/jtopl/hdl/jtopl_timers.v",
+      "source": "Retained PC1640/JTOPL snapshot; see adlib/ORIGIN.json",
+      "sha256": "aa500b2abbb761b8ba62df972db4abb9c583c685d855bec76c3e7c430ad8f887",
+      "modified": false,
+      "license": "GPL-3.0-or-later",
+      "component_commit": "7ac0c819ad274e208206f2acccbbde80aa06ed1a",
+      "origin": "adlib/ORIGIN.json"
+    },
+    {
+      "path": "rtl/pc2086_cdc_rpc.sv",
+      "source": "rtl/pc2086_cdc_rpc.sv",
+      "sha256": "5bc2a86316f6e80265ec81c5186044485482dc53ad407ac0e2045dcc279e3346",
+      "modified": true,
+      "license": "MIT",
+      "original_sha256": "482d48cacfeaef91b84385eb4b0b41ea47d0bfdfa37638ce8fa132213b6d2257",
+      "original_preserved_as": "docs/history/timing-20261104-before/rtl/pc2086_cdc_rpc.sv",
+      "ownership": "Project-authored PC2086 integration RTL; existing SPDX/copyright retained",
+      "derivation_history": [
+        {
+          "date": "2026-11-04",
+          "before_sha256": "482d48cacfeaef91b84385eb4b0b41ea47d0bfdfa37638ce8fa132213b6d2257",
+          "before_preserved_as": "docs/history/timing-20261104-before/rtl/pc2086_cdc_rpc.sv",
+          "derivation": "WD14bit track captured in existing EXEC/CHS advance, DSP mapping; exact RTC hour decode/encoding; asynchronous local reset with synchronous domain release and synchronized LED. See docs/timing-20261104.md."
+        }
+      ]
+    },
+    {
+      "path": "rtl/pc2086_video_endpoint.sv",
+      "source": "rtl/pc2086_video_endpoint.sv",
+      "sha256": "cada617810d23900b8090e293313e5e866f5e3e8a09c7a74d116d66fe50dbff0",
+      "modified": true,
+      "license": "MIT",
+      "original_sha256": "ac3f4d3cce0ec5bacebcdede4bd6bd422858a1415fc61b94ee2ed899263052a4",
+      "original_preserved_as": "docs/history/timing-20261104-before/rtl/pc2086_video_endpoint.sv",
+      "ownership": "Project-authored PC2086 integration RTL; existing SPDX/copyright retained",
+      "derivation_history": [
+        {
+          "date": "2026-11-04",
+          "before_sha256": "ac3f4d3cce0ec5bacebcdede4bd6bd422858a1415fc61b94ee2ed899263052a4",
+          "before_preserved_as": "docs/history/timing-20261104-before/rtl/pc2086_video_endpoint.sv",
+          "derivation": "WD14bit track captured in existing EXEC/CHS advance, DSP mapping; exact RTC hour decode/encoding; asynchronous local reset with synchronous domain release and synchronized LED. See docs/timing-20261104.md."
+        }
+      ]
+    },
+    {
+      "path": "boards/sidi/pc2086.sdc",
+      "source": "boards/sidi/pc2086.sdc",
+      "license": "MIT",
+      "modified": true,
+      "ownership": "Project-authored PC2086 constraints/build recipe; imported source lineage retained separately",
+      "derivation_history": [
+        {
+          "date": "2026-11-04",
+          "before_sha256": "00960d5f44e91989361aea3ee5f505b21c69abd972ee63400cd0123676d38ec9",
+          "before_preserved_as": "docs/history/io-timing-20261104-before/boards/sidi/pc2086.sdc",
+          "derivation": "Parallel SDRAM decode, same-cycle registered OE with asynchronous cold disable; explicit synchronizer attributes; narrow protocol-qualified CDC/max-skew/reset/CS-start budgets; chip-select-only SPI ownership, real loader/guest ready gates retained. See docs/io-timing-20261104.md."
+        }
+      ],
+      "sha256": "ceee120bc76bd23d1dc647af37ad039afea6c2331368993ee0cc024859277a95"
+    },
+    {
+      "path": "boards/sidi/pc2086-cdc.sdc",
+      "source": "boards/sidi/pc2086-cdc.sdc",
+      "license": "MIT",
+      "modified": true,
+      "ownership": "Project-authored PC2086 constraints/build recipe; imported source lineage retained separately",
+      "derivation_history": [
+        {
+          "date": "2026-11-04",
+          "before_sha256": null,
+          "before_preserved_as": null,
+          "derivation": "Parallel SDRAM decode, same-cycle registered OE with asynchronous cold disable; explicit synchronizer attributes; narrow protocol-qualified CDC/max-skew/reset/CS-start budgets; chip-select-only SPI ownership, real loader/guest ready gates retained. See docs/io-timing-20261104.md."
+        }
+      ],
+      "sha256": "13fa9e61d7e98774eedf7a07cde74a1b7b06e866f52ea8ff87613b9dd17bbc30"
+    },
+    {
+      "path": "tools/sidi_timing.tcl",
+      "source": "tools/sidi_timing.tcl",
+      "license": "MIT",
+      "modified": true,
+      "ownership": "Project-authored PC2086 constraints/build recipe; imported source lineage retained separately",
+      "derivation_history": [
+        {
+          "date": "2026-11-04",
+          "before_sha256": "6e8acec7bb9ee3f417e5ffbd73558b85e10062e75f370cd7c879fdbb9aec61cd",
+          "before_preserved_as": "docs/history/io-timing-20261104-before/tools/sidi_timing.tcl",
+          "derivation": "Parallel SDRAM decode, same-cycle registered OE with asynchronous cold disable; explicit synchronizer attributes; narrow protocol-qualified CDC/max-skew/reset/CS-start budgets; chip-select-only SPI ownership, real loader/guest ready gates retained. See docs/io-timing-20261104.md."
+        }
+      ],
+      "sha256": "493bda812cceb9deb040cee55f50541121f4ddbfbc243795c7031ba923e41c41"
+    }
+  ],
+  "cpu_component_revision": "c8cc71f3067b849f21da8d125c6d726c5b129e4e",
+  "custody_updates": [
+    {
+      "date": "2026-11-02",
+      "note": "Metadata correction only, after MDA builds were snapshotted. No RTL changed. Earlier snapshots retain their exact then-current lock. Original source hashes/revisions are unchanged.",
+      "files": [
+        {
+          "path": "rtl/pc2086_fdc765.sv",
+          "previous_lock_sha256": "27d92fff3bbdfbdf18fe73346b7e9c9c7ace6f0f0aaa7cec38d13b2f1eb0eb58",
+          "current_sha256": "b8d1a22bde16fe47884d1bddab9e146b02884e7975d8186060898d7148337edd"
+        },
+        {
+          "path": "rtl/pc2086_pvga_core.sv",
+          "previous_lock_sha256": "fb5367dd484f3662e14d0aca8e0b069641e97e5f927dfe0a9e3504d589ad28a9",
+          "current_sha256": "fa9d6bffd187044fc68dd674be8b4ba2a33f4ef9b389f3b8b4583db88da4feef"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-02",
+      "note": "SiDi integration: new platform, T48-derived8049, source originals and recipes. MEDIA_TIMEOUT_CLOCKS configurable through4wrappers, default262144 retained; SiDi host watchdog96000000. No CPU, VGA or historical functions removed."
+    },
+    {
+      "date": "2026-11-02",
+      "note": "Two SiDi RAM inference fixes. Previous exact sources retained in baseline and renamed comparison modules; no vendor upstream or machine RTL changes."
+    },
+    {
+      "date": "2026-11-02",
+      "note": "Area round: explicit dummy UART, existing register-onlyLPT; no8087. PS2-to-native mouse and8049 retained. Two shared dynamicGPR writes; rejected59-write variant retained in failed-fit snapshot. Three video area derivatives preserve observable timing."
+    },
+    {
+      "date": "2026-11-03",
+      "note": "Optional WD1004A logical-sector HD implementation and real DMA3/IRQ5/ARM integration; previous99production hashes preserved. New controller MIT. No firmware embedded. Isolated/transport passes; original ROM initialization E4 fails; resource fit measured separately."
+    },
+    {
+      "date": "2026-11-03",
+      "note": "PVGA selected raster/blanking/delay sharing, dedicated multipliers and WD M9K/CRC sharing. Exact previous bytes retained; FIFO register-sharing candidate rejected for RAM inference. Original ROM unchanged."
+    },
+    {
+      "date": "2026-11-03",
+      "note": "Four PVGA files change for originalROM graphics selection. CPU, WD, clocks and firmware unchanged; historical derivatives retained. Read-only emulator comparison is behavioral evidence,not copied RTL."
+    },
+    {
+      "date": "2026-11-03",
+      "note": "Promoted three tested CPU/RTC/board derivatives, no video/FDC/WD/ROM/clock changes. Historical intake metadata retained; exact previous sources in docs/history/multi-area-20261103-before."
+    }
+  ]
+}

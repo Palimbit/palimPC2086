@@ -1,0 +1,24 @@
+[submodule "vendor/palim8086"]
+	path = vendor/palim8086
+	url = https://github.com/Palimbit/palim8086.git
+[submodule "vendor/palimPCPeripherals"]
+	path = vendor/palimPCPeripherals
+	url = https://github.com/Palimbit/palimPCPeripherals.git
+[submodule "vendor/palimEMS"]
+	path = vendor/palimEMS
+	url = https://github.com/Palimbit/palimEMS.git
+[submodule "vendor/palimPVGA1A"]
+	path = vendor/palimPVGA1A
+	url = https://github.com/Palimbit/palimPVGA1A.git
+[submodule "vendor/palim8049"]
+	path = vendor/palim8049
+	url = https://github.com/Palimbit/palim8049.git
+[submodule "vendor/palimDriveSound"]
+	path = vendor/palimDriveSound
+	url = https://github.com/Palimbit/palimDriveSound.git
+[submodule "vendor/palimSoundBlaster"]
+	path = vendor/palimSoundBlaster
+	url = https://github.com/Palimbit/palimSoundBlaster.git
+[submodule "vendor/palim8087"]
+	path = vendor/palim8087
+	url = https://github.com/Palimbit/palim8087.git
